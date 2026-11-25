@@ -1,0 +1,206 @@
+# SMR archetypes for the siting screen (electric-output basis).
+# Footprints are *plant/site* areas needed for the nuclear and energy islands, protected area, switchyard
+# and construction laydown, NOT the exclusion area or land ownership. Three footprint scenarios per archetype:
+#   compact  = vendor power-block/protected-area figure or closest published equivalent
+#   central  = published developed-site figure (nuclear + energy island) or analyst estimate
+#   generous = developed site plus laydown/switchyard/cooling and future expansion allowance
+# Every figure names its source; analyst estimates are marked as such. Units: hectares (1 acre = 0.4047 ha).
+# epz_assumption is used only to choose which population radius is reported as the archetype's headline;
+# it is not a licensing determination (10 CFR 50.160 consequence-based EPZ sizing applies case by case).
+archetypes:
+  MICRO20_single:
+    label: Single 20 MWe microreactor (PWR-20 class)
+    mwe: 20
+    modules: 1
+    footprint_ha:
+      compact: 0.4
+      central: 2.0
+      generous: 8.0
+    footprint_sources:
+    - 'Last Energy: PWR-20 with its modular power plant occupies < 0.5 acre (0.2 ha) — https://www.lastenergy.com/technology'
+    - 'Oklo Aurora-INL: reactor occupies about 2 acres (0.8 ha) of a 40-acre preferred site — https://www.powermag.com/oklo-completes-key-siting-milestone-for-first-commercial-nuclear-fast-reactor-at-inl/'
+    - 'central/generous: analyst allowance for protected area, switchyard and laydown'
+    cooling_options:
+    - dry
+    - hybrid
+    epz_assumption_km: 0.0
+    reactor_class: micro
+    wet_cooling_makeup_gpm: 0
+    required_stream_flow_cfs: 0.0
+  MICRO20_park30:
+    label: 30 x 20 MWe microreactor park (600 MWe)
+    mwe: 600
+    modules: 30
+    footprint_ha:
+      compact: 40.0
+      central: 81.0
+      generous: 160.0
+    footprint_sources:
+    - 'Last Energy Haskell County TX: 30 PWR-20 units on a 200-acre (81 ha) site — https://www.powermag.com/last-energy-secures-texas-site-for-30-microreactor-deployment-to-power-data-centers/'
+    cooling_options:
+    - dry
+    - hybrid
+    epz_assumption_km: 0.0
+    reactor_class: micro
+    wet_cooling_makeup_gpm: 72000
+    required_stream_flow_cfs: 1604.0
+  HTGR80_4pack:
+    label: Xe-100 class HTGR 4-pack (320 MWe)
+    mwe: 320
+    modules: 4
+    footprint_ha:
+      compact: 10.5
+      central: 15.2
+      generous: 40.0
+    footprint_sources:
+    - 'X-energy Standard 4-Unit Plant: ~26 acres (10.5 ha) nominal, site 455 m x 335 m (15.2 ha) — Maryland Energy Administration feasibility assessment (X-energy,
+      2022) https://energy.maryland.gov/Reports/MD%20Feasibility%20Assessment%20and%20Economic%20Evaluation%20(Jan2023).pdf'
+    - 'generous: analyst allowance for cooling towers, switchyard, laydown'
+    cooling_options:
+    - dry
+    - wet
+    - hybrid
+    epz_assumption_km: 3.2
+    reactor_class: non_lwr_advanced
+    wet_cooling_makeup_gpm: 38400
+    required_stream_flow_cfs: 856.0
+  IPWR77_6pack:
+    label: NuScale US460 class iPWR 6-pack (462 MWe)
+    mwe: 462
+    modules: 6
+    footprint_ha:
+      compact: 14.0
+      central: 26.0
+      generous: 50.0
+    footprint_sources:
+    - 'NuScale VOYGR-12 identified site for a 12-module plant: 125 acres (50.6 ha) — https://www.nuscalepower.com/press-releases/2021/nuscale-power-unveils-name-of-flagship-smr-plants-as-the-company-approaches-commercialization
+      (site scale, incl. surrounding land)'
+    - 'compact/central: analyst estimate scaled from the 12-module figure and the NuScale plant design overview (NP-ER-0000-1198) plant footprint of ~35 acres for
+      12 modules'
+    cooling_options:
+    - dry
+    - wet
+    - hybrid
+    epz_assumption_km: 3.2
+    reactor_class: lwr_smr
+    wet_cooling_makeup_gpm: 55440
+    required_stream_flow_cfs: 1235.0
+  IPWR77_12pack:
+    label: NuScale US460 class iPWR 12-pack (924 MWe)
+    mwe: 924
+    modules: 12
+    footprint_ha:
+      compact: 26.0
+      central: 50.6
+      generous: 100.0
+    footprint_sources:
+    - as IPWR77_6pack; 125 acres (50.6 ha) identified site for 12 modules
+    cooling_options:
+    - dry
+    - wet
+    - hybrid
+    epz_assumption_km: 3.2
+    reactor_class: lwr_smr
+    wet_cooling_makeup_gpm: 110880
+    required_stream_flow_cfs: 2470.0
+  LWR300_1unit:
+    label: BWRX-300 / SMR-300 class single unit (300 MWe)
+    mwe: 300
+    modules: 1
+    footprint_ha:
+      compact: 2.7
+      central: 12.0
+      generous: 30.0
+    footprint_sources:
+    - BWRX-300 protected area 6.7 acres (2.7 ha), power block 131 m x 61 m — GE Hitachi (J. Ball) presentation https://www.energysolutions.com/wp-content/uploads/2025/05/BALL-PP.pdf
+    - 'central/generous: analyst allowance for turbine island, switchyard, cooling, laydown'
+    cooling_options:
+    - dry
+    - wet
+    - hybrid
+    epz_assumption_km: 3.2
+    reactor_class: lwr_smr
+    wet_cooling_makeup_gpm: 36000
+    required_stream_flow_cfs: 802.0
+  LWR300_2unit:
+    label: Two 300 MWe LWR units (600 MWe; Palisades SMR-300 twin pattern)
+    mwe: 600
+    modules: 2
+    footprint_ha:
+      compact: 6.0
+      central: 24.0
+      generous: 60.0
+    footprint_sources:
+    - 2 x LWR300_1unit with shared laydown (analyst)
+    cooling_options:
+    - dry
+    - wet
+    - hybrid
+    epz_assumption_km: 3.2
+    reactor_class: lwr_smr
+    wet_cooling_makeup_gpm: 72000
+    required_stream_flow_cfs: 1604.0
+  SFR345_1unit:
+    label: Natrium class sodium fast reactor with storage (345 MWe)
+    mwe: 345
+    modules: 1
+    footprint_ha:
+      compact: 17.8
+      central: 24.3
+      generous: 60.0
+    footprint_sources:
+    - 'TerraPower Kemmerer 1: developed facility ~60 acres (24.3 ha) = 30 acres nuclear island + 30 acres energy island; nuclear island ~16 acres, 44-acre core site
+      (17.8 ha); overall property 1,120 acres — https://www.powermag.com/kemmerer-1-breaks-ground-a-look-at-terrapowers-natrium-fast-reactor-nuclear-power-plant/'
+    cooling_options:
+    - dry
+    - wet
+    - hybrid
+    epz_assumption_km: 3.2
+    reactor_class: non_lwr_advanced
+    wet_cooling_makeup_gpm: 41400
+    required_stream_flow_cfs: 922.0
+  LARGE1000_2unit:
+    label: Reference two-unit ~1,000 MWe class plant (comparison only)
+    mwe: 2200
+    modules: 2
+    footprint_ha:
+      compact: 100.0
+      central: 200.0
+      generous: 400.0
+    footprint_sources:
+    - 'analyst: existing US two-unit sites typically occupy 200–1,000+ acres; 200 ha central is a conservative developed-area figure'
+    cooling_options:
+    - wet
+    - hybrid
+    epz_assumption_km: 16.1
+    reactor_class: large_lwr
+    wet_cooling_makeup_gpm: 264000
+    required_stream_flow_cfs: 5882.0
+reactor_classes:
+  large_lwr:
+    population_ring_mi: 20
+    slope_max_pct: 12
+    sse_pga_g: 0.3
+    orsage_source: EPRI 2012 / ORNL-SPR-2024-3483 Table 3
+  lwr_smr:
+    population_ring_mi: 10
+    slope_max_pct: 18
+    sse_pga_g: 0.5
+    orsage_source: ORNL/TM-2012/403; ORNL-SPR-2024-3483 Table 3
+  non_lwr_advanced:
+    population_ring_mi: 4
+    slope_max_pct: 18
+    sse_pga_g: 0.5
+    orsage_source: ORNL-SPR-2024-3483 Table 3 (4 mi per NRC 2020 staff position)
+  micro:
+    population_ring_mi: 2
+    slope_max_pct: 18
+    sse_pga_g: 0.5
+    orsage_source: 'analyst: 2 mi ring, following the OR-SAGE 2/5/10 mi sensitivity (Omitaomu et al. 2022)'
+cooling_water_l_per_mwh:
+  dry: 100
+  hybrid: 900
+  wet: 2500
+cooling_water_rule: 'OR-SAGE: closed-cycle makeup limited to 10 % of available stream flow (7Q10 low flow); this system uses NHDPlus mean annual flow classes (250/700/1,000/1,500/4,500/10,000
+  cfs) within 20 miles as the screening proxy because no national 7Q10 dataset was obtained; lakes >= 1 km2 and the coast within 20 miles are alternative makeup sources;
+  dry cooling needs none'

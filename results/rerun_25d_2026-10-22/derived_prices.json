@@ -1,0 +1,30 @@
+{
+ "platform_deploy_P0": {
+  "B1": 85.546875,
+  "B1_proven": true,
+  "B2": 30.46875,
+  "B2_proven": true
+ },
+ "l3_frontier": {
+  "low20_s2035": {
+   "required": 24.609375,
+   "proven": true,
+   "uplift_used": 29.609375
+  },
+  "low20_s2040": {
+   "required": 16.40625,
+   "proven": true,
+   "uplift_used": 21.40625
+  },
+  "low15_s2035": {
+   "required": 35.15625,
+   "proven": false,
+   "uplift_used": 40.15625
+  },
+  "high20_s2035": {
+   "required": 75.0,
+   "proven": false,
+   "uplift_used": 80.0
+  }
+ }
+}

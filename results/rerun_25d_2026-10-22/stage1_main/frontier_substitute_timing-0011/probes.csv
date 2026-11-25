@@ -1,0 +1,2 @@
+uplift,met,status,modules,npv_usd,bound_usd,gap,wall_s,time_limit_s,time_limit_hit,decided_by
+0.0,True,solution_limit,66.0,6303851334.678381,27842144983.424686,3.4166880697615905,2.83103412669152,300.0,False,solve

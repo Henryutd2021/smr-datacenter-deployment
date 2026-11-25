@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below (preferred citation) and this repository."
+title: "Small modular reactor deployment for US data-center demand: model, data and results"
+version: "1.0.0"
+date-released: 2026-11-25
+repository-code: "https://github.com/Henryutd2021/smr-datacenter-deployment"
+license: MIT
+authors:
+  - family-names: Li
+    given-names: Honglin
+    orcid: "https://orcid.org/0000-0002-8405-3032"
+keywords:
+  - small modular reactor
+  - data centers
+  - technological learning
+  - nuclear deployment
+  - mixed-integer programming
+  - siting
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Li
+      given-names: Honglin
+      orcid: "https://orcid.org/0000-0002-8405-3032"
+    - family-names: Zhang
+      given-names: Jie
+    - family-names: Zhang
+      given-names: Qiwei
+    - family-names: Wu
+      given-names: Hongyu
+    - family-names: Li
+      given-names: Fangxing
+    - family-names: She
+      given-names: Buxin
+  title: "Self-sustaining small modular reactor deployment remains elusive as US data-center demand grows"
+  year: 2026
+  notes: "Manuscript. Journal, volume and DOI will be added on publication."

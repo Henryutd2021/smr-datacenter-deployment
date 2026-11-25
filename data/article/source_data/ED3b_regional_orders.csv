@@ -1,0 +1,11 @@
+region,delivery,plants,additional_revenue
+Non-ISO West,grid,5,105.547
+PJM,grid,8,105.547
+ERCOT,grid,29,150
+MISO,grid,34,150
+Non-ISO Southeast,grid,15,150
+Non-ISO West,grid,23,150
+NYISO,grid,2,150
+PJM,grid,66,150
+PJM,private wire,2,150
+SPP,grid,16,150

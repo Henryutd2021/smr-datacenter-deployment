@@ -1,0 +1,21 @@
+background,revenue_level,additional_revenue,factory_growth,national_cap_multiplier,advance_years,capacity_change,gw,ref_gw,both_solved_to_optimality
+Mid-cost component learning,High revenue (150),150,0.2,2,0.228078,-0.00534759,85.932,86.394,False
+Mid-cost component learning,High revenue (150),150,0.3,1,0.41625,-0.00534759,85.932,86.394,False
+Mid-cost component learning,High revenue (150),150,0.3,2,2.79031,0.00534759,86.856,86.394,False
+Mid-cost component learning,High revenue (150),150,0.4,1,0.427807,0,86.394,86.394,False
+Mid-cost component learning,High revenue (150),150,0.4,2,3.03499,0.00534759,86.856,86.394,False
+Mid-cost component learning,Near entry (entry + 20),105.547,0.2,2,0,0,6.006,6.006,True
+Mid-cost component learning,Near entry (entry + 20),105.547,0.3,1,-0.115385,0.230769,7.392,6.006,True
+Mid-cost component learning,Near entry (entry + 20),105.547,0.3,2,-0.115385,0.230769,7.392,6.006,True
+Mid-cost component learning,Near entry (entry + 20),105.547,0.4,1,-0.144796,0.307692,7.854,6.006,True
+Mid-cost component learning,Near entry (entry + 20),105.547,0.4,2,-0.144796,0.307692,7.854,6.006,True
+Low-cost 20% system learning,High revenue (150),150,0.2,2,0.152807,0.0044843,103.488,103.026,False
+Low-cost 20% system learning,High revenue (150),150,0.3,1,0.286735,0.0044843,103.488,103.026,False
+Low-cost 20% system learning,High revenue (150),150,0.3,2,3.20648,0.00896861,103.95,103.026,False
+Low-cost 20% system learning,High revenue (150),150,0.4,1,0.362033,0.00896861,103.95,103.026,False
+Low-cost 20% system learning,High revenue (150),150,0.4,2,3.44648,0.00896861,103.95,103.026,False
+Low-cost 20% system learning,Near entry (entry + 20),50.4688,0.2,2,0.239698,-0.00537634,85.47,85.932,False
+Low-cost 20% system learning,Near entry (entry + 20),50.4688,0.3,1,0.443957,-0.0107527,85.008,85.932,False
+Low-cost 20% system learning,Near entry (entry + 20),50.4688,0.3,2,2.80855,0.0215054,87.78,85.932,False
+Low-cost 20% system learning,Near entry (entry + 20),50.4688,0.4,1,0.530914,-0.0107527,85.008,85.932,False
+Low-cost 20% system learning,Near entry (entry + 20),50.4688,0.4,2,2.99983,0.016129,87.318,85.932,False

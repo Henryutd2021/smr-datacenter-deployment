@@ -1,0 +1,6 @@
+evidence_view,execution_completed,original_l3_batch_status,n_results,zero_uplift_proven,finite_brackets_proven_within_2_usd_per_mwh,above_150_usd_per_mwh_proven,threshold_precision_unresolved,proven_finite_feasible_upper_endpoints
+original_completed_l3_cells,True,done,36,0,26,4,6,32
+effective36_with_independent_evidence,True,done,36,0,32,4,0,32
+anchors,True,done,4,0,4,0,0,4
+floor_absolute_platform,True,done,3,0,3,0,0,3
+floor_absolute_l3,True,done,3,0,3,0,0,3

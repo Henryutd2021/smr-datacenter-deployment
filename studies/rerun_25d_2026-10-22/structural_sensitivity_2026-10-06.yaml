@@ -1,0 +1,52 @@
+# Structural sensitivity: the cited imposed absolute floor, not an empirically estimated floor.
+absolute_floor_usd_per_kwe_2024: 2142.501684428291
+experiments:
+  floor_absolute_platform:
+    lens:
+    - platform
+    frontier:
+      target: deploy
+      hi: 150.0
+      tol: 2.0
+    base:
+      policy:
+        case: P1_no_support
+      solver:
+        time_limit_s: 300
+    cells: &id001
+    - cost:
+        tier: low
+        learning:
+          form: system_lr
+          system_lr:
+            learning_rate: 0.2
+            floor_share: 0.26880173092800136
+    - cost:
+        tier: low
+        learning:
+          form: system_lr
+          system_lr:
+            learning_rate: 0.15
+            floor_share: 0.26880173092800136
+    - cost:
+        tier: high
+        learning:
+          form: system_lr
+          system_lr:
+            learning_rate: 0.2
+            floor_share: 0.13440086546400068
+  floor_absolute_l3:
+    lens:
+    - public_min_support
+    frontier:
+      target: l3
+      hi: 150.0
+      tol: 2.0
+    base:
+      policy:
+        case: P1_no_support
+      solver:
+        time_limit_s: 120
+      public_support:
+        sunset_year: 2035
+    cells: *id001

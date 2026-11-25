@@ -1,0 +1,13 @@
+# CONUS analysis grid
+name: conus_90m_nlcd_albers
+crs: NLCD Albers Conic Equal Area on WGS84 (identical to EPSG:5070 at metre level); WKT in smr_dc_learning.siting.grid.NLCD_WKT
+origin_x: -2415585.0
+origin_y: 3314805.0
+cell_size_m: 90
+rows: 35000
+cols: 53334
+aggregation: 3 x 3 of the Annual NLCD 30 m grid (160000 x 105000)
+cell_area_km2: 0.0081
+storage: tiled 512x512 DEFLATE BIGTIFF GeoTIFF, one file per layer
+processing_window_cells: 2048
+distance_encoding: uint16 metres/10, 65535 = nodata, saturating at the layer's max distance

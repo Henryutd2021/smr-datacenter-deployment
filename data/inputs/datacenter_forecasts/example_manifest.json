@@ -1,0 +1,82 @@
+{
+  "generated_at": "2026-09-24T00:24:54.613219+00:00",
+  "method": "load_forecast(root, full_cfg, range(2026, end_year + 1)); explicit scope-mismatch opt-in only for separate context export",
+  "classification": "scenario outputs; not source observations",
+  "model_ready_scenarios": [
+    "low",
+    "reference",
+    "high"
+  ],
+  "default_rejected_context_scenarios": [
+    "epri_low",
+    "epri_high"
+  ],
+  "config_sha256": "a795c3136a2ebbeea4403f119efae16b57fd41453b86727b36e4face9834e842",
+  "source_points_sha256": "161fe61c9dce72cd1b087dd92f76467731ced0fc357e4c6eee8f60273b564004",
+  "manifest_sha256": "889477996c9ecbba84e029ded5e89be66a840704df9173b91e8a650a7d86b6f1",
+  "loader_sha256": "901dfd111ccb962b33b8560c6adeee84fc57b1b99eb41b26ab5820d3af038967",
+  "outputs": {
+    "paths_2026_2130.csv": {
+      "sha256": "9df06f76418c2372893ebdab82eb9e901abbe3a76e4766d0b2c3a6de5a9be314",
+      "rows": 315,
+      "model_ready": true,
+      "comparison_status": "same_scope"
+    },
+    "paths_2026_2070.csv": {
+      "sha256": "33224428cee35ba59ba7c3715fda8dffc5bc578e53eaa8cf8b6d8de829094057",
+      "rows": 135,
+      "model_ready": true,
+      "comparison_status": "same_scope"
+    },
+    "reference_2026_2070.csv": {
+      "sha256": "c1c1f9c249f48941534835eb5393dc751ca68a0e9be09588f160a1e0468203ac",
+      "rows": 45,
+      "model_ready": true,
+      "comparison_status": "same_scope"
+    },
+    "scope_mismatch_sensitivities_2026_2130.csv": {
+      "sha256": "6010f22ecd76c0abf6147a7f228e8b32e347b33916b97c2cd9daf305ead10be0",
+      "rows": 210,
+      "model_ready": false,
+      "comparison_status": "not_comparable"
+    }
+  },
+  "reference_endpoints": [
+    {
+      "year": 2026,
+      "total_twh": 298.47612969884204,
+      "total_avg_mw": 34072.61754552992,
+      "provenance_status": "bracket_interpolation",
+      "prediction_or_observation": "prediction"
+    },
+    {
+      "year": 2030,
+      "total_twh": 649.0,
+      "total_avg_mw": 74086.75799086758,
+      "provenance_status": "source_reported",
+      "prediction_or_observation": "prediction"
+    },
+    {
+      "year": 2050,
+      "total_twh": 1623.3445238110903,
+      "total_avg_mw": 185313.301804919,
+      "provenance_status": "indexed_growth_extrapolation",
+      "prediction_or_observation": "scenario"
+    },
+    {
+      "year": 2070,
+      "total_twh": 1623.3445238110903,
+      "total_avg_mw": 185313.301804919,
+      "provenance_status": "terminal_scenario",
+      "prediction_or_observation": "scenario"
+    },
+    {
+      "year": 2130,
+      "total_twh": 1623.3445238110903,
+      "total_avg_mw": 185313.301804919,
+      "provenance_status": "terminal_scenario",
+      "prediction_or_observation": "scenario"
+    }
+  ],
+  "numeric_invariance_check": "2026-09-23: the printed LBNL 2028 Reference Case value (464 TWh) was added as a source point. The reference path changes in 2026-2029 only (2026: 288.1 -> 298.5 TWh; 2028: 432.4 -> 464.0 TWh) and in its 2026 stock reference; low, high and the two opted-in EPRI context paths are unchanged in every year 2026-2130. config_sha256 also records a comment-only change of demand_forecasts.yaml made on 2026-09-17."
+}

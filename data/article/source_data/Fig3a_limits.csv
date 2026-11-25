@@ -1,0 +1,9 @@
+learning,condition,price_foak,price_at_100_gwe,limit_price_infinite_volume
+Component learning,No investment credit,181.708,158.448,113.504
+Component learning,30% investment credit,144.768,127.178,93.19
+Component learning,"5% capital cost, 30-year contract",130.663,115.548,86.3439
+Component learning,"Credit, 5% capital cost, 30-year contract",105.206,93.9984,72.3443
+System learning 10%,No investment credit,181.708,108.432,60.4791
+System learning 10%,30% investment credit,144.768,89.3547,53.091
+System learning 10%,"5% capital cost, 30-year contract",130.663,83.0483,51.8881
+System learning 10%,"Credit, 5% capital cost, 30-year contract",105.206,69.9008,46.7966

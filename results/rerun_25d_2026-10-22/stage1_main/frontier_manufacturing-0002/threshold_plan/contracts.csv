@@ -1,0 +1,16 @@
+segment_id,region,mode,year,mw
+NONISO_W:PACE|clean_buyer|50|2037|announced,NONISO_W:PACE,grid,2033,271.4254807692307
+NONISO_W:PACE|clean_buyer|50|2038|announced,NONISO_W:PACE,grid,2033,158.2345192307693
+PJM|clean_buyer|50|2034|announced,PJM,grid,2030,859.32
+PJM|clean_buyer|40|2035|announced,PJM,grid,2031,33.63897899639385
+PJM|clean_buyer|50|2035|announced,PJM,grid,2031,538.4405522536061
+PJM|clean_buyer|50|2036|announced,PJM,grid,2031,192.71484375000006
+PJM|clean_buyer|60|2035|announced,PJM,grid,2031,23.359375
+PJM|clean_buyer|60|2036|announced,PJM,grid,2031,46.71875
+PJM|other|60|2035|announced,PJM,grid,2031,24.447499999999998
+PJM|clean_buyer|50|2037|announced,PJM,grid,2033,203.22656250000006
+PJM|clean_buyer|50|2038|announced,PJM,grid,2033,112.12499999999994
+PJM|clean_buyer|50|2039|announced,PJM,grid,2033,10.51171875
+PJM|clean_buyer|60|2037|announced,PJM,grid,2033,46.71875
+PJM|clean_buyer|60|2038|announced,PJM,grid,2033,23.359375
+PJM|other|50|2037|announced,PJM,grid,2033,33.718593750000025

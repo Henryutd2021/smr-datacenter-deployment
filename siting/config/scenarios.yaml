@@ -1,0 +1,114 @@
+# Screening scenarios. Rules under `exclusions` remove cells;
+# `flags` are recorded per cell but do not remove it. `extends` inherits the parent's lists; a rule listed in a child's
+# exclusions is promoted from flag to exclusion. Bit order = list order (first listed = first-cause attribution). Max 64 each.
+scenarios:
+  S0_baseline_open:
+    description: >
+      Physical and legal non-starters only (Lopez et al. 2023 "no setbacks" analogue): open water, wetlands (NLCD and NWI),
+      built-up land, ice, PAD-US GAP 1-2 and strict designations, conservation easements, military land, critical habitat,
+      National Register places, mean slope > 15 %, existing utility-scale PV arrays and wind-turbine cells. FEMA SFHA is a flag
+      (flooding is a design-basis question, not a siting non-starter: the Long Mott site is >= 80 % SFHA); S2 excludes it.
+    exclusions: [X_WATER, X_WETLAND_NLCD, X_WETLAND_NWI, X_DEVELOPED_MH, X_SNOW, X_GAP12, X_PADUS_STRICT, X_EASEMENT,
+                 X_MILITARY, X_MIL_PADUS, X_CRITHAB, X_NRHP, X_SLOPE15, X_PV_ARRAY, X_WIND_TURBINE]
+    flags: [X_SFHA, X_TRIBAL, X_GAP3, F_FEDERAL, X_NATIONAL_FOREST, F_STATE_PROTECTED, F_SFHA_UNKNOWN, X_STATE_GATE, F_STATE_GATE_PARTIAL,
+            F_UA25K_16KM, F_WATER_10KM, F_RIVER_Q1000_10KM, F_TX230_10KM, F_TX_10MI, F_COAL_RETIRED_5KM, F_DATACENTER_50KM,
+            F_NUCLEAR_10KM, F_QFAULT_ACTIVE_25KM, F_LANDSLIDE_HIGH, F_NONATTAINMENT, F_RAIL_10MI, F_WATERWAY_5KM,
+            F_KARST_BURIED, F_SUBSTATION_230_10KM, F_SUBSTATION_100_10KM, F_IX_50KM, F_ENERGY_COMMUNITY, F_EC_COAL_CLOSURE, F_WILDFIRE_HIGH]
+  S1_screen_moderate:
+    extends: S0_baseline_open
+    description: >
+      S0 plus analyst screening values: mean slope > 12 % (OR-SAGE / GRIDCERF large-plant value; 10 % moved to S2 after the
+      Clinch River ESP site, mean slope 11 %, failed it), RG 4.7 density screen (500/mi2) within 10 km, developed >= 25 % of cell,
+      cells holding an existing building, residential building within 250 m (USA Structures), wind turbine within 300 m, PGA >= 0.5 g,
+      active fault within 5 km, refinery within 1 mi, the road / rail right-of-way cell itself, pipeline within 200 m, high-hazard dam
+      within 1 km, landslide susceptibility over most of the cell. Aviation notice surfaces, chemical/explosives/gas hazards, generic TRI
+      proximity, GAP 3, USFS land, tribal land, SFHA and wetland 10-50 % are flags (RG 1.78/1.91 hazards need a site-specific
+      analysis, not a national buffer).
+    exclusions: [X_SLOPE12, X_POP_R10K_500, X_DEVELOPED25, X_STRUCTURE_CELL, X_RESIDENCE_250, X_WIND_TURBINE_300, X_PGA_050,
+                 X_QFAULT_ACTIVE_5KM, X_REFINERY_1MI, X_ROAD_ROW, X_RAIL_ROW, X_PIPELINE_200, X_DAM_1KM, X_LANDSLIDE_MODHIGH]
+    flags: [X_AIRPORT_LONG_6096, X_AIRPORT_SHORT_3048, X_HELIPORT_1524, X_AIRPORT_LONG_5MI, F_AIRPORT_LONG_10MI, F_UA25K_8KM,
+            F_POP_R5K_500, F_WETLAND10, F_SLOPE_MAX15, X_TX_ROW, F_CHEMICAL_5MI, F_EXPLOSIVES_5MI, F_GAS_FACILITY_5MI,
+            F_PETROLEUM_TERMINAL_1MI, F_MILITARY_1MI, X_FAULT_STANDOFF, X_WATER_LWRSMR_20MI, F_WATER_SMALL_20MI, F_LANDSLIDE_ANY, X_HAZ_1KM,
+            F_DEVELOPED_250, X_SLOPE10, X_KARST, X_VS30_SOFT, X_MINE_UNDERGROUND, X_COASTAL_LOWLYING, X_WILDFIRE_VHIGH]
+  S2_screen_strict:
+    extends: S1_screen_moderate
+    description: >
+      S1 plus: mean slope > 10 %, FEMA SFHA >= 50 %, density screen at 2 km and 20 mi, Urban Area >= 25,000 within 8 km, aviation
+      notice surfaces and the OR-SAGE 5-mile airport buffer, PGA >= 0.3 g, wetland >= 10 %, GAP 3 land, USFS land, transmission ROW
+      right-of-way, capable-fault standoff, mapped underground coal mines (subsidence). The residence setback stays the inherited
+      250 m: the 823 m Alaska microreactor setback (18 AAC 87.300) binds in Alaska only, which the CONUS grid does not cover, so it
+      is a flag here (its hit on available land is the national-application sensitivity) and an exclusion only in S8.
+    exclusions: [X_SLOPE10, X_SFHA, X_POP_R2K_500, X_POP_R32K_500, X_UA25K_8KM, X_AIRPORT_LONG_6096, X_AIRPORT_SHORT_3048, X_HELIPORT_1524,
+                 X_AIRPORT_LONG_5MI, X_PGA_030, X_WETLAND10, X_GAP3, X_NATIONAL_FOREST, X_TX_ROW, X_FAULT_STANDOFF,
+                 X_MINE_UNDERGROUND]
+    flags: [X_HAZ_2KM, X_RESIDENCE_823]
+  S3_state_gates:
+    extends: S1_screen_moderate
+    description: >
+      S1 with the statewide legislative / referendum / waste-disposal gate states (CA, CT, ME, MA, OR, RI, VT) treated as
+      excluded, to bound the effect of state policy on the national inventory.
+    exclusions: [X_STATE_GATE]
+    flags: []
+  # ---------------- literature replication scenarios (OR-SAGE, ORNL/TM-2012/403 and ORNL-SPR-2024-3483 Table 3) ----------------
+  S4_orsage_lwr_smr:
+    description: >
+      OR-SAGE LWR-based SMR criteria (ORNL/TM-2012/403; SPR-2024 Table 3): ring density > 500 ppsm within 10 mi, wetlands/open
+      water, protected lands incl. national forests, moderate/high landslide susceptibility, 100-year floodplain (FEMA SFHA where
+      mapped), slope > 18 %, no adequate cooling source (>= 1,500 cfs river, lake or coast) within 20 mi, capable-fault standoff,
+      PGA (2 % in 50 yr) > 0.5 g, airports within 5 mi and refineries within 1 mi. Reference results:
+      base map 33.4 %, 50-acre aggregate 26.9 % of CONUS (2010-2012 data, 65,000 gpm 7Q10 criterion).
+    exclusions: [X_WATER, X_WETLAND_NLCD, X_GAP12, X_PADUS_STRICT, X_NATIONAL_FOREST, X_LANDSLIDE_MODHIGH, X_SFHA, X_SLOPE18,
+                 X_WATER_LWRSMR_20MI, X_FAULT_STANDOFF, X_PGA_050, X_POPRING_10MI, X_AIRPORT_LONG_5MI, X_REFINERY_1MI]
+    flags: [F_MILITARY_1MI, F_SFHA_UNKNOWN, X_STATE_GATE, X_HAZ_1KM]
+  S5_orsage_large_lwr:
+    description: >
+      OR-SAGE large LWR criteria (EPRI 2012 study as summarised in ORNL-SPR-2024-3483 Table 3): ring density > 500 ppsm within
+      20 mi, slope > 12 %, PGA > 0.3 g, cooling source for 200,000 gpm (>= 4,500 cfs river, lake or coast) within 20 mi, plus the
+      common OR-SAGE exclusions. Reference results: base map ~21.6 %, 500-acre aggregate ~13 %.
+    exclusions: [X_WATER, X_WETLAND_NLCD, X_GAP12, X_PADUS_STRICT, X_NATIONAL_FOREST, X_LANDSLIDE_MODHIGH, X_SFHA, X_SLOPE12,
+                 X_WATER_LARGE_20MI, X_FAULT_STANDOFF, X_PGA_030, X_POPRING_20MI, X_AIRPORT_LONG_5MI, X_REFINERY_1MI, X_MILITARY]
+    flags: [F_SFHA_UNKNOWN, X_STATE_GATE, X_HAZ_1KM]
+  S6_orsage_advanced_dry:
+    description: >
+      OR-SAGE non-LWR advanced reactor criteria (SPR-2024 Table 3) with dry cooling: ring density > 500 ppsm within 4 mi,
+      slope > 18 %, PGA > 0.5 g, high landslide susceptibility only as a flag, no cooling-water requirement, capable-fault
+      standoff, common exclusions. Reference: OR-SAGE 2012 dry-cooling sensitivity gave almost 60 % of CONUS.
+    exclusions: [X_WATER, X_WETLAND_NLCD, X_GAP12, X_PADUS_STRICT, X_NATIONAL_FOREST, X_SFHA, X_SLOPE18, X_FAULT_STANDOFF, X_PGA_050,
+                 X_POPRING_4MI, X_AIRPORT_LONG_5MI, X_REFINERY_1MI]
+    flags: [F_LANDSLIDE_HIGH, X_LANDSLIDE_MODHIGH, F_MILITARY_1MI, F_SFHA_UNKNOWN, X_STATE_GATE, X_POPRING_2MI]
+  S7_brownfield_redevelopment:
+    extends: S1_screen_moderate
+    description: >
+      S1 with the "land is already built on" exclusions removed (built-up cover, developed >= 25 % of the cell, cells holding a
+      building, and the 250 m residence setback), representing redevelopment of existing industrial and generation sites - the case the S1/S2 rule set
+      cannot express, since every operating power plant sits on developed land. The high-hazard-dam rule is dropped too, because the
+      NID entry within 1 km of a coal plant is usually that plant's own ash or cooling impoundment. Population, hazard, terrain, water
+      and protected-land rules are unchanged. Use it together with the site screens around coal and nuclear plants.
+    remove: [X_DEVELOPED_MH, X_DEVELOPED25, X_STRUCTURE_CELL, X_RESIDENCE_250, X_DAM_1KM]
+    exclusions: []
+    flags: []
+  S8_all_constraints:
+    description: >
+      Upper bound of constraints ("every known potential infeasibility excluded"): the strictest member of each rule family is
+      applied as an exclusion, including everything S0-S2 only flag - tribal land, all federal and state-managed land, state policy
+      gates (statewide and partial), nonattainment areas, chemical / explosives / gas hazards within 5 mi and petroleum terminals within 1 mi
+      (STAND), airports within 10 mi, the OR-SAGE large-LWR 20 mi population ring, Urban Areas within 10 mi, any landslide-
+      susceptible sub-cell, active faults within 25 km, karst, soft soil (Vs30 < 240 m/s), underground mines, coastal low-lying land,
+      unmapped flood zones treated as unavailable, no adequate cooling source within 20 mi, wildfire hazard very high, and the
+      NLCD developed-land proxy on top of the building setbacks. Rules dominated by a stricter rule in the same family are left out
+      to stay within the 64-bit exclusion field (slope 12/15 % under 10 %; 250 m under 823 m; PGA 0.5 under 0.3 g; population
+      counts under the 20 mi ring maximum; 5 mi airport under 10 mi; TRI 1 km under 2 km; landslide majority under any).
+      This is the land-availability floor; it is not a recommendation.
+    exclusions: [X_WATER, X_WETLAND_NLCD, X_WETLAND_NWI, X_WETLAND10, X_SNOW, X_DEVELOPED_MH, X_DEVELOPED25, X_STRUCTURE_CELL, X_RESIDENCE_823,
+                 F_DEVELOPED_250, X_PV_ARRAY, X_WIND_TURBINE_300, X_ROAD_ROW, X_RAIL_ROW, X_TX_ROW, X_PIPELINE_200,
+                 X_GAP12, X_PADUS_STRICT, X_GAP3, X_NATIONAL_FOREST, F_STATE_PROTECTED, F_FEDERAL, X_EASEMENT, X_CRITHAB, X_NRHP,
+                 X_MILITARY, X_MIL_PADUS, F_MILITARY_1MI, X_TRIBAL, X_STATE_GATE, F_STATE_GATE_PARTIAL, F_NONATTAINMENT,
+                 X_POPRING_20MI, X_UA25K_8KM, F_UA25K_16KM,
+                 X_SLOPE10, F_SLOPE_MAX15, F_LANDSLIDE_ANY, X_PGA_030, X_FAULT_STANDOFF, X_QFAULT_ACTIVE_5KM, F_QFAULT_ACTIVE_25KM,
+                 X_KARST, X_VS30_SOFT, X_MINE_UNDERGROUND,
+                 X_SFHA, F_SFHA_UNKNOWN, X_DAM_1KM, X_COASTAL_LOWLYING, X_WATER_LWRSMR_20MI,
+                 X_HAZ_2KM, X_REFINERY_1MI, F_CHEMICAL_5MI, F_EXPLOSIVES_5MI, F_GAS_FACILITY_5MI, F_PETROLEUM_TERMINAL_1MI,
+                 F_AIRPORT_LONG_10MI, X_AIRPORT_SHORT_3048, X_HELIPORT_1524, X_WILDFIRE_VHIGH]
+    flags: [F_TX230_10KM, F_TX_10MI, F_SUBSTATION_230_10KM, F_SUBSTATION_100_10KM, F_IX_50KM, F_WATER_10KM, F_RIVER_Q1000_10KM,
+            F_RAIL_10MI, F_WATERWAY_5KM, F_DATACENTER_50KM, F_COAL_RETIRED_5KM, F_NUCLEAR_10KM, F_ENERGY_COMMUNITY, F_EC_COAL_CLOSURE,
+            F_KARST_BURIED, F_WILDFIRE_HIGH, X_POPRING_2MI]

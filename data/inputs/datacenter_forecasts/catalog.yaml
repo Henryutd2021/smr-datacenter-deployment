@@ -1,0 +1,181 @@
+schema_version: 1
+cutoff_date: '2026-09-16'
+sources:
+  LBNL2025Update:
+    title: 'United States Data Center Energy Usage Report: 2025 Update'
+    publisher: Lawrence Berkeley National Laboratory
+    publication_date: '2026-06-18'
+    publication_date_precision: day
+    doi: 10.71468/P1RP4F
+    report_number: LBNL-2001758
+    url: https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update
+    repository_url: https://escholarship.org/uc/item/33m6w3x0
+    geography: US
+    scope: facility_total_excluding_cryptocurrency
+    unit: TWh
+    equipment: servers;storage;network;infrastructure
+    exclusions: cryptocurrency mining
+    historical_through: 2024
+    forecast_through: 2030
+    interpretation: historical model estimates and conditional scenarios, not metered observations or confidence intervals
+    annual_data_availability: PDF Figure 1 is graphical; no original annual numeric table recovered. Only explicit 2024 text and 2030 Table 2 values normalized.
+  EPRI2026:
+    title: EPRI Powering Intelligence 2026 FAQs
+    publisher: Electric Power Research Institute
+    publication_date: '2026-02'
+    publication_date_precision: month
+    url: https://restservice.epri.com/publicattachment/96784
+    report_url: https://www.epri.com/research/products/000000003002034696
+    companion_url: https://powering-intelligence.epri.com/
+    geography: US
+    scope: facility_total_including_cryptocurrency
+    unit: TWh
+    equipment: hyperscale;colocation;enterprise;cryptocurrency mining;facility electricity
+    cryptocurrency_included: true
+    cryptocurrency_component_available: false
+    scope_evidence_url: https://powering-intelligence.epri.com/nominal-capacity.html
+    scope_evidence_snapshot_id: epri_scope_report
+    model_use: broad-scope context only; not comparable to crypto-excluded facility totals without verified subtraction
+    forecast_through: 2030
+    interpretation: approximate scenario endpoints conditional on project completion, not confidence intervals
+    annual_data_availability: FAQ retains approximate 380-790 TWh endpoints; separate state_forecasts_manifest.json records recovered annual dashboard values including crypto, not a harmonized national series.
+  EIAAEO2026:
+    title: Annual Energy Outlook 2026
+    publisher: US Energy Information Administration
+    publication_date: '2026-04-08'
+    publication_date_precision: day
+    url: https://www.eia.gov/outlooks/aeo/excel/Narrative_Figures.xlsx
+    explanatory_url: https://www.eia.gov/todayinenergy/detail.php?id=67704
+    explanatory_publication_date: '2026-05-19'
+    geography: US
+    scope: server_only
+    unit: TWh
+    original_unit: billion kilowatthours
+    equipment: servers in commercial buildings, including standalone data centers and server rooms
+    exclusions: storage;network;cooling;ventilation;other facility infrastructure
+    forecast_through: 2050
+    interpretation: Counterfactual Baseline and High Electricity Demand are conditional cases; electricity already embodies EIA server efficiency assumptions
+    annual_data_availability: Original Narrative_Figures.xlsx sheet 7_DataCenters; annual 2025-2050 cached numeric cells, CKI000:ga_DataCtrServ; 1 billion kWh = 1 TWh.
+  EIAAEO2026Prices:
+    title: 'Annual Energy Outlook 2026 Table 3: Energy Prices by Sector and Source'
+    publisher: US Energy Information Administration
+    publication_date: '2026-04-08'
+    publication_date_precision: day
+    url: https://www.eia.gov/outlooks/aeo/excel/aeotab3.xlsx
+    geography: US
+    scope: national_sector_retail_electricity_price
+    unit: real_2025_USD_per_MMBtu
+    dollar_basis: real_2025_USD
+    equipment: commercial and industrial electricity purchases; national sector averages
+    forecast_through: 2050
+    interpretation: national real-price trend proxy applied to an existing regional delivered-price base; not a regional tariff forecast
+    annual_data_availability: Original Table 3 annual 2025-2050 cells; PRC000:ca_Electricity and PRC000:da_Electricity; nominal-price rows deliberately excluded.
+snapshots:
+  epri_scope_report:
+    path: snapshots/epri_app_20260916.js
+    source_id: EPRI2026
+    url: https://powering-intelligence.epri.com/assets/app-A720ndqo.js
+    publication_date: '2026-02'
+    sha256: 4ac0f730dc31cb01dddc1408394972afd9a6124bebdab4f6bd94d01960cc0ced
+    media_type: application/javascript
+    role: report text in public site bundle; explicitly includes cryptocurrency mining; scope evidence only
+  eia_table8_baseline:
+    path: snapshots/eia_aeo2026_table8_baseline.xlsx
+    source_id: EIAAEO2026Prices
+    url: https://www.eia.gov/outlooks/aeo/excel/aeotab8.xlsx
+    publication_date: '2026-04-08'
+    sha256: be1418a11ad0e5882f0210b7932695b3dc0be0b6b27f0dcc88ce8198052ca976
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    role: 2024 historical-price search; header starts in 2025, real prices in 2025 cents per kWh; no 2024 data
+  eia_table8_high:
+    path: snapshots/eia_aeo2026_table8_high.xlsx
+    source_id: EIAAEO2026Prices
+    url: https://www.eia.gov/outlooks/aeo/excel/sidecases/higheldmd/aeotab8.xlsx
+    publication_date: '2026-04-08'
+    sha256: c85b731ea60a00643343a3aeae2bb2e0ed30506a648b33f55f476f35edca17a8
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    role: 2024 historical-price search; annual data start in 2025, no 2024 data
+  eia_yearbyyear:
+    path: snapshots/eia_aeo2026_yearbyyear.xlsx
+    source_id: EIAAEO2026Prices
+    url: https://www.eia.gov/outlooks/aeo/excel/yearbyyear.xlsx
+    publication_date: '2026-04-08'
+    sha256: cb051f6c3d98ba5acda5f787eb2fb880c1e5cd4fe46020a3306beca761812766
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    role: combined baseline annual tables; header 2025-2050; real price rows 390 and 400 reproduce Table 3 with no 2024 values
+  eia_table3_baseline:
+    path: snapshots/eia_aeo2026_table3_baseline.xlsx
+    source_id: EIAAEO2026Prices
+    url: https://www.eia.gov/outlooks/aeo/excel/aeotab3.xlsx
+    publication_date: '2026-04-08'
+    sha256: 35581bcd7ad579cf37650393606cf304b536835ca06a2ff4fcdcbaecb83f55f8
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  eia_table3_high:
+    path: snapshots/eia_aeo2026_table3_high.xlsx
+    source_id: EIAAEO2026Prices
+    url: https://www.eia.gov/outlooks/aeo/excel/sidecases/higheldmd/aeotab3.xlsx
+    publication_date: '2026-04-08'
+    sha256: b5a194b9c4b7bd3029961367af2b632ab311d1fbe953d540820659a6b09008a0
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  lbnl_report:
+    path: snapshots/lbnl_2025_update.pdf
+    source_id: LBNL2025Update
+    url: https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update
+    publication_date: '2026-06-18'
+    sha256: 7ba1c9c838aafc6ad72869df9b3e125b2bf3bfeac0e24405163b7af8c0cb28b3
+    media_type: application/pdf
+  epri_faq:
+    path: snapshots/epri_2026.pdf
+    source_id: EPRI2026
+    url: https://restservice.epri.com/publicattachment/96784
+    publication_date: '2026-02'
+    sha256: aacbde86d923ace950644f06edd75324e7ef1d58b629d33edec45062b54f4521
+    media_type: application/pdf
+  eia_figures:
+    path: snapshots/eia_aeo2026_figures.xlsx
+    source_id: EIAAEO2026
+    url: https://www.eia.gov/outlooks/aeo/excel/Narrative_Figures.xlsx
+    publication_date: '2026-04-08'
+    sha256: df4f0f741d8521a7166501063fee12d1bacd5e72291ce5dd55876ded85fb0556
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  eia_table5_baseline:
+    path: snapshots/eia_aeo2026_table5_baseline.xlsx
+    source_id: EIAAEO2026
+    url: https://www.eia.gov/outlooks/aeo/excel/aeotab5.xlsx
+    publication_date: '2026-04-08'
+    sha256: c6c44413610a1496920c0c5e6b9fddc6c4ade7fbb770291cb5ffd9c79c634430
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    role: corroborating original table in quadrillion Btu, not used for normalized TWh to avoid conversion rounding
+  eia_table5_high:
+    path: snapshots/eia_aeo2026_table5_high.xlsx
+    source_id: EIAAEO2026
+    url: https://www.eia.gov/outlooks/aeo/excel/sidecases/higheldmd/aeotab5.xlsx
+    publication_date: '2026-04-08'
+    sha256: c7ab4814f65dc8c8ca0c30d7a38c282a116d43602367055a1d15f45dba5d6480
+    media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  eia_article:
+    path: snapshots/eia_article.html
+    source_id: EIAAEO2026
+    url: https://www.eia.gov/todayinenergy/detail.php?id=67704
+    publication_date: '2026-05-19'
+    sha256: b623b23d2f93667edee7eca53011cd457db0798a0a4c141607bf95779ed8192e
+    media_type: text/html
+    role: scope and efficiency evidence; mutable page, retain pinned snapshot
+  epri_site:
+    path: snapshots/epri_site.html
+    source_id: EPRI2026
+    url: https://powering-intelligence.epri.com/
+    publication_date: '2026-02'
+    sha256: da4ab2fd7884993d7cd4daab26ae09fbed759a220c2b310d49e732e472eaf10c
+    media_type: text/html
+    role: companion site entry point only; JavaScript application shell, not numerical evidence
+transcribed_points:
+  - {source_id: LBNL2025Update, source_case: low, year: 2024, value_twh: 192, prediction_or_observation: historical_estimate, snapshot_id: lbnl_report, source_locator: 'printed p8 Total Energy Use; common historical estimate across cases'}
+  - {source_id: LBNL2025Update, source_case: reference, year: 2024, value_twh: 192, prediction_or_observation: historical_estimate, snapshot_id: lbnl_report, source_locator: 'printed p8 Total Energy Use'}
+  - {source_id: LBNL2025Update, source_case: reference, year: 2028, value_twh: 464, prediction_or_observation: prediction, snapshot_id: lbnl_report, source_locator: 'printed p8 Total Energy Use; Reference Case forecast for 2028'}
+  - {source_id: LBNL2025Update, source_case: high, year: 2024, value_twh: 192, prediction_or_observation: historical_estimate, snapshot_id: lbnl_report, source_locator: 'printed p8 Total Energy Use; common historical estimate across cases'}
+  - {source_id: LBNL2025Update, source_case: low, year: 2030, value_twh: 521, prediction_or_observation: prediction, snapshot_id: lbnl_report, source_locator: 'printed p9 Table 2 Compounded Uncertainty-Low'}
+  - {source_id: LBNL2025Update, source_case: reference, year: 2030, value_twh: 649, prediction_or_observation: prediction, snapshot_id: lbnl_report, source_locator: 'printed p9 Table 2 Reference Case'}
+  - {source_id: LBNL2025Update, source_case: high, year: 2030, value_twh: 843, prediction_or_observation: prediction, snapshot_id: lbnl_report, source_locator: 'printed p9 Table 2 Compounded Uncertainty-High'}
+  - {source_id: EPRI2026, source_case: low, year: 2030, value_twh: 380, prediction_or_observation: prediction, snapshot_id: epri_faq, source_locator: 'FAQ p1 roughly 380-790 TWh; approximate lower endpoint'}
+  - {source_id: EPRI2026, source_case: high, year: 2030, value_twh: 790, prediction_or_observation: prediction, snapshot_id: epri_faq, source_locator: 'FAQ p1 roughly 380-790 TWh; approximate upper endpoint'}

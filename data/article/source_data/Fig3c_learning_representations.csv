@@ -1,0 +1,14 @@
+representation,family,new_plant_cost_100gw_usd_per_kw,cost_floor_usd_per_kw,reduction_at_100gw
+"Component, reference rates",Component-based,8996.13,5844.18,0.153498
+"Component, rates ×0.5 / 0",Component-based,9964.09,7864.93,0.0624172
+"Component, rates ×2 / ×3",Component-based,7670.13,5844.18,0.278269
+Contingency scales with cost,Component-based,8631.99,4776.48,0.187762
+Contingency + indirects learn,Component-based,8097.09,2235.9,0.238094
+first-plant premium learns,Component-based,7502.4,3288.97,0.294052
+"Two buckets, onsite per site",Component-based,7690.57,7098.1,0.276347
+"Two buckets, fleet-wide",Component-based,5874.43,0,0.447238
+System learning 10%,System learning,5488.5,2125.48,0.483553
+System learning 15%,System learning,4151.32,2125.48,0.609377
+Onsite experience counted per module,Component-based,8945.77,5844.18,0.158237
+Onsite experience not shared,Component-based,9455.34,7864.93,0.110288
+System learning 20%,System learning,3305.39,2125.48,0.688975

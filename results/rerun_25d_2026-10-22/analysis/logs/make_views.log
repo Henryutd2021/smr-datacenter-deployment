@@ -1,0 +1,20 @@
+stage stage1_l3: ready
+stage stage1_main: ready
+stage stage2_fixed: ready
+stage stage3_l3: ready
+stage stage4_fixed: ready
+stage stage4_l3: ready
+{"view": "main", "built": true, "status": "done", "n_runs": 292, "expected": 292, "n_error": 0}
+{"view": "anchors", "built": true, "status": "done", "n_runs": 4, "expected": 4, "n_error": 0}
+{"view": "l3_frontiers", "built": true, "status": "done", "n_runs": 36, "expected": 36, "n_error": 0}
+{"view": "floor_sensitivity", "built": true, "status": "done", "n_runs": 6, "expected": 6, "n_error": 0}
+{"view": "fixed_manufacturing", "built": true, "status": "done", "n_runs": 24, "expected": 24, "n_error": 0}
+{"view": "new_fixed", "built": true, "status": "done", "n_runs": 20, "expected": 20, "n_error": 0}
+{"view": "new_l3", "built": true, "status": "done", "n_runs": 2, "expected": 2, "n_error": 0}
+{"view": "min_support_low20_s2035", "built": true, "status": "done", "n_runs": 1, "expected": 1, "n_error": 0}
+{"view": "min_support_s2040", "built": true, "status": "done", "n_runs": 1, "expected": 1, "n_error": 0}
+{"view": "min_support_low15_s2035", "built": true, "status": "done", "n_runs": 1, "expected": 1, "n_error": 0}
+{"view": "min_support_high20_s2035", "built": true, "status": "done", "n_runs": 1, "expected": 1, "n_error": 0}
+{"view": "new_fixed4", "built": true, "status": "done", "n_runs": 6, "expected": 6, "n_error": 0}
+{"view": "diag4", "built": true, "status": "done", "n_runs": 2, "expected": 2, "n_error": 0}
+{"view": "min_support_long", "built": true, "status": "done", "n_runs": 5, "expected": 5, "n_error": 0}

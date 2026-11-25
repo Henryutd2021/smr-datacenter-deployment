@@ -1,0 +1,121 @@
+# Uncertainty priors. Every continuous prior states its distribution
+# parameters directly (triangular: low / mode / high; lognormal: median and p95 with an optional p05 consistency check;
+# uniform: low / high; constant: value) inside physical bounds; the 5 / 50 / 95 % quantiles in the built table are
+# DERIVED from the distribution, never inputs. Parameters in one correlation_group share a common factor with loading
+# rho times the signed per-parameter factor_loading (default +1); the Monte Carlo correlation_case scales rho.
+# Optional hierarchical sampling uses explicit national / region / object variance shares that sum to one.
+# Its default is national: 1, region: 0, object: 0. No regional or object calibration is implied by that default.
+# object_type: demand | site | edge | design | policy | outside_option | buyer.  apply: multiplier | additive | absolute.
+correlation_groups:
+  demand_realization: {rho: 0.6, note: "tracker-reported projects share market and financing conditions"}
+  demand_timing:      {rho: 0.0}
+  demand_growth:      {rho: 0.0}
+  buyer:              {rho: 0.3, note: "willingness to pay, tenor and flexibility move with the same buyer conditions"}
+  cost:               {rho: 0.5, note: "FOAK escalation and construction delay are linked through project execution risk"}
+  finance:            {rho: 0.0}
+  learning:           {rho: 0.3}
+  supply_chain:       {rho: 0.0}
+  grid:               {rho: 0.5, note: "congestion factor: less headroom, longer waits and costlier upgrades together"}
+  market:             {rho: 0.3}
+  policy:             {rho: 0.0, note: "sunset timing and credit monetisation are separate mechanisms"}
+priors:
+  - {parameter_id: demand_realization_under_construction, object_type: demand, distribution: triangular, low: 0.70, mode: 0.90, high: 1.00, bounds: [0, 1],
+     correlation_group: demand_realization, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption on tracker-reported under-construction capacity (disclosed != commissioned)", notes: "share of announced under-construction capacity that materialises (continuous share)"}
+  - {parameter_id: demand_realization_planned, object_type: demand, distribution: triangular, low: 0.15, mode: 0.50, high: 0.85, bounds: [0, 1],
+     correlation_group: demand_realization, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption; planned records are of uneven quality", notes: "share of announced planned capacity that materialises"}
+  - {parameter_id: demand_realization_gw_scale, object_type: demand, distribution: triangular, low: 0.02, mode: 0.25, high: 0.65, bounds: [0, 1],
+     correlation_group: demand_realization, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption; rows or campuses >= 2,000 MW are flagged gw_scale_announcement", notes: "realisation share of GW-scale announcements (provisional prior centre)"}
+  - {parameter_id: service_year_shift_years, object_type: demand, distribution: triangular, low: -1.0, mode: 1.0, high: 4.0, bounds: [-3, 10],
+     correlation_group: demand_timing, apply: additive, scenario_overrides: {},
+     source: "analyst assumption on commissioning slippage of tracker-reported service years", notes: "years added to every pipeline service year (negative = earlier)"}
+  - {parameter_id: existing_load_growth_rate, object_type: demand, distribution: triangular, low: -0.01, mode: 0.0, high: 0.03, bounds: [-0.05, 0.10],
+     correlation_group: demand_growth, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption (existing stock utilisation drift)", notes: "annual growth of operating cluster load beyond the pipeline"}
+  - {parameter_id: training_flexible_share, object_type: demand, distribution: triangular, low: 0.10, mode: 0.30, high: 0.60, bounds: [0, 1],
+     correlation_group: buyer, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption on the share of AI-training-like new load that is location-flexible", notes: "caps (never raises) the migration case share for training-like load"}
+  - {parameter_id: buyer_wtp_multiplier, object_type: buyer, distribution: triangular, low: 0.5, mode: 1.0, high: 1.5, bounds: [0, 3],
+     correlation_group: buyer, apply: multiplier, scenario_overrides: {},
+     source: "analyst assumption around the price-stack CFE / speed premia", notes: "multiplier on the clean-firm and speed value"}
+  - {parameter_id: ppa_tenor_years, object_type: buyer, distribution: triangular, low: 10, mode: 20, high: 30, bounds: [5, 40],
+     correlation_group: buyer, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption; hyperscaler nuclear PPAs disclosed at 20 years", notes: "contract years of the frozen batch contract"}
+  - {parameter_id: foak_escalation, object_type: design, distribution: triangular, low: -0.10, mode: 0.25, high: 1.04, bounds: [-0.3, 2.0],
+     correlation_group: cost, apply: absolute, scenario_overrides: {},
+     source: "Vanatta et al. (2025) FOAK escalation cases (+10/+25/+50/+61/+104 %)", notes: "multiplier - 1 on every component first-unit cost"}
+  - {parameter_id: wacc, object_type: design, distribution: triangular, low: 0.05, mode: 0.07, high: 0.10, bounds: [0.02, 0.15],
+     correlation_group: finance, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption (7 % real; experiment G sensitivities 3 / 10 %)", notes: "project weighted average cost of capital (real)"}
+  - {parameter_id: construction_delay_years, object_type: design, distribution: triangular, low: 0, mode: 1, high: 5, bounds: [0, 10],
+     correlation_group: cost, apply: absolute, scenario_overrides: {},
+     source: "experiment G cells (+0/+2/+5 years)", notes: "non-negative years added to every design's construction time (earlier completion is a separate schedule-shift question)"}
+  - {parameter_id: factory_learning_rate_multiplier, object_type: design, distribution: triangular, low: 0.5, mode: 1.0, high: 2.0, bounds: [0, 3],
+     correlation_group: learning, apply: multiplier, scenario_overrides: {},
+     source: "workbook tier-A PERT priors span roughly half to double the base rates", notes: "multiplier on every factory-clock component learning rate"}
+  - {parameter_id: onsite_learning_rate_multiplier, object_type: design, distribution: triangular, low: 0.0, mode: 1.0, high: 3.0, bounds: [0, 5],
+     correlation_group: learning, apply: multiplier, scenario_overrides: {},
+     source: "bottom-up onsite learning ~1 % vs the paper's 5 %", notes: "multiplier on every site-clock component learning rate"}
+  - {parameter_id: manufacturing_growth, object_type: design, distribution: triangular, low: 0.0, mode: 0.2, high: 0.3, bounds: [0, 0.5],
+     correlation_group: supply_chain, apply: absolute, scenario_overrides: {},
+     source: "Vanatta et al. (2025) 20 %/yr cap growth; experiment G 0-30 %", notes: "annual growth of the per-design manufacturing cap (full-model stage only)"}
+  - {parameter_id: national_manufacturing_cap_multiplier, object_type: design, distribution: triangular, low: 0.5, mode: 1.0, high: 1.5, bounds: [0.1, 3],
+     correlation_group: supply_chain, apply: multiplier, scenario_overrides: {},
+     source: "analyst assumption on the aggregate order ceiling", notes: "multiplier on national_manufacturing_cap_mwe_per_yr (full-model stage only)"}
+  - {parameter_id: fuel_supply_multiplier, object_type: design, distribution: triangular, low: 0.5, mode: 1.0, high: 1.5, bounds: [0.1, 3],
+     correlation_group: supply_chain, apply: multiplier, scenario_overrides: {},
+     source: "analyst assumption on LEU/HALEU fabrication and enrichment build-out", notes: "multiplier on every fuel-class supply path (full-model stage only)"}
+  - {parameter_id: grid_headroom_factor, object_type: edge, distribution: triangular, low: 0.15, mode: 0.30, high: 0.50, bounds: [0, 1],
+     correlation_group: grid, factor_loading: -1.0, apply: absolute, scenario_overrides: {constrained: 0.15, optimistic: 0.5},
+     source: "analyst assumption; no public hosting-capacity data", notes: "multiplier on the voltage-class proxy capacity of grid-access edges (proxy, not observed headroom)"}
+  - {parameter_id: interconnection_lead_years_multiplier, object_type: edge, distribution: triangular, low: 0.6, mode: 1.0, high: 1.6, bounds: [0.2, 3],
+     correlation_group: grid, apply: multiplier, scenario_overrides: {},
+     source: "LBNL Queued Up 2026 IR-to-COD interquartile spread by region (generation-side queue, survivor sample)", notes: "multiplier on the regional median lead time"}
+  - {parameter_id: delivery_adder_multiplier, object_type: edge, distribution: triangular, low: 0.5, mode: 1.0, high: 2.0, bounds: [0, 4],
+     correlation_group: grid, apply: multiplier, scenario_overrides: {},
+     source: "analyst assumption around the tier adders (transmission-level delivery 8 USD/MWh)", notes: "multiplier on every edge delivery adder"}
+  - {parameter_id: network_upgrade_cost_multiplier, object_type: edge, distribution: lognormal, median: 1.0, p95: 2.5, p05: 0.4, bounds: [0.1, 10],
+     correlation_group: grid, apply: multiplier, scenario_overrides: {},
+     source: "LBNL interconnection cost studies report wide right-skewed upgrade-cost distributions", notes: "multiplier on the tier network-upgrade / private-wire cost"}
+  - {parameter_id: outside_option_price_multiplier, object_type: outside_option, distribution: triangular, low: 0.8, mode: 1.0, high: 1.3, bounds: [0.3, 3],
+     correlation_group: market, apply: multiplier, scenario_overrides: {},
+     source: "analyst assumption on the flat real 2024 price path", notes: "multiplier on the cluster outside-option base price"}
+  - {parameter_id: outside_cfe_adder, object_type: outside_option, distribution: triangular, low: 10.0, mode: 25.0, high: 50.0, bounds: [0, 150],
+     correlation_group: market, apply: absolute, scenario_overrides: {},
+     source: "analyst assumption on a 24/7 CFE portfolio premium (cost-basis dollars)", notes: "USD/MWh premium of the clean-firm grid option over plain grid supply"}
+  - {parameter_id: policy_sunset_shift_years, object_type: policy, distribution: triangular, low: -2, mode: 0, high: 3, bounds: [-5, 10],
+     correlation_group: policy, apply: additive, scenario_overrides: {},
+     source: "analyst assumption on legislative uncertainty of the 48E phase-out (structural cases preferred)", notes: "years added to the ITC/PTC phase-down and sunset; the first eligible year stays fixed"}
+  - {parameter_id: policy_credit_value_multiplier, object_type: policy, distribution: triangular, low: 0.7, mode: 0.95, high: 1.0, bounds: [0, 1],
+     correlation_group: policy, apply: multiplier, scenario_overrides: {},
+     source: "analyst assumption (transferability discount / monetisation haircut on credits)", notes: "multiplier on the ITC and PTC values actually monetised"}
+structural:
+  - {parameter_id: delivery_tier_set, object_type: edge, choices: [T1, T1+T2, T1+T2+T3, T1+T2+T3+T4], central: T1+T2+T3}
+  - {parameter_id: siting_scenario, object_type: site, choices: [S0_baseline_open, S1_screen_moderate, S2_screen_strict, S3_state_gates, S8_all_constraints], central: S2_screen_strict}
+  - {parameter_id: learning_clock, object_type: design, choices: [order, cod], central: order}
+  - {parameter_id: onsite_learning_milestone, object_type: design, choices: [cod, order], central: cod}
+  - {parameter_id: migration_case, object_type: demand, choices: [M0, M1, M2, M3], central: M0}
+  - {parameter_id: objective, object_type: policy, choices: [resource_net_of_service_value, resource_cost, private_cost], central: resource_net_of_service_value}
+  - {parameter_id: buyer_pooling, object_type: buyer, choices: [individual, pooled_procurement], central: individual}
+  - {parameter_id: existing_load_turnover, object_type: demand, choices: [open, gradual, new_only], central: open}
+  - {parameter_id: policy_package, object_type: policy, choices: [P0_48e, P1_no_support, P2_itc_extended, P3_ptc, P4_carbon190, P4b_48e_plus_carbon190, P5_clean_firm_premium, P6_loan_guarantee, P7_grant_pool, P8_state_gate_delay, P9_accelerated_interconnection, P10_combined_package], central: P0_48e}
+data_gap_register:
+  - {gap_id: substation_hosting_capacity, item: "substation hosting capacity / spare transformer capacity", status: "no national public layer; HIFLD copy carries voltage, line count and status only",
+     importance: high, treatment: "voltage-class proxy x headroom factor at the site's grid node, constrained / central / optimistic cases", prior_ids: [grid_headroom_factor]}
+  - {gap_id: transmission_thermal_capacity, item: "transmission thermal capacity / flowgate deliverability", status: "line geometry available, ATC not public nationally",
+     importance: high, treatment: "no nodal power flow; edge and node caps are proxies; T3 sleeved only inside the same ISO with a modelled deliverability factor", prior_ids: [grid_headroom_factor, delivery_adder_multiplier]}
+  - {gap_id: interconnection_queue, item: "ISO / utility interconnection queues", status: "LBNL Queued Up 2026 workbook archived (generation-side queue, not load interconnection)",
+     importance: medium_high, treatment: "regional lead-time priors and queue congestion proxy, not a hard constraint", prior_ids: [interconnection_lead_years_multiplier]}
+  - {gap_id: fibre_routes, item: "fibre routes / dark fibre", status: "not public (FCC BDC is availability, not routes; commercial sources licensed)",
+     importance: medium, treatment: "PeeringDB facility distance and net / IX counts as a fibre-rich proxy affecting latency class only", prior_ids: []}
+  - {gap_id: service_year, item: "data-center service year / phase timeline", status: "year_expected present for 26 % of planned and 53 % of under-construction national rows",
+     importance: high, treatment: "status-specific lag distributions and a global slippage prior", prior_ids: [service_year_shift_years, demand_realization_planned, demand_realization_under_construction]}
+  - {gap_id: buyer_contracts, item: "buyer contracts / PPA tenor / credit quality", status: "not public",
+     importance: high, treatment: "operator-class willingness score, WTP multiplier and PPA tenor priors; requirements only with verifiable evidence", prior_ids: [buyer_wtp_multiplier, ppa_tenor_years]}
+  - {gap_id: parcel_ownership, item: "parcel ownership / zoning", status: "no licence-free national parcel data", importance: medium, treatment: "not modelled; case studies would use county parcel data", prior_ids: []}
+  - {gap_id: water_rights, item: "water rights / 7Q10 low flow", status: "no national 7Q10 dataset", importance: medium, treatment: "NHD mean-annual-flow classes and cooling-source distance as proxies; dry-cooling archetype option", prior_ids: []}
+  - {gap_id: supply_chain, item: "IPWR77 supply chain (LEU/LEU+ fuel supply, forgings, NRC queue)", status: "literature / vendor statements only; fuel intensities and supply paths are scenario assumptions", importance: high, treatment: "module manufacturing cap growth or explicit path, national MWe/yr order ceiling, LEU heavy-metal supply path; multipliers as priors", prior_ids: [manufacturing_growth, national_manufacturing_cap_multiplier, fuel_supply_multiplier]}
+  - {gap_id: policy_values, item: "current federal / state policy values", status: "change with legislation; central 48E / 45Y values as verified 2026-09-16",
+     importance: high, treatment: "policy cases file plus sunset-shift and credit-value priors; re-verify against IRS / Treasury / DOE before publication", prior_ids: [policy_sunset_shift_years, policy_credit_value_multiplier]}

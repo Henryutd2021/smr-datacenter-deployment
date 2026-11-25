@@ -1,0 +1,10 @@
+{
+  "source": "US Census Bureau Cartographic Boundary Files, 2023, states, 1:5,000,000",
+  "download_url": "https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_5m.zip",
+  "landing_page": "https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html",
+  "retrieved_utc": "2026-09-08T21:33:00.282708+00:00",
+  "filename": "cb_2023_us_state_5m.zip",
+  "bytes": 1121952,
+  "sha256": "0f606018e81fe99a204d08aa7ac1f8d00516143ddc95900b79eeecfee65da8c3",
+  "usage": "Offline state outlines for data-center geography figures. No changes to original archive."
+}

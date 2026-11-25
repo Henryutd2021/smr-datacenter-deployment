@@ -1,0 +1,49 @@
+﻿规则ID,主题,要求摘要,适用范围/触发,约束性质,选址所需数据/材料,例外及误读提醒,主要法条/规范,核验等级,来源URL
+E01,环境审查/替代场址,按NRC Part51及相关机构程序开展环境审查；评价合理替代、无项目方案及环境影响,需要联邦许可、土地授权或资助等适用项目,程序＋实质许可条件,环境报告、备选场地/冷却技术、生态水文、社会经济和累积影响材料,并非所有微反应堆必走同一EIS程序；豁免/EA/通用分析能否适用须核实，Part57草案不能提前使用,NEPA；10CFR51,A/B 分项已核,"https://www.ecfr.gov/current/title-10/chapter-I/part-51/subpart-A/subject-group-ECFR7b7bc185a88ae9a/section-51.20
+https://www.federalregister.gov/documents/2026/05/01/2026-08550/licensing-requirements-for-microreactors-and-other-reactors-with-comparable-risk-profiles"
+E02,取水权与供水许可,取得实际可用且合法的地表/地下水取用或供水权；容量、用途、地点和枯水期受约束,需取水/供水的配置,州/流域水权与资源约束,取水量、耗水量、最低流量、旱期配给、井/河流、契约与许可证期限,离河近不代表有取水权；旧煤电取水许可不一定覆盖新核电,各州水法；流域法规,A/B 分项已核,"https://www.srbc.gov/regulatory/regulations/docs/susquehanna-river-basin-commission-regulation-projects-cfr.pdf
+https://nj.gov/drbc/programs/project/background.html
+https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+E03,排水与热排放,取得适用NPDES及州水质许可；控制水温、化学物质和其他污染物,向受管辖水体点源排放,排放许可/运行条件,排水量、温度、受纳水体水质标准、混合区、模型和采样计划,核电并非因低碳就免除水污染许可；热排放变通不是自动获准,CWA402、316(a)；州授权NPDES,B 官方制度已核；具体排放限值逐水体确定,"https://www.epa.gov/cwa-401/overview-cwa-section-401-certification
+https://www.epa.gov/cooling-water-intakes
+https://nj.gov/drbc/programs/project/background.html"
+E04,冷却水取水生态要求,新设施达到125.81条件时按316(b)控制撞击/卷吸，采用适用最佳可用取水技术要求,设计取水>2MGD且至少一取水结构取水≥25%用于冷却等条件,位置/设计/运行要求,鱼类/卵幼体、季节性流量、取水速度和配置、循环冷却方案,2MGD是该子部触发阈值，不是所有核电最大可用水量；既有设施规则不同,40CFR125 SubpartI，CWA316(b),A/B 分项已核,https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-125/subpart-I
+E05,州/部落水质认证,相关可能造成排放的联邦许可/批准须取得适用401认证或有效放弃,适用联邦许可项目,跨层级许可前置,州/部落水质标准、工程图、排放及湿地影响,401有程序期限、管辖和条件限制；本表未把拟议修法当现行规则,CWA401,A/B 分项已核,https://www.epa.gov/cwa-401/overview-cwa-section-401-certification
+E06,湿地/水体填挖,涉及受管辖水域填方/疏浚时申请404许可，优先避免、再减少、补偿影响,受管辖水域中的施工,环境许可,现场湿地划界、管辖判定、替代方案、补偿计划,NWI湿地图≠最终联邦管辖边界；联邦WOTUS与州湿地范围不一致,CWA404；40CFR230,A/B 分项已核,https://www.epa.gov/cwa-404/permit-program-under-cwa-section-404
+E07,通航水域,在通航水域内、上方或影响航行的结构/工程取得Section10许可,取排水口、码头、桥、管道等,许可前置,航道、通航净空、河床工程及施工方案,反应堆主体不在河里，取水管、码头仍可能触发许可,Rivers and Harbors Act §10,A/B 分项已核,https://www.spl.usace.army.mil/Missions/Regulatory/Jurisdictional-Determination/Section-10-of-the-Rivers-Harbors-Act/
+E08,联邦土木工程,改变/占用/影响联邦防洪堤、坝、航道等工程时取得408许可,有关附属水工/线性工程,许可前置,联邦工程资产界线、设计、公共利益和原功能影响,不能只筛反应堆地块，须把全部连接工程纳入,33USC408,A/B 分项已核,https://www.usace.army.mil/Missions/Civil-Works/Section408/
+E09,跨州流域审批,SRBC/DRBC等流域机构另行管制取水、耗水、引水或排放等,项目位于流域管辖范围,区域许可/运行约束,流域界、取水/耗水、旱期限流、费用/补偿、既有docket,SRBC水量审批不是县用地批准；不同流域机构权限不一样,18CFR806；Delaware River Basin Compact §3.8,A/B 分项已核,"https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf
+https://www.srbc.gov/regulatory/regulations/docs/susquehanna-river-basin-commission-regulation-projects-cfr.pdf
+https://nj.gov/drbc/programs/project/background.html"
+E10,饮用水水源保护,州/地方供水源与井口保护区可能限制工业用途或要求特殊证明,进入相应保护区/集水区,区域限制/用途许可,法定保护区边界、井位、水文联系、危险品和排水,保护区不是统一圆形固定半径；Alaska明确存在无不利影响证明例外,州/地方源水规则；Alaska18AAC87.300,A/B 分项已核,"https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+https://ecode360.com/38558514"
+E11,Sole Source Aquifer,受联邦财政资助、位于指定SSA审查区且可能污染水源的项目接受EPA审查,联邦财务援助＋SSA审查区等条件,资助条件/水源审查,SSA法定边界、资金结构、地下水污染风险,不是所有SSA上的私人项目都自动受同一审查，也不是全国核电绝对禁建区,SDWA1424(e),A/B 分项已核,https://www.epa.gov/dwssa/sole-source-aquifer-project-review
+E12,海岸带一致性,相关联邦许可项目应符合获批准州海岸管理计划的适用可执行政策,对沿海资源/利用有相关影响,州一致性/联邦程序,海岸管理边界、州可执行政策、湿地/景观/用海及材料,可能影响内陆但影响沿海资源的附属设施；不是统一距海岸X米禁建,CZMA307；15CFR930,A/B 分项已核,https://coast.noaa.gov/czm/act/sections/
+E13,濒危物种/关键栖息地,联邦行动触发ESA7咨询时，应避免危及物种存续及破坏性改变关键栖息地,可能影响受保护物种/栖息地的联邦行动,咨询＋实质保护,物种调查、季节、栖息地、取排水/输电/施工影响,关键栖息地不是全国统一一律禁建；特定州如Alaska另有硬退距,ESA7；50CFR402,A/B 分项已核,"https://www.fws.gov/services/consultation-and-technical-assistance/esa-section-7-consultation
+https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+E14,历史文化与部落资源,履行Section106识别、评估和咨询，处理历史遗产/考古/文化资源影响,联邦undertaking及其影响区域,程序/缓解条件,APE影响区域、历史登记/资格、遗址调查、SHPO/THPO/部落咨询,咨询并非一般性无限否决权；实际土地所有权同意是另一项,NHPA106；36CFR800,A/B 分项已核,"https://www.achp.gov/digital-library-section-106-landing/section-106-applicant-toolkit
+https://www.achp.gov/training-guidance/106-resources-Indian-tribes"
+E15,国家野生风景河流,联邦协助水资源工程须审查对自由流动、水质和保护价值的影响,取水、护岸、桥梁、管线等影响指定/研究河流,保护性限制/审查,指定河段、法定价值、工程对水流和水质影响,不仅水电站会触发；核电取排水附属工程也需筛查,Wild and Scenic Rivers Act §7,A/B 分项已核,"https://www.fws.gov/rivers/project-review
+https://rivers.gov/question/what-types-projects-may-fall-under-purview-section-7-wild-scenic-rivers-act"
+E16,联邦公共土地,获得土地管理机构授权，并与土地管理计划和允许用途一致,BLM等联邦土地上的厂址/道路/管线,土地使用许可,产权、管理单元、用地计划、ROW/租赁、占地及恢复方案,BLM可再生能源费率/专项程序不能自动套用于核电；国家公园/荒野需独立法律审查,FLPMA TitleV；土地管理计划,A/B 分项已核,https://www.blm.gov/programs/lands-and-realty/rights-way
+E17,部落/信托土地,依土地地位取得适用部落/所有人同意和BIA租赁/通行权批准,Indian trust/restricted land及穿越工程,土地授权/政府间协调,土地权属、部落法、所有人同意、ROW和租赁、THPO咨询,不得将部落土地当普通县工业区；Part169的法定例外也须逐案检查,25CFR162/169,A/B 分项已核,"https://www.ecfr.gov/current/title-25/chapter-I/subchapter-H/part-169
+https://www.bia.gov/service/rights-of-way-individually-owned-indian-and-tribal-lands
+https://www.achp.gov/training-guidance/106-resources-Indian-tribes"
+E18,辅助燃烧设备空气许可,柴油机、锅炉及其他燃烧源可能需NSR/PSD、州施工许可或TitleV,达到有关源类别/排放/项目阈值,排放/建设许可,设备数量、功率、运行小时、NOx/PM/VOC等和周边空气质量,核反应本身无燃烧排放并不豁免辅助设备；共址数据中心的源聚合须另查,Clean Air Act；州实施计划,A/B 分项已核,"https://www.epa.gov/stationary-sources-air-pollution/clean-air-act-resources-data-centers
+https://www.epa.gov/title-v-operating-permits/who-has-obtain-title-v-permit"
+E19,施工雨水/侵蚀控制,扰动≥1英亩或属于最终≥1英亩共同开发计划的小地块，一般需适用施工雨水NPDES覆盖,受管辖施工雨水排放,施工前程序/现场控制,总扰动面积、施工分期、雨水计划、沉砂/侵蚀控制,1英亩是该许可触发值而不是SMR最小地块；许可可能由州或EPA签发,CWA402；construction general permits,A/B 分项已核,https://www.epa.gov/npdes/stormwater-discharges-construction-activities
+E20,地方土地/建筑/消防体系,核对用途允许、重划、附条件/特殊用途许可、总图、地块退界、高度、覆盖率和非核级建筑消防要求,具体县、市、town及特殊区,地方程序/尺寸条件,法定分区图、用途表、总图、公众听证、消防/噪声交通材料,核电未列入用途表不等于自动允许；州选址委员会可能改变地方许可权限,地方zoning/subdivision/building/fire codes,A/B 分项已核,"https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=
+https://ecode360.com/5064584
+https://www.surrycountyva.gov/DocumentCenter/View/1528
+https://ecode360.com/38558514"
+E21,噪声、照明、交通和视觉,在地方批准程序中评价并满足适用噪声、照明、道路、绿化、景观等条件,冷却设备、涡轮、备用机组、施工交通和园区,地方性能/项目条件,昼夜噪声、敏感点、灯光、车辆路线、视域分析,这些阈值常在一般工业条例而不在核电专章；未作全国县市逐条穷尽,地方许可条件,A/B 分项已核,"https://www.surrycountyva.gov/DocumentCenter/View/1528
+https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=
+https://ecode360.com/5064584"
+E22,既有污染及额外自然资源限制,棕地污染、油罐/危废、保护地契、优质农地、州野生生物/林地/洪泛区等需补充核验,触及这些资源/活动的项目,补充尽调清单,历史用途、环境场地调查、地契、保护地和当地保护范围,这是待逐地块核查项，不是本次已完成全部法规条文的清单,CERCLA/RCRA；州保护与土地法等,C 类别清单，具体条款未穷尽,"https://delcode.delaware.gov/title7/c070/index.html
+https://www.blm.gov/programs/lands-and-realty/rights-way
+https://www.ecfr.gov/current/title-10/chapter-I/part-51/subpart-A/subject-group-ECFR7b7bc185a88ae9a/section-51.20"
+E23,连接线及物流单独审批,场外输电、取排水管、道路/铁路/码头、大件运输可能各有独立选址与许可,连接设施和建设物流,独立许可依赖,全线廊道、交叉口、桥载、地役权、涉水/部落/公有地,只对反应堆中心点做GIS筛选会漏掉许可失败的连接廊道,各州线性工程法；FAA、USACE及BIA规则,A/B 分项已核,"https://www.spl.usace.army.mil/Missions/Regulatory/Jurisdictional-Determination/Section-10-of-the-Rivers-Harbors-Act/
+https://www.usace.army.mil/Missions/Civil-Works/Section408/
+https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77
+https://www.ecfr.gov/current/title-25/chapter-I/subchapter-H/part-169
+https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012"

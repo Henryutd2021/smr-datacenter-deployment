@@ -1,0 +1,23 @@
+{
+  "cases": 396,
+  "formal": 336,
+  "supplemental": 30,
+  "new": 30,
+  "formal_experiments": 21,
+  "fixed_main": 98,
+  "fixed_main_zero": 92,
+  "fixed_main_positive": 6,
+  "main_frontiers": 194,
+  "complete_plans": 194,
+  "positive_plans": 101,
+  "joint_passed": 56,
+  "max_funding_billion": 454.4985312852035,
+  "l3_counts": {
+    "threshold bracket closed": 32,
+    "above search limit": 4
+  },
+  "case_scope": "25d paper batch of 2026-10-22 (stages 1-3 from commit 980ef80; stage 4 from a later commit whose models are unchanged, by model fingerprint): 366 cases of the paper design + 30 new and diagnostic controls; L3 thresholds include 9 cells refined with longer time limits.",
+  "refined_cells": 9,
+  "snapshot_identity": "074d01873fbfa6e5bfdf9ccf48dfca47dda048f7c9576535c4b0b675a621d9be"
+}
+data.json bytes 8327454

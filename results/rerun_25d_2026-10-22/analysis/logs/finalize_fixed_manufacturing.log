@@ -1,0 +1,29 @@
+{
+  "n_runs": 24,
+  "n_manufacturing_annual_rows": 744,
+  "n_comparisons": 48,
+  "status_counts": {
+    "time_limit": 18,
+    "optimal": 6
+  },
+  "max_main_mip_gap": 0.006089690922140948,
+  "execution_identity_sha256": "e4a9cc4602d8ac4b1507b69f4e766a7d36acb9b0b781776aac7f5acf0ecab08b",
+  "execution_identity_unchanged": true,
+  "analysis_and_source_files_reverified": 102,
+  "source_selected_lines_and_snapshot_reverified": true,
+  "original_criterion_disagreements": 0,
+  "joint_passed": 18,
+  "joint_failed": 6,
+  "joint_passed_and_continued_through_2060": 0,
+  "post_sunset_negative_cohort_years_all_runs": 0,
+  "order_horizon_last_year": [
+    2060
+  ],
+  "source_thresholds_usd_per_mwh": {
+    "B1": 85.546875,
+    "B2": 30.46875
+  },
+  "source_threshold_cross_checks": [
+    "results/rerun_25d_2026-10-22/derived_prices.json"
+  ]
+}

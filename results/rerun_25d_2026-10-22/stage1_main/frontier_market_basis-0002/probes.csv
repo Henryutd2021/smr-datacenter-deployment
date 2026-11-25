@@ -1,0 +1,2 @@
+uplift,met,status,modules,npv_usd,bound_usd,gap,wall_s,time_limit_s,time_limit_hit,entry_year,entry_year_proven,undecided_years,decided_by
+0.0,True,optimal,6.0,416899772.333724,,,0.09533019410446286,300.0,False,2030,True,,solve

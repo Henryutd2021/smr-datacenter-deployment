@@ -1,0 +1,29 @@
+﻿事项ID,州/层级,限制类别,现行要求摘要,适用对象/门槛,是否固定距离,例外或变化,建模建议,核验等级,来源ID,原始来源URL
+S01,CA,废物处置前置,PRC25524.2永久高放废物处置设施条件；25524.1另有相关条件,新核电许可按法定范围,否,旧项目/特定法定例外须核；SMR不自动豁免,gate_pending_waste_condition,A2,CA,https://california.public.law/codes/public_resources_code_section_25524.2
+S02,CT,地方同意+废物条件,先进核电地方选择程序要求所在地及EPZ覆盖其他市镇同意；既有核电站址例外,§22a-136；PA25-173,EPZ决定参与市镇，不是统一禁建圆,既有站址时点2022-10-01；先进核电法律定义须核,municipal_consent_set depends on approved EPZ,A2/B,CT|CTDEEP,"https://law.justia.com/codes/connecticut/title-22a/chapter-446/section-22a-136/
+https://portal.ct.gov/deep/news-releases/news-releases---2025/deep-launches-informational-process-to-explore-new-nuclear-energy-capacity-in-connecticut"
+S03,HI,立法特别多数,州立法两院分别至少2/3批准,核裂变发电/规定的材料处置,否,不是不可改变的绝对禁建,legislative_supermajority_gate,A,HI,https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/05-CONST/CONST_0011-0008.htm
+S04,ME,全州公投/永久处置,全州选民批准；PUC证书及法定永久高放处置条件,35-A Ch43,否,核废物暂存许可不能自动替代永久处置条件,referendum_gate + waste_gate,A,ME|MEWASTE,"https://legislature.maine.gov/statutes/35-a/title35-Ach43sec0.html
+https://legislature.maine.gov/statutes/35-A/title35-Asec4374.html"
+S05,MA,立法认定+公投,1982Ch503§3规定立法认定及全州公投；§7其他许可顺序；§8祖父条款,新厂按法律定义/时点,否,2026改革议案未取得本次已生效确认；保留修法风险,legislature_gate + referendum_gate; law_status_uncertain_2026,A/C,MA|MAPROPOSED,"https://archives.lib.state.ma.us/server/api/core/bitstreams/83644ef4-7bd7-4246-9ead-438139f936cb/content
+https://malegislature.gov/Bills/194/H5151.Html"
+S06,MN,需求证书限制,216B.243subd3b禁止委员会发出适用新核电需求证书,先判断large energy facility法定定义,否,微反应堆不能未经容量/主体判断就一律归禁,CON_ineligibility_if_in_scope,A,MN,https://www.revisor.mn.gov/statutes/cite/216b.243
+S07,NY—LIPA,主体+服务区限制,PAL1020-T限制LIPA在其服务区建设/运营核电,LIPA，不是所有开发商与全州,否,NYPA上州核电政策不矛盾,owner_service_area_gate,A,NY|NYNEW,"https://www.nysenate.gov/legislation/laws/PBA/1020-T
+https://www.governor.ny.gov/news/governor-hochul-directs-new-york-power-authority-develop-zero-emission-advanced-nuclear-energy"
+S08,OR,永久处置+公投,469.595/.597：永久高放处置前置与全州公投,新核电EFSC证书,否,未核实县级SMR豁免法生效,waste_gate + referendum_gate,A,OR|ORRULE,"https://www.oregonlegislature.gov/bills_laws/ors/ors469.html
+https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=1592"
+S09,RI,州议会批准,42-64-14.1核电位置与建设的最终批准权保留州议会,新核电,否,地方禁用文字与州法优先权必须并列记录,legislative_approval_gate,A,RI,https://webserver.rilegislature.gov/Statutes/TITLE42/42-64/42-64-14.1.htm
+S10,VT,州议会批准,30VSA248(e)(1)新核电获CPG前须州议会批准,新建核电,否,不等于既有核电延寿条款/判决,legislative_approval_gate,A,VT,https://legislature.vermont.gov/statutes/section/30/005/00248
+S11,AK,场址+地方/立法,DEC核设施许可；非微反应堆立法指定土地；微反应堆适用18AAC87,微反应堆≤50MWe且符合定义,是，详见距离表,小型豁免的是特定土地指定要求而非全部地方/DEC许可,land_designation + state_permit + local_approval,A2/B,AKDEC|AKRULE,"https://dec.alaska.gov/commish/regulations/18-aac-87/
+https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+S12,IL,已撤销旧限制,2026撤销剩余新核电禁建障碍；一般许可保留,传统与小型核电,否,不能用2023年300MWe上限继续屏蔽大型机组,do_not_mask_as_moratorium_state,A/B,IL|ILACT,"https://www.illinois.gov/government/executive-orders/executive-order.executive-order-2026-01.2026.html
+https://www.ilga.gov/legislation/ILCS/details?ActID=1277&ActName=Public+Utilities+Act.&ChapAct=220+ILCS+5%2F&Chapter=&ChapterID=23&MajorTopic=&SeqEnd=17600000&SeqStart=11200000"
+S13,NJ,已改变废物门槛,2026-04-08签署CAFRA修法认可NRC批准储存路径,海岸区核电许可,否,不等于沿海随意建设，也不免湿地/水/地方条件,updated_waste_gate_not_old_ban,B,NJ,https://www.nj.gov/governor/news/2026/20260408a.shtml
+S14,AZ,被否决的豁免,SB1418提出的SMR/地方选址豁免被2026-06-19否决,拟豁免项目,否,不得作为现行排除地方管制的依据,proposed_exemption=false,B,AZVETO,https://azgovernor.gov/office-arizona-governor/news/2026/06/governor-katie-hobbs-legislative-action-update-0
+S15,DE海岸区,土地用途限制,新重工业一般禁入；14处既有工业场址特定转换许可,必须先由DNREC判定项目法定分类,非统一核电退距,不是全州核电禁令；20acre是定义特征非机械豁免,coastal_classification + conversion_permit,A,DE,https://delcode.delaware.gov/title7/c070/index.html
+S16,IN,特别许可证据,公用事业SMR CPCN须说明化石容量替代、旧址/近址资源、许可和公众教育计划,public utility拥有/运营等SMR,否,170IAC4-11-5(c)允许其他场址；不是煤电旧址硬条件,evidence_package_not_coal_only_mask,A2,IN5|IN7,"https://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-5
+https://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-7"
+S17,NE,军事设施邻近认证,10英里内项目有组件制造来源证明/相关例外,按70-1012项目范围,10mi触发认证，不是退距,NERC-CIP等例外按条文,conditional_supply_chain_review,A,NE,https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012
+S18,NC,自用证书例外,62-110.1(g)主要自用等电站可不需该CPCN，仍需信息报告,法定自用/非主要公众销售,否,NRC、环保、地方与互联不豁免,owner_use_specific_permit_exemption,A,NC,https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_62/GS_62-110.1.html
+S19,WY,旧煤电限定已改革,不再一律限退役煤电场址；工业选址社会经济与报告仍可能要求,NRC许可商业核电,否,融资/激励煤电资格与法律选址资格要区分,brownfield_preference_not_universal_gate,A2/A,WY|WY2022,"https://law.justia.com/codes/wyoming/title-35/chapter-11/article-21/section-35-11-2101/
+https://www.wyoleg.gov/Legislation/2022/HB0131"

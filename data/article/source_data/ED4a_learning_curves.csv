@@ -1,0 +1,482 @@
+basis,variant,plant,cum_gwe,plant_cost_usd_per_kw,price_usd_per_mwh,representation
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,"Component, reference rates"
+plant_bus,wacc7_20y_tail,2,0.924,10282.5,176.791,"Component, reference rates"
+plant_bus,wacc7_20y_tail,3,1.386,10133.3,174.663,"Component, reference rates"
+plant_bus,wacc7_20y_tail,4,1.848,10036.4,173.282,"Component, reference rates"
+plant_bus,wacc7_20y_tail,5,2.31,9964.91,172.262,"Component, reference rates"
+plant_bus,wacc7_20y_tail,6,2.772,9908.37,171.455,"Component, reference rates"
+plant_bus,wacc7_20y_tail,7,3.234,9861.74,170.791,"Component, reference rates"
+plant_bus,wacc7_20y_tail,8,3.696,9822.13,170.226,"Component, reference rates"
+plant_bus,wacc7_20y_tail,10,4.62,9757.41,169.303,"Component, reference rates"
+plant_bus,wacc7_20y_tail,12,5.544,9705.79,168.567,"Component, reference rates"
+plant_bus,wacc7_20y_tail,15,6.93,9644.01,167.686,"Component, reference rates"
+plant_bus,wacc7_20y_tail,18,8.316,9594.59,166.981,"Component, reference rates"
+plant_bus,wacc7_20y_tail,22,10.164,9541.24,166.221,"Component, reference rates"
+plant_bus,wacc7_20y_tail,26,12.012,9497.61,165.598,"Component, reference rates"
+plant_bus,wacc7_20y_tail,32,14.784,9444.33,164.839,"Component, reference rates"
+plant_bus,wacc7_20y_tail,38,17.556,9401,164.221,"Component, reference rates"
+plant_bus,wacc7_20y_tail,47,21.714,9348.31,163.47,"Component, reference rates"
+plant_bus,wacc7_20y_tail,56,25.872,9305.62,162.861,"Component, reference rates"
+plant_bus,wacc7_20y_tail,68,31.416,9259.06,162.197,"Component, reference rates"
+plant_bus,wacc7_20y_tail,83,38.346,9212.06,161.527,"Component, reference rates"
+plant_bus,wacc7_20y_tail,100,46.2,9168.84,160.91,"Component, reference rates"
+plant_bus,wacc7_20y_tail,122,56.364,9123.45,160.263,"Component, reference rates"
+plant_bus,wacc7_20y_tail,147,67.914,9081.57,159.666,"Component, reference rates"
+plant_bus,wacc7_20y_tail,178,82.236,9039.25,159.063,"Component, reference rates"
+plant_bus,wacc7_20y_tail,216,99.792,8997.13,158.462,"Component, reference rates"
+plant_bus,wacc7_20y_tail,262,121.044,8955.75,157.872,"Component, reference rates"
+plant_bus,wacc7_20y_tail,317,146.454,8915.54,157.299,"Component, reference rates"
+plant_bus,wacc7_20y_tail,385,177.87,8875.17,156.723,"Component, reference rates"
+plant_bus,wacc7_20y_tail,466,215.292,8836.11,156.166,"Component, reference rates"
+plant_bus,wacc7_20y_tail,565,261.03,8797.31,155.613,"Component, reference rates"
+plant_bus,wacc7_20y_tail,684,316.008,8759.39,155.072,"Component, reference rates"
+plant_bus,wacc7_20y_tail,829,382.998,8721.83,154.536,"Component, reference rates"
+plant_bus,wacc7_20y_tail,1004,463.848,8684.97,154.011,"Component, reference rates"
+plant_bus,wacc7_20y_tail,1217,562.254,8648.51,153.491,"Component, reference rates"
+plant_bus,wacc7_20y_tail,1475,681.45,8612.62,152.979,"Component, reference rates"
+plant_bus,wacc7_20y_tail,1787,825.594,8577.35,152.476,"Component, reference rates"
+plant_bus,wacc7_20y_tail,2165,1000.23,8542.6,151.981,"Component, reference rates"
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,2,0.924,10487.2,179.708,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,3,1.386,10428.3,178.869,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,4,1.848,10390.2,178.326,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,5,2.31,10362.1,177.925,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,6,2.772,10339.8,177.607,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,7,3.234,10321.4,177.345,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,8,3.696,10305.7,177.121,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,10,4.62,10280,176.755,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,12,5.544,10259.4,176.461,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,15,6.93,10234.6,176.108,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,18,8.316,10214.7,175.824,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,22,10.164,10193.1,175.516,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,26,12.012,10175.4,175.262,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,32,14.784,10153.5,174.951,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,38,17.556,10135.7,174.697,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,47,21.714,10113.9,174.386,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,56,25.872,10096.1,174.132,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,68,31.416,10076.6,173.854,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,83,38.346,10056.8,173.572,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,100,46.2,10038.4,173.31,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,122,56.364,10019.1,173.034,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,147,67.914,10001.1,172.778,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,178,82.236,9982.83,172.517,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,216,99.792,9964.52,172.256,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,262,121.044,9946.43,171.998,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,317,146.454,9928.75,171.746,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,385,177.87,9910.88,171.491,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,466,215.292,9893.49,171.243,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,565,261.03,9876.11,170.995,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,684,316.008,9859.02,170.752,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,829,382.998,9842,170.509,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,1004,463.848,9825.19,170.269,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,1217,562.254,9808.46,170.031,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,1475,681.45,9791.9,169.795,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,1787,825.594,9775.52,169.561,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,2165,1000.23,9759.29,169.33,"Component, rates ×0.5 / 0"
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,2,0.924,9879.94,171.05,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,3,1.386,9575.19,166.705,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,4,1.848,9383.51,163.971,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,5,2.31,9245.3,162.001,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,6,2.772,9138.12,160.472,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,7,3.234,9051.1,159.232,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,8,3.696,8978.18,158.192,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,10,4.62,8861.02,156.521,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,12,5.544,8769.35,155.214,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,15,6.93,8661.72,153.679,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,18,8.316,8577.28,152.475,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,22,10.164,8487.75,151.199,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,26,12.012,8415.8,150.173,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,32,14.784,8329.49,148.942,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,38,17.556,8260.54,147.959,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,47,21.714,8178.22,146.785,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,56,25.872,8112.74,145.851,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,68,31.416,8042.55,144.851,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,83,38.346,7973,143.859,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,100,46.2,7910.19,142.963,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,122,56.364,7845.42,142.04,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,147,67.914,7786.73,141.203,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,178,82.236,7728.45,140.372,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,216,99.792,7671.47,139.559,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,262,121.044,7616.51,138.776,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,317,146.454,7564.03,138.028,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,385,177.87,7512.28,137.289,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,466,215.292,7463.09,136.588,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,565,261.03,7415.07,135.903,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,684,316.008,7368.98,135.246,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,829,382.998,7324.11,134.606,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,1004,463.848,7280.85,133.99,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,1217,562.254,7238.8,133.39,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,1475,681.45,7198.12,132.81,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,1787,825.594,7158.83,132.25,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,2165,1000.23,7120.78,131.707,"Component, rates ×2 / ×3"
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,Contingency scales with cost
+plant_bus,wacc7_20y_tail,2,0.924,10205.5,175.693,Contingency scales with cost
+plant_bus,wacc7_20y_tail,3,1.386,10023,173.091,Contingency scales with cost
+plant_bus,wacc7_20y_tail,4,1.848,9904.53,171.401,Contingency scales with cost
+plant_bus,wacc7_20y_tail,5,2.31,9817.02,170.153,Contingency scales with cost
+plant_bus,wacc7_20y_tail,6,2.772,9747.87,169.167,Contingency scales with cost
+plant_bus,wacc7_20y_tail,7,3.234,9690.83,168.353,Contingency scales with cost
+plant_bus,wacc7_20y_tail,8,3.696,9642.37,167.663,Contingency scales with cost
+plant_bus,wacc7_20y_tail,10,4.62,9563.21,166.534,Contingency scales with cost
+plant_bus,wacc7_20y_tail,12,5.544,9500.06,165.633,Contingency scales with cost
+plant_bus,wacc7_20y_tail,15,6.93,9424.49,164.556,Contingency scales with cost
+plant_bus,wacc7_20y_tail,18,8.316,9364.05,163.694,Contingency scales with cost
+plant_bus,wacc7_20y_tail,22,10.164,9298.79,162.763,Contingency scales with cost
+plant_bus,wacc7_20y_tail,26,12.012,9245.42,162.002,Contingency scales with cost
+plant_bus,wacc7_20y_tail,32,14.784,9180.25,161.073,Contingency scales with cost
+plant_bus,wacc7_20y_tail,38,17.556,9127.24,160.317,Contingency scales with cost
+plant_bus,wacc7_20y_tail,47,21.714,9062.79,159.398,Contingency scales with cost
+plant_bus,wacc7_20y_tail,56,25.872,9010.57,158.654,Contingency scales with cost
+plant_bus,wacc7_20y_tail,68,31.416,8953.62,157.842,Contingency scales with cost
+plant_bus,wacc7_20y_tail,83,38.346,8896.13,157.022,Contingency scales with cost
+plant_bus,wacc7_20y_tail,100,46.2,8843.26,156.268,Contingency scales with cost
+plant_bus,wacc7_20y_tail,122,56.364,8787.73,155.476,Contingency scales with cost
+plant_bus,wacc7_20y_tail,147,67.914,8736.51,154.746,Contingency scales with cost
+plant_bus,wacc7_20y_tail,178,82.236,8684.74,154.008,Contingency scales with cost
+plant_bus,wacc7_20y_tail,216,99.792,8633.21,153.273,Contingency scales with cost
+plant_bus,wacc7_20y_tail,262,121.044,8582.6,152.551,Contingency scales with cost
+plant_bus,wacc7_20y_tail,317,146.454,8533.42,151.85,Contingency scales with cost
+plant_bus,wacc7_20y_tail,385,177.87,8484.03,151.146,Contingency scales with cost
+plant_bus,wacc7_20y_tail,466,215.292,8436.26,150.465,Contingency scales with cost
+plant_bus,wacc7_20y_tail,565,261.03,8388.79,149.788,Contingency scales with cost
+plant_bus,wacc7_20y_tail,684,316.008,8342.41,149.126,Contingency scales with cost
+plant_bus,wacc7_20y_tail,829,382.998,8296.46,148.471,Contingency scales with cost
+plant_bus,wacc7_20y_tail,1004,463.848,8251.38,147.828,Contingency scales with cost
+plant_bus,wacc7_20y_tail,1217,562.254,8206.78,147.192,Contingency scales with cost
+plant_bus,wacc7_20y_tail,1475,681.45,8162.88,146.567,Contingency scales with cost
+plant_bus,wacc7_20y_tail,1787,825.594,8119.73,145.951,Contingency scales with cost
+plant_bus,wacc7_20y_tail,2165,1000.23,8077.22,145.345,Contingency scales with cost
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,2,0.924,10129.3,174.606,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,3,1.386,9903.31,171.383,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,4,1.848,9754.38,169.26,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,5,2.31,9643.55,167.679,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,6,2.772,9555.5,166.424,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,7,3.234,9482.61,165.385,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,8,3.696,9420.51,164.499,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,10,4.62,9318.73,163.048,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,12,5.544,9237.26,161.886,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,15,6.93,9139.46,160.492,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,18,8.316,9061.02,159.373,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,22,10.164,8976.11,158.162,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,26,12.012,8906.52,157.17,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,32,14.784,8821.35,155.956,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,38,17.556,8751.93,154.966,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,47,21.714,8667.35,153.76,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,56,25.872,8598.68,152.781,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,68,31.416,8523.64,151.711,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,83,38.346,8447.74,150.628,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,100,46.2,8377.81,149.631,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,122,56.364,8304.24,148.582,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,147,67.914,8236.23,147.612,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,178,82.236,8167.38,146.631,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,216,99.792,8098.72,145.652,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,262,121.044,8031.16,144.688,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,317,146.454,7965.39,143.75,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,385,177.87,7899.23,142.807,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,466,215.292,7835.11,141.893,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,565,261.03,7771.3,140.983,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,684,316.008,7708.83,140.092,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,829,382.998,7646.84,139.208,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,1004,463.848,7585.91,138.339,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,1217,562.254,7525.53,137.478,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,1475,681.45,7465.99,136.629,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,1787,825.594,7407.35,135.793,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,2165,1000.23,7349.49,134.968,Contingency + indirects learn
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,first-plant premium learns
+plant_bus,wacc7_20y_tail,2,0.924,9888.63,171.174,first-plant premium learns
+plant_bus,wacc7_20y_tail,3,1.386,9588.83,166.899,first-plant premium learns
+plant_bus,wacc7_20y_tail,4,1.848,9398.45,164.184,first-plant premium learns
+plant_bus,wacc7_20y_tail,5,2.31,9259.77,162.207,first-plant premium learns
+plant_bus,wacc7_20y_tail,6,2.772,9151.2,160.659,first-plant premium learns
+plant_bus,wacc7_20y_tail,7,3.234,9062.31,159.391,first-plant premium learns
+plant_bus,wacc7_20y_tail,8,3.696,8987.24,158.321,first-plant premium learns
+plant_bus,wacc7_20y_tail,10,4.62,8865.42,156.584,first-plant premium learns
+plant_bus,wacc7_20y_tail,12,5.544,8768.98,155.209,first-plant premium learns
+plant_bus,wacc7_20y_tail,15,6.93,8654.37,153.575,first-plant premium learns
+plant_bus,wacc7_20y_tail,18,8.316,8563.33,152.276,first-plant premium learns
+plant_bus,wacc7_20y_tail,22,10.164,8465.64,150.884,first-plant premium learns
+plant_bus,wacc7_20y_tail,26,12.012,8386.22,149.751,first-plant premium learns
+plant_bus,wacc7_20y_tail,32,14.784,8289.78,148.376,first-plant premium learns
+plant_bus,wacc7_20y_tail,38,17.556,8211.8,147.264,first-plant premium learns
+plant_bus,wacc7_20y_tail,47,21.714,8117.52,145.92,first-plant premium learns
+plant_bus,wacc7_20y_tail,56,25.872,8041.56,144.837,first-plant premium learns
+plant_bus,wacc7_20y_tail,68,31.416,7959.17,143.662,first-plant premium learns
+plant_bus,wacc7_20y_tail,83,38.346,7876.45,142.482,first-plant premium learns
+plant_bus,wacc7_20y_tail,100,46.2,7800.78,141.403,first-plant premium learns
+plant_bus,wacc7_20y_tail,122,56.364,7721.75,140.276,first-plant premium learns
+plant_bus,wacc7_20y_tail,147,67.914,7649.23,139.242,first-plant premium learns
+plant_bus,wacc7_20y_tail,178,82.236,7576.31,138.203,first-plant premium learns
+plant_bus,wacc7_20y_tail,216,99.792,7504.11,137.173,first-plant premium learns
+plant_bus,wacc7_20y_tail,262,121.044,7433.55,136.167,first-plant premium learns
+plant_bus,wacc7_20y_tail,317,146.454,7365.34,135.194,first-plant premium learns
+plant_bus,wacc7_20y_tail,385,177.87,7297.2,134.223,first-plant premium learns
+plant_bus,wacc7_20y_tail,466,215.292,7231.61,133.287,first-plant premium learns
+plant_bus,wacc7_20y_tail,565,261.03,7166.77,132.363,first-plant premium learns
+plant_bus,wacc7_20y_tail,684,316.008,7103.73,131.464,first-plant premium learns
+plant_bus,wacc7_20y_tail,829,382.998,7041.59,130.578,first-plant premium learns
+plant_bus,wacc7_20y_tail,1004,463.848,6980.93,129.713,first-plant premium learns
+plant_bus,wacc7_20y_tail,1217,562.254,6921.2,128.861,first-plant premium learns
+plant_bus,wacc7_20y_tail,1475,681.45,6862.69,128.027,first-plant premium learns
+plant_bus,wacc7_20y_tail,1787,825.594,6805.46,127.211,first-plant premium learns
+plant_bus,wacc7_20y_tail,2165,1000.23,6749.36,126.411,first-plant premium learns
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,2,0.924,9524.01,165.975,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,3,1.386,9059.36,159.349,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,4,1.848,8762.18,155.112,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,5,2.31,8661.67,153.679,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,6,2.772,8585.65,152.595,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,7,3.234,8525.09,151.731,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,8,3.696,8475.13,151.019,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,10,4.62,8396.28,149.895,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,12,5.544,8335.79,149.032,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,15,6.93,8266.08,148.038,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,18,8.316,8212.37,147.272,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,22,10.164,8156.37,146.474,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,26,12.012,8112.05,145.842,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,32,14.784,8059.71,145.095,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,38,17.556,8018.54,144.508,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,47,21.714,7970.15,143.818,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,56,25.872,7932.25,143.278,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,68,31.416,7892.23,142.707,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,83,38.346,7853.18,142.15,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,100,46.2,7818.45,141.655,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,122,56.364,7783.18,141.152,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,147,67.914,7751.7,140.703,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,178,82.236,7720.91,140.264,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,216,99.792,7691.26,139.842,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,262,121.044,7663.09,139.44,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,317,146.454,7636.61,139.062,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,385,177.87,7610.89,138.696,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,466,215.292,7586.82,138.352,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,565,261.03,7563.69,138.023,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,684,316.008,7541.82,137.711,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,829,382.998,7520.86,137.412,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,1004,463.848,7500.97,137.128,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,1217,562.254,7481.93,136.857,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,1475,681.45,7463.8,136.598,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,1787,825.594,7446.56,136.352,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,2165,1000.23,7430.14,136.118,"Two buckets, onsite per site"
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,2,0.924,9524.01,165.975,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,3,1.386,9059.36,159.349,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,4,1.848,8762.18,155.112,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,5,2.31,8545.42,152.021,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,6,2.772,8375.83,149.603,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,7,3.234,8237.15,147.625,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,8,3.696,8120.22,145.958,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,10,4.62,7930.94,143.259,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,12,5.544,7781.56,141.129,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,15,6.93,7604.68,138.607,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,18,8.316,7464.72,136.611,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,22,10.164,7315.1,134.478,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,26,12.012,7193.92,132.75,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,32,14.784,7047.34,130.66,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,38,17.556,6929.27,128.976,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,47,21.714,6787.11,126.949,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,56,25.872,6673.01,125.322,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,68,31.416,6549.7,123.564,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,83,38.346,6426.37,121.806,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,100,46.2,6313.98,120.203,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,122,56.364,6197,118.535,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,147,67.914,6090.01,117.009,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,178,82.236,5982.78,115.48,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,216,99.792,5876.93,113.971,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,262,121.044,5773.81,112.501,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,317,146.454,5674.4,111.083,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,385,177.87,5575.34,109.671,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,466,215.292,5480.24,108.315,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,565,261.03,5386.45,106.977,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,684,316.008,5295.47,105.68,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,829,382.998,5205.98,104.404,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,1004,463.848,5118.77,103.16,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,1217,562.254,5033.06,101.938,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,1475,681.45,4949.25,100.743,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,1787,825.594,4867.39,99.576,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,2165,1000.23,4787.26,98.4334,"Two buckets, fleet-wide"
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,System learning 10%
+plant_bus,wacc7_20y_tail,2,0.924,9248.82,162.051,System learning 10%
+plant_bus,wacc7_20y_tail,3,1.386,8725.81,154.593,System learning 10%
+plant_bus,wacc7_20y_tail,4,1.848,8402.3,149.98,System learning 10%
+plant_bus,wacc7_20y_tail,5,2.31,8170.49,146.675,System learning 10%
+plant_bus,wacc7_20y_tail,6,2.772,7991.19,144.118,System learning 10%
+plant_bus,wacc7_20y_tail,7,3.234,7845.75,142.044,System learning 10%
+plant_bus,wacc7_20y_tail,8,3.696,7723.88,140.307,System learning 10%
+plant_bus,wacc7_20y_tail,10,4.62,7527.94,137.513,System learning 10%
+plant_bus,wacc7_20y_tail,12,5.544,7374.38,135.323,System learning 10%
+plant_bus,wacc7_20y_tail,15,6.93,7193.71,132.747,System learning 10%
+plant_bus,wacc7_20y_tail,18,8.316,7051.57,130.72,System learning 10%
+plant_bus,wacc7_20y_tail,22,10.164,6900.42,128.565,System learning 10%
+plant_bus,wacc7_20y_tail,26,12.012,6778.58,126.828,System learning 10%
+plant_bus,wacc7_20y_tail,32,14.784,6631.91,124.736,System learning 10%
+plant_bus,wacc7_20y_tail,38,17.556,6514.32,123.06,System learning 10%
+plant_bus,wacc7_20y_tail,47,21.714,6373.41,121.05,System learning 10%
+plant_bus,wacc7_20y_tail,56,25.872,6260.86,119.446,System learning 10%
+plant_bus,wacc7_20y_tail,68,31.416,6139.79,117.719,System learning 10%
+plant_bus,wacc7_20y_tail,83,38.346,6019.32,116.001,System learning 10%
+plant_bus,wacc7_20y_tail,100,46.2,5910.09,114.444,System learning 10%
+plant_bus,wacc7_20y_tail,122,56.364,5796.99,112.831,System learning 10%
+plant_bus,wacc7_20y_tail,147,67.914,5694.1,111.364,System learning 10%
+plant_bus,wacc7_20y_tail,178,82.236,5591.54,109.902,System learning 10%
+plant_bus,wacc7_20y_tail,216,99.792,5490.87,108.466,System learning 10%
+plant_bus,wacc7_20y_tail,262,121.044,5393.37,107.076,System learning 10%
+plant_bus,wacc7_20y_tail,317,146.454,5299.94,105.744,System learning 10%
+plant_bus,wacc7_20y_tail,385,177.87,5207.43,104.425,System learning 10%
+plant_bus,wacc7_20y_tail,466,215.292,5119.18,103.166,System learning 10%
+plant_bus,wacc7_20y_tail,565,261.03,5032.72,101.933,System learning 10%
+plant_bus,wacc7_20y_tail,684,316.008,4949.42,100.746,System learning 10%
+plant_bus,wacc7_20y_tail,829,382.998,4868.04,99.5852,System learning 10%
+plant_bus,wacc7_20y_tail,1004,463.848,4789.31,98.4626,System learning 10%
+plant_bus,wacc7_20y_tail,1217,562.254,4712.51,97.3675,System learning 10%
+plant_bus,wacc7_20y_tail,1475,681.45,4637.97,96.3047,System learning 10%
+plant_bus,wacc7_20y_tail,1787,825.594,4565.73,95.2746,System learning 10%
+plant_bus,wacc7_20y_tail,2165,1000.23,4495.57,94.2742,System learning 10%
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,System learning 15%
+plant_bus,wacc7_20y_tail,2,0.924,8575.06,152.444,System learning 15%
+plant_bus,wacc7_20y_tail,3,1.386,7858.15,142.221,System learning 15%
+plant_bus,wacc7_20y_tail,4,1.848,7430.22,136.119,System learning 15%
+plant_bus,wacc7_20y_tail,5,2.31,7130.96,131.852,System learning 15%
+plant_bus,wacc7_20y_tail,6,2.772,6903.74,128.612,System learning 15%
+plant_bus,wacc7_20y_tail,7,3.234,6722.19,126.024,System learning 15%
+plant_bus,wacc7_20y_tail,8,3.696,6571.98,123.882,System learning 15%
+plant_bus,wacc7_20y_tail,10,4.62,6334.2,120.491,System learning 15%
+plant_bus,wacc7_20y_tail,12,5.544,6151.1,117.88,System learning 15%
+plant_bus,wacc7_20y_tail,15,6.93,5939.36,114.861,System learning 15%
+plant_bus,wacc7_20y_tail,18,8.316,5775.63,112.527,System learning 15%
+plant_bus,wacc7_20y_tail,22,10.164,5604.31,110.084,System learning 15%
+plant_bus,wacc7_20y_tail,26,12.012,5468.33,108.145,System learning 15%
+plant_bus,wacc7_20y_tail,32,14.784,5307.19,105.847,System learning 15%
+plant_bus,wacc7_20y_tail,38,17.556,5180.04,104.034,System learning 15%
+plant_bus,wacc7_20y_tail,47,21.714,5030.08,101.896,System learning 15%
+plant_bus,wacc7_20y_tail,56,25.872,4912.24,100.215,System learning 15%
+plant_bus,wacc7_20y_tail,68,31.416,4787.39,98.4353,System learning 15%
+plant_bus,wacc7_20y_tail,83,38.346,4665.18,96.6927,System learning 15%
+plant_bus,wacc7_20y_tail,100,46.2,4556.13,95.1377,System learning 15%
+plant_bus,wacc7_20y_tail,122,56.364,4444.99,93.553,System learning 15%
+plant_bus,wacc7_20y_tail,147,67.914,4345.49,92.1342,System learning 15%
+plant_bus,wacc7_20y_tail,178,82.236,4247.85,90.7419,System learning 15%
+plant_bus,wacc7_20y_tail,216,99.792,4153.52,89.3968,System learning 15%
+plant_bus,wacc7_20y_tail,262,121.044,4063.6,88.1148,System learning 15%
+plant_bus,wacc7_20y_tail,317,146.454,3978.8,86.9055,System learning 15%
+plant_bus,wacc7_20y_tail,385,177.87,3896.15,85.727,System learning 15%
+plant_bus,wacc7_20y_tail,466,215.292,3818.55,84.6205,System learning 15%
+plant_bus,wacc7_20y_tail,565,261.03,3743.72,83.5535,System learning 15%
+plant_bus,wacc7_20y_tail,684,316.008,3672.75,82.5416,System learning 15%
+plant_bus,wacc7_20y_tail,829,382.998,3604.52,81.5686,System learning 15%
+plant_bus,wacc7_20y_tail,1004,463.848,3539.54,80.6421,System learning 15%
+plant_bus,wacc7_20y_tail,1217,562.254,3477.14,79.7524,System learning 15%
+plant_bus,wacc7_20y_tail,1475,681.45,3417.55,78.9026,System learning 15%
+plant_bus,wacc7_20y_tail,1787,825.594,3360.69,78.0919,System learning 15%
+plant_bus,wacc7_20y_tail,2165,1000.23,3306.34,77.3169,System learning 15%
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,2,0.924,10240.6,176.193,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,3,1.386,10083.8,173.957,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,4,1.848,9983.96,172.533,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,5,2.31,9910.94,171.492,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,6,2.772,9853.58,170.674,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,7,3.234,9806.46,170.002,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,8,3.696,9766.56,169.433,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,10,4.62,9701.56,168.507,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,12,5.544,9649.87,167.77,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,15,6.93,9588.16,166.89,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,18,8.316,9538.89,166.187,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,22,10.164,9485.79,165.43,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,26,12.012,9442.41,164.811,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,32,14.784,9389.49,164.057,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,38,17.556,9346.49,163.444,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,47,21.714,9294.25,162.699,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,56,25.872,9251.95,162.096,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,68,31.416,9205.84,161.438,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,83,38.346,9159.32,160.775,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,100,46.2,9116.55,160.165,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,122,56.364,9071.65,159.525,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,147,67.914,9030.24,158.934,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,178,82.236,8988.4,158.338,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,216,99.792,8946.76,157.744,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,262,121.044,8905.87,157.161,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,317,146.454,8866.14,156.594,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,385,177.87,8826.25,156.026,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,466,215.292,8787.67,155.475,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,565,261.03,8749.35,154.929,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,684,316.008,8711.9,154.395,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,829,382.998,8674.81,153.866,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,1004,463.848,8638.42,153.347,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,1217,562.254,8602.42,152.834,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,1475,681.45,8566.99,152.329,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,1787,825.594,8532.17,151.832,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,2165,1000.23,8497.87,151.343,Onsite experience counted per module
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,181.708,Onsite experience not shared
+plant_bus,wacc7_20y_tail,2,0.924,10348.9,177.737,Onsite experience not shared
+plant_bus,wacc7_20y_tail,3,1.386,10237.4,176.148,Onsite experience not shared
+plant_bus,wacc7_20y_tail,4,1.848,10166.9,175.141,Onsite experience not shared
+plant_bus,wacc7_20y_tail,5,2.31,10115.5,174.409,Onsite experience not shared
+plant_bus,wacc7_20y_tail,6,2.772,10075.3,173.835,Onsite experience not shared
+plant_bus,wacc7_20y_tail,7,3.234,10042.3,173.365,Onsite experience not shared
+plant_bus,wacc7_20y_tail,8,3.696,10014.4,172.968,Onsite experience not shared
+plant_bus,wacc7_20y_tail,10,4.62,9969.18,172.323,Onsite experience not shared
+plant_bus,wacc7_20y_tail,12,5.544,9933.3,171.811,Onsite experience not shared
+plant_bus,wacc7_20y_tail,15,6.93,9890.6,171.202,Onsite experience not shared
+plant_bus,wacc7_20y_tail,18,8.316,9856.61,170.717,Onsite experience not shared
+plant_bus,wacc7_20y_tail,22,10.164,9820.08,170.197,Onsite experience not shared
+plant_bus,wacc7_20y_tail,26,12.012,9790.32,169.772,Onsite experience not shared
+plant_bus,wacc7_20y_tail,32,14.784,9754.13,169.256,Onsite experience not shared
+plant_bus,wacc7_20y_tail,38,17.556,9724.8,168.838,Onsite experience not shared
+plant_bus,wacc7_20y_tail,47,21.714,9689.27,168.331,Onsite experience not shared
+plant_bus,wacc7_20y_tail,56,25.872,9660.58,167.922,Onsite experience not shared
+plant_bus,wacc7_20y_tail,68,31.416,9629.4,167.478,Onsite experience not shared
+plant_bus,wacc7_20y_tail,83,38.346,9598.04,167.03,Onsite experience not shared
+plant_bus,wacc7_20y_tail,100,46.2,9569.29,166.62,Onsite experience not shared
+plant_bus,wacc7_20y_tail,122,56.364,9539.2,166.191,Onsite experience not shared
+plant_bus,wacc7_20y_tail,147,67.914,9511.53,165.797,Onsite experience not shared
+plant_bus,wacc7_20y_tail,178,82.236,9483.65,165.399,Onsite experience not shared
+plant_bus,wacc7_20y_tail,216,99.792,9456,165.005,Onsite experience not shared
+plant_bus,wacc7_20y_tail,262,121.044,9428.92,164.619,Onsite experience not shared
+plant_bus,wacc7_20y_tail,317,146.454,9402.69,164.245,Onsite experience not shared
+plant_bus,wacc7_20y_tail,385,177.87,9376.44,163.871,Onsite experience not shared
+plant_bus,wacc7_20y_tail,466,215.292,9351.12,163.51,Onsite experience not shared
+plant_bus,wacc7_20y_tail,565,261.03,9326.05,163.152,Onsite experience not shared
+plant_bus,wacc7_20y_tail,684,316.008,9301.63,162.804,Onsite experience not shared
+plant_bus,wacc7_20y_tail,829,382.998,9277.52,162.46,Onsite experience not shared
+plant_bus,wacc7_20y_tail,1004,463.848,9253.93,162.124,Onsite experience not shared
+plant_bus,wacc7_20y_tail,1217,562.254,9230.68,161.792,Onsite experience not shared
+plant_bus,wacc7_20y_tail,1475,681.45,9207.86,161.467,Onsite experience not shared
+plant_bus,wacc7_20y_tail,1787,825.594,9185.5,161.148,Onsite experience not shared
+plant_bus,wacc7_20y_tail,2165,1000.23,9163.55,160.835,Onsite experience not shared
+plant_bus,wacc7_20y_tail,1,0.462,10627.4,,System learning 20%
+plant_bus,wacc7_20y_tail,2,0.924,7914.31,,System learning 20%
+plant_bus,wacc7_20y_tail,3,1.386,7048.07,,System learning 20%
+plant_bus,wacc7_20y_tail,4,1.848,6550.31,,System learning 20%
+plant_bus,wacc7_20y_tail,5,2.31,6211.08,,System learning 20%
+plant_bus,wacc7_20y_tail,6,2.772,5958.54,,System learning 20%
+plant_bus,wacc7_20y_tail,7,3.234,5759.97,,System learning 20%
+plant_bus,wacc7_20y_tail,8,3.696,5597.88,,System learning 20%
+plant_bus,wacc7_20y_tail,10,4.62,5345.47,,System learning 20%
+plant_bus,wacc7_20y_tail,12,5.544,5154.68,,System learning 20%
+plant_bus,wacc7_20y_tail,15,6.93,4938.08,,System learning 20%
+plant_bus,wacc7_20y_tail,18,8.316,4773.63,,System learning 20%
+plant_bus,wacc7_20y_tail,22,10.164,4604.48,,System learning 20%
+plant_bus,wacc7_20y_tail,26,12.012,4472.42,,System learning 20%
+plant_bus,wacc7_20y_tail,32,14.784,4318.49,,System learning 20%
+plant_bus,wacc7_20y_tail,38,17.556,4199.06,,System learning 20%
+plant_bus,wacc7_20y_tail,47,21.714,4060.58,,System learning 20%
+plant_bus,wacc7_20y_tail,56,25.872,3953.61,,System learning 20%
+plant_bus,wacc7_20y_tail,68,31.416,3842.11,,System learning 20%
+plant_bus,wacc7_20y_tail,83,38.346,3734.83,,System learning 20%
+plant_bus,wacc7_20y_tail,100,46.2,3640.71,,System learning 20%
+plant_bus,wacc7_20y_tail,122,56.364,3546.41,,System learning 20%
+plant_bus,wacc7_20y_tail,147,67.914,3463.39,,System learning 20%
+plant_bus,wacc7_20y_tail,178,82.236,3383.26,,System learning 20%
+plant_bus,wacc7_20y_tail,216,99.792,3307.15,,System learning 20%
+plant_bus,wacc7_20y_tail,262,121.044,3235.82,,System learning 20%
+plant_bus,wacc7_20y_tail,317,146.454,3169.66,,System learning 20%
+plant_bus,wacc7_20y_tail,385,177.87,3106.26,,System learning 20%
+plant_bus,wacc7_20y_tail,466,215.292,3047.73,,System learning 20%
+plant_bus,wacc7_20y_tail,565,261.03,2992.23,,System learning 20%
+plant_bus,wacc7_20y_tail,684,316.008,2940.47,,System learning 20%
+plant_bus,wacc7_20y_tail,829,382.998,2891.53,,System learning 20%
+plant_bus,wacc7_20y_tail,1004,463.848,2845.7,,System learning 20%
+plant_bus,wacc7_20y_tail,1217,562.254,2802.43,,System learning 20%
+plant_bus,wacc7_20y_tail,1475,681.45,2761.79,,System learning 20%
+plant_bus,wacc7_20y_tail,1787,825.594,2723.66,,System learning 20%
+plant_bus,wacc7_20y_tail,2165,1000.23,2687.82,,System learning 20%

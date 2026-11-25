@@ -1,0 +1,69 @@
+extends: experiments.yaml
+experiments:
+  H_migration:
+    description: "Grouped baseline supports M0; announced/residual migration needs member-level commodity tracking"
+    cells:
+      M1: null
+      M2: null
+      M3: null
+  E_delivery_tiers:
+    cells:
+      T4_included: null  # enable only after an explicit retained_tiers T4 rebuild
+  J_macro_sources:
+    description: "Facility-consumption source scenarios; indexed long run is not a direct institution forecast"
+    cells:
+      reference: {demand_overrides: {macro: {scenario: reference}}}
+      low: {demand_overrides: {macro: {scenario: low}}}
+      high: {demand_overrides: {macro: {scenario: high}}}
+      # EPRI includes crypto; disabled until a matching-scope subtraction is sourced.
+      epri_low: null
+      epri_high: null
+  K_existing_contract_bounds:
+    description: "Unknown contracts only; no adoption probability is assigned"
+    cells:
+      locked: {existing_load_turnover: {case: cohort, unknown_contract_case: locked}}
+      open: {existing_load_turnover: {case: cohort, unknown_contract_case: open}}
+      turnover10: {existing_load_turnover: {case: cohort, unknown_contract_case: turnover, turnover_years: 10}}
+  L_bridge_sensitivity:
+    description: "Explicit structural lead-time and capital-cost assumptions, not confidence intervals"
+    cells:
+      reference: {}
+      onsite_delay5: {supply_paths: {technologies: {onsite_gas: {lead_years: 5}}}}
+      grid_delay7: {supply_paths: {technologies: {grid: {lead_years: 7}, grid_cfe_247: {lead_years: 7}}}}
+      onsite_capex_high: {supply_paths: {technologies: {onsite_gas: {capex_usd_per_kw: 2200}}}}
+      connection_constrained: {supply_paths: {national_new_capacity_mw_by_kind: {grid: 10000, onsite: 5000}}}
+  O_smr_eligibility:
+    description: "POOL eligibility ladder on one input build: M0 strict territory evidence, M1 recovered BA/ISO/location evidence (default), M2 sampled identity scenarios (MC draws only), M3 regional residual scenario shares"
+    cells:
+      M0_strict: {smr_eligibility: {evidence_classes: [territory_proxy]}}
+      M1_precise_only: {smr_eligibility: {evidence_classes: [territory_proxy, ba_proxy, iso_proxy, location_only]}}
+      M1_evidence: {smr_eligibility: {evidence_classes: [territory_proxy, ba_proxy, iso_proxy, location_only, ba_area, iso_area]}}
+      # Deterministic cells never sample identities; this cell only differs from M1_evidence inside nonzero MC draws.
+      M2_identity_sample: {smr_eligibility: {evidence_classes: [territory_proxy, ba_proxy, iso_proxy, location_only, ba_area, iso_area, area_scenario], identity_scenarios: sample}}
+      M3_residual25: {smr_eligibility: {evidence_classes: [territory_proxy, ba_proxy, iso_proxy, location_only, ba_area, iso_area, regional_residual], regional_residual_share: 0.25}}
+      M3_residual50: {smr_eligibility: {evidence_classes: [territory_proxy, ba_proxy, iso_proxy, location_only, ba_area, iso_area, regional_residual], regional_residual_share: 0.5}}
+  M_future_location:
+    description: "Unidentified future geography: regional fibre vs incumbent-share allocation bounds"
+    cells:
+      regional: {demand_overrides: {future_allocation: {method: regional_fibre}}}
+      existing_share: {demand_overrides: {future_allocation: {method: existing_share}}}
+  N_stock_survival:
+    description: "Explicit stock activity/efficiency/retirement sensitivity; national macro totals remain fixed"
+    cells:
+      persistent_stock: {}
+      retirement1: {demand_overrides: {projection: {stock_retirement_rate: 0.01}}}
+      efficiency1: {demand_overrides: {projection: {stock_efficiency_rate: 0.01}}}
+  Q_plant_land:
+    description: "Plant sites judged on the brownfield-redevelopment scenario alone instead of the run scenario with only built-land and own-infrastructure exclusions waived"
+    cells:
+      brownfield_scenario: {plant_land_rule: brownfield_scenario}
+  P_deferral_cap:
+    description: "Announcements deferred past the cap are not realized within the horizon; their macro room becomes unannounced demand"
+    cells:
+      cap6: {demand_overrides: {projection: {max_deferral_years: 6}}}
+      cap8: {demand_overrides: {projection: {max_deferral_years: 8}}}
+  R_capacity_price:
+    description: "Capacity-auction adder of the LMP outside price (PJM, ISO-NE): central C = mean of the three latest auctions; B = the 2024 LMP's own period; D = PJM 2028/29 without the price collar"
+    cells:
+      B_calendar_2024: {demand_overrides: {price_projection: {capacity_price_case: B_calendar_2024}}}
+      D_pjm_uncapped: {demand_overrides: {price_projection: {capacity_price_case: D_pjm_uncapped}}}

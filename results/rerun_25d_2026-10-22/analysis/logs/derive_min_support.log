@@ -1,0 +1,4 @@
+{"case": "low20_s2035", "frontier": "frontier_l3-0030", "status": "derived", "upper": 24.609375, "derived": 29.609375, "precision": true, "driver_match": true, "support_checked": true}
+{"case": "s2040", "frontier": "frontier_l3-0031", "status": "derived", "upper": 16.40625, "derived": 21.40625, "precision": true, "driver_match": true, "support_checked": true}
+{"case": "low15_s2035", "frontier": "frontier_l3-0024", "status": "derived", "upper": 35.15625, "derived": 40.15625, "precision": false, "driver_match": true, "support_checked": true}
+{"case": "high20_s2035", "frontier": "frontier_l3-0034", "status": "derived", "upper": 75.0, "derived": 80.0, "precision": false, "driver_match": true, "support_checked": true}

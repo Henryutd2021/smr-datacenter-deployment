@@ -1,0 +1,31 @@
+﻿待核/误用ID,地点/主题,发现/常见错误,正确处理,当前状态,下一步需要的证据,来源ID,来源URL
+U01,全国地方覆盖,把9个已核实地方案例说成美国所有county/city条例,本次只提供核实样本；逐候选地块追加现行分区图、用途表、条例及个案许可,明确未穷尽,county与municipality边界、书记官现行整编、变更/豁免/特许,,
+U02,Part57,把微反应堆2026 proposed rule当已生效全面豁免,现阶段标提案；使用适用现行50/52/53等路径,2026-05-01提案,最终Federal Register文号、发布日期、生效日,F57,https://www.federalregister.gov/documents/2026/05/01/2026-08550/licensing-requirements-for-microreactors-and-other-reactors-with-comparable-risk-profiles
+U03,RG4.7Rev4,把500人/mi²、20mi或技术报告筛选参数写成联邦法律禁建值,RG为可接受方法非独立强制法；本次未成功下载Rev4完整PDF,官方发布已证；精确公式未复核,ML23348A082正式全文、AppendixA及具体许可采用方式,RG47|RG47PDF|RGSTATUS,"https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations
+https://www.nrc.gov/docs/ML2334/ML23348A082.pdf
+https://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"
+U04,Alaska,依据公开答复摘要把海岸/洪泛区均写成500ft禁建,依18AAC87.300最终法规区分stormsurge、erosion、floodplain及证明例外,已纠正摘要歧义,最终官方附件存档复核；本次使用法规转载+DEC现行说明,AKDEC|AKRULE|AKRESP,"https://dec.alaska.gov/commish/regulations/18-aac-87/
+https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+https://dec.alaska.gov/media/jpgncti3/microreactor-siting-responsiveness-summary.pdf"
+U05,Lacey NJ,沿用2009最小100acre或把M100当全镇规则,现行2021修订最小5acre；仅M100，其他指标也须满足,已核实修订,地块现行分区、项目特许/许可条件,LACEY,https://ecode360.com/5064584
+U06,Linn IA,把已删除LESA评价或全部200ft写成没有例外,2025-11-12已删除LESA；200ft有0ft等适用例外,已核实后续修订,最终项目plan及地块是否unincorporated,LINN|LINNUPDATE,"https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=
+https://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+U07,Woodbury IA,把新闻、议程或风电2500ft当核电现行退距,本次只有官方核电修法材料，最终整编与通过文本仍待确认,未纳入已核实地方法,最终通过条例、公告生效日、current zoning code,WOODBURY,https://www.woodburycountyiowa.gov/files/meeting_assets/zoning_ordinance_text_amendments_for_nuclear_energy_2025-07-01_60188.pdf
+U08,Luzerne PA,把草案数据中心2000ft及accessory SMR文字当已生效核电退距,保留为草案；先确认条款对象和最终通过版本,未确认生效,最终条例、董事会表决记录、适用市镇清单,LUZERNE,https://www.luzernecounty.org/DocumentCenter/View/47756/20260308_LCPC_Zoning_Ordinance_Amendment_1_of_2026_V4
+U09,Campbell VA,把2026-07-07讨论核电by-right/conditional当现行条例,议程不等于通过；需查最终表决及代码,未确认生效,会议minutes、signed ordinance、effective date,CAMPBELL,https://www.campbellcountyva.gov/AgendaCenter/ViewFile/ArchivedAgenda/_07072026-672
+U10,Goochland VA,把高耗能设施影响研究或提议退距当授权SMR,官方FAQ说明研究要求本身不授权电厂/SMR,官方解释已查；具体核电条例未穷尽,最终用途条款、overlay map、项目特批,GOOCHLAND,https://www.goochlandva.us/Faq.aspx?TID=63
+U11,MA2026,看到H5151等废止提案就删掉1982核电门槛,未获最终已生效废止法证据，不以提案覆盖旧法；决策前再核,现行性存在待跟踪修法风险,2026session law、conference report、签署及生效日期,MA|MAPROPOSED,"https://archives.lib.state.ma.us/server/api/core/bitstreams/83644ef4-7bd7-4246-9ead-438139f936cb/content
+https://malegislature.gov/Bills/194/H5151.Html"
+U12,AZ2026,按SB1418拟议条文免除SMR地方选址,该案2026-06-19被否决，不是现行豁免,已核实否决,后续另案是否重新通过须另查,AZVETO,https://azgovernor.gov/office-arizona-governor/news/2026/06/governor-katie-hobbs-legislative-action-update-0
+U13,地方核电禁用,把法典在册条文等同法院认可、任何情形绝对有效,并列存储on-books与preemption_review；州选址综合法/联邦核安全优先另判断,本次未给司法效力意见,州法排除、判例、地方法理目的、具体许可记录,PREEMPT|RI,"https://supreme.justia.com/cases/federal/us/461/190/
+https://webserver.rilegislature.gov/Statutes/TITLE42/42-64/42-64-14.1.htm"
+U14,SD等废物条款,把放射性废物设施限制直接当所有反应堆新建禁令,按设施类别和法定定义判断,待补核,核电厂、再处理、贮存、处置各法定定义,,
+U15,州许可容量,<25/30/50/75/100/300MW便判定场址无限制,容量一般仅触发某证书；核电/环保/地方仍在；聚合规则先核,方法性提醒,MWe/MWt、gross/net、每模块/同址总量、申请主体,IA|FL|ND|OH|WI|NM,"https://www.legis.iowa.gov/docs/code/476A.html
+https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0403/0403.html
+https://ndlegis.gov/cencode/t49c22.pdf
+https://codes.ohio.gov/ohio-revised-code/section-4906.01
+https://psc.wi.gov/Pages/ServiceType/Energy/FilingRequirements.aspx
+https://www.prc.nm.gov/rps-report-6-28-final/"
+U16,专有技术标准,将ASME/ANSI/ANS/IEEE/ACI/NFPA最新版一律视为法律,核对法规引用的具体版本、限制条件及获批许可承诺；本次未穷尽付费标准全文,未穷尽,incorporation-by-reference、NRC认可文件及项目licensing basis,F50|GDC|RGSTATUS,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050
+https://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"

@@ -1,0 +1,1358 @@
+{
+  "scope": "Only the 292 main cells of commit 980ef80; the 24 fixed-price manufacturing cells, the 4 L3 minimum-support cells and other diagnostics are not included. All price differences are in 2024 USD/MWh.",
+  "completion": {
+    "status": "done",
+    "n_runs": 292,
+    "identity_unchanged": true,
+    "execution_identity_sha256": "33ddfe28ab4356cba8a79c7805431425869115286eab98fd7e899a5c5ac57136",
+    "source_snapshot": null,
+    "snapshot_identity_sha256": null,
+    "wall_s": null,
+    "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+    "git_dirty": false,
+    "git_dirty_paths": [],
+    "source_stages": {
+      "stage1_main": {
+        "path": "results/rerun_25d_2026-10-22/stage1_main",
+        "status": "done",
+        "execution_identity_sha256": "33ddfe28ab4356cba8a79c7805431425869115286eab98fd7e899a5c5ac57136",
+        "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+        "git_dirty": false,
+        "git_dirty_paths": [],
+        "n_runs": 298,
+        "n_error": 0,
+        "n_worker_died": 0,
+        "workers": 22,
+        "wall_s": 1333.372525641229
+      }
+    }
+  },
+  "counts": {
+    "ordinary": 98,
+    "ordinary_zero_modules": 92,
+    "ordinary_positive_modules": 6,
+    "frontiers": 194,
+    "frontiers_finite_positive_brackets": 182,
+    "frontiers_at_zero": 8,
+    "frontiers_proven_above_150": 4,
+    "frontiers_unresolved": 0,
+    "execution_errors": 0,
+    "proven_infeasible_complete_runs": 0,
+    "threshold_plans": 40,
+    "threshold_optimal": 37,
+    "threshold_time_limit_with_complete_incumbent": 3,
+    "ordinary_zero_unproven": 0,
+    "ordinary_no_complete_plan": 0,
+    "threshold_without_complete_plan": 0
+  },
+  "proof_notes": [
+    "Of the 1,654 probes of the 194 thresholds, all are decided, and every verdict agrees with the frozen semantics; no NaN is read as zero and no unfinished probe as infeasible.",
+    "Platform deploy requires a deployment plan with an NPV above 20 million USD; market deploy requires sequential entry year by year. The two threshold definitions differ, and neither equals the sustained-commercialization L3 threshold.",
+    "The 182 positive finite thresholds are all (lower, upper] brackets of width 1.171875; upper in the tables is the proven feasible upper end, not an exact threshold. A threshold at zero is the proven {0}.",
+    "4 thresholds >150 are proven not to reach the target at the search limit 150; this does not mean the whole MILP is infeasible.",
+    "Platform optimal follows the set MIPGap; market optimal means every annual decision finished and cannot be called coordinated optimal over the whole horizon. An empty aggregate market bound/gap is part of its definition, not gap=0."
+  ],
+  "baselines": [
+    {
+      "run_id": "frontier_oat-0000",
+      "family": "B1",
+      "lens": "platform",
+      "policy": "P0_48e",
+      "lower_exclusive": 84.375,
+      "upper_inclusive": 85.546875,
+      "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0000/probes.csv"
+    },
+    {
+      "run_id": "frontier_oat-0037",
+      "family": "B2",
+      "lens": "platform",
+      "policy": "P0_48e",
+      "lower_exclusive": 29.296875,
+      "upper_inclusive": 30.46875,
+      "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0037/probes.csv"
+    }
+  ],
+  "components": {
+    "n_cases": 11,
+    "interpretation": "11 cells: 1 base and 10 interventions. B1 base upper end 85.546875; upper ends of the interventions (low to high): noak_premium_learning_rate=0.095 79.6875; component_rates={\"21.site_labor\": 0.08, \"22.factory_manufacturing\": 0.14, \"23.factory_manufacturing\": 0.12} 82.03125; factory_lr_multiplier=2.0 82.03125; onsite_lr_multiplier=3.0 83.203125; component_rates={\"21.site_labor\": 0.08} 84.375; component_rates={\"22.factory_manufacturing\": 0.14} 84.375; component_rates={\"23.factory_manufacturing\": 0.12} 84.375; component_rates={\"21.site_material\": 0.02} 84.375; indirect_learning_rate=0.03 84.375; contingency_follows_learning=True 84.375. A change of one step (1.171875) has to be read against the bisection resolution.",
+    "evidence": "components.csv"
+  },
+  "wait_windows": {
+    "n_cases": 6,
+    "wait_years": [
+      1,
+      2,
+      3
+    ],
+    "B1_upper": [
+      85.546875,
+      84.375,
+      83.203125
+    ],
+    "B2_upper": [
+      30.46875,
+      28.125,
+      26.953125
+    ],
+    "interpretation": "The lock period stays 15 years. A longer wait changes both the cycle and the phase of the opening years; with wait 1→2→3 years, the B1 upper end is 85.546875→84.375→83.203125 and the B2 upper end 30.46875→28.125→26.953125. These feasible sets are not nested, so they do not form a general monotone relaxation.",
+    "evidence": "windows.csv"
+  },
+  "substitute_availability": {
+    "n_cases": 12,
+    "available_year": [
+      2034,
+      2040,
+      2045
+    ],
+    "P0_B1_upper": [
+      85.546875,
+      85.546875,
+      85.546875
+    ],
+    "P0_B2_upper": [
+      30.46875,
+      30.46875,
+      30.46875
+    ],
+    "P4b_B1_upper": [
+      56.25,
+      38.671875,
+      22.265625
+    ],
+    "P4b_B2_upper": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "interpretation": "P0 B1: the three cells share one fingerprint (clean value 15, substitute premium 25), so this timing parameter does not change the model; P0 B2: the three cells share one fingerprint (clean value 15, substitute premium 25), so this timing parameter does not change the model; P4b B1: with the substitute available in 2034→2040→2045 the upper ends are 56.25→38.671875→22.265625; P4b B2: all three cells are feasible at zero, which does not show that profit or scale are unaffected.",
+    "evidence": "substitute_timing.csv"
+  },
+  "manufacturing_frontiers": {
+    "n_cases": 12,
+    "growth": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "national_cap_factor": [
+      1,
+      2
+    ],
+    "B1_all_upper": 85.546875,
+    "B2_upper_by_growth": [
+      30.46875,
+      29.296875,
+      29.296875
+    ],
+    "upper_by_growth_and_cap": {
+      "B1": [
+        [
+          85.546875,
+          85.546875
+        ],
+        [
+          85.546875,
+          85.546875
+        ],
+        [
+          85.546875,
+          85.546875
+        ]
+      ],
+      "B2": [
+        [
+          30.46875,
+          30.46875
+        ],
+        [
+          29.296875,
+          29.296875
+        ],
+        [
+          29.296875,
+          29.296875
+        ]
+      ]
+    },
+    "interpretation": "B1 (national cap x1/x2) upper ends: growth 0.2: 85.546875/85.546875, growth 0.3: 85.546875/85.546875, growth 0.4: 85.546875/85.546875; at each growth rate the thresholds of the two national caps are equal; B2 (national cap x1/x2) upper ends: growth 0.2: 30.46875/30.46875, growth 0.3: 29.296875/29.296875, growth 0.4: 29.296875/29.296875; at each growth rate the thresholds of the two national caps are equal. This is entry-threshold evidence only and does not show that the manufacturing constraint leaves the fixed-price scale unaffected; the 24 fixed-price cells are summarized separately.",
+    "evidence": "manufacturing_frontiers.csv"
+  },
+  "locks": {
+    "lock_years": [
+      5,
+      10,
+      15,
+      20,
+      99
+    ],
+    "B1_upper": [
+      83.203125,
+      84.375,
+      85.546875,
+      85.546875,
+      85.546875
+    ],
+    "B2_upper": [
+      25.78125,
+      26.953125,
+      30.46875,
+      30.46875,
+      33.984375
+    ],
+    "open_upper": {
+      "B1": 85.546875,
+      "B2": 29.296875
+    },
+    "interpretation": "The largest change of the upper end caused by the lock period is 4.6875; that of the main finance and value parameters (finance.wacc, finance.contract_years, demand.reference_price_basis, wtp.clean_value_usd_per_mwh.clean_buyer, wtp.speed_value_usd_per_mwh) is 70.3125. Identical brackets only mean the present resolution does not separate them. The lock period is not the revenue period finance.contract_years.",
+    "evidence": "oat.csv"
+  },
+  "key_oat": {
+    "interpretation": "The five largest by change of the upper end are demand.reference_price_basis (70.3125), finance.contract_years (58.59375), wtp.speed_value_usd_per_mwh (50.390625), cost.tier (44.53125), finance.wacc (28.125). The numbers below are one-factor changes on their own P0 base and cannot be added; the parameters itemised are a fixed selection kept for comparability.",
+    "evidence": "oat.csv",
+    "cases": [
+      {
+        "run_id": "frontier_oat-0011",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 59.765625,
+        "upper_inclusive": 60.9375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0011/probes.csv",
+        "parameter": "finance.wacc",
+        "level": "0.05"
+      },
+      {
+        "run_id": "frontier_oat-0012",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 112.5,
+        "upper_inclusive": 113.671875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0012/probes.csv",
+        "parameter": "finance.wacc",
+        "level": "0.09"
+      },
+      {
+        "run_id": "frontier_oat-0013",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 142.96875,
+        "upper_inclusive": 144.140625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0013/probes.csv",
+        "parameter": "finance.contract_years",
+        "level": "10"
+      },
+      {
+        "run_id": "frontier_oat-0014",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 66.796875,
+        "upper_inclusive": 67.96875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0014/probes.csv",
+        "parameter": "finance.contract_years",
+        "level": "30"
+      },
+      {
+        "run_id": "frontier_oat-0018",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 66.796875,
+        "upper_inclusive": 67.96875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0018/probes.csv",
+        "parameter": "demand.reference_price_basis",
+        "level": "as_built"
+      },
+      {
+        "run_id": "frontier_oat-0019",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 14.0625,
+        "upper_inclusive": 15.234375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0019/probes.csv",
+        "parameter": "demand.reference_price_basis",
+        "level": "retail"
+      },
+      {
+        "run_id": "frontier_oat-0025",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 112.5,
+        "upper_inclusive": 113.671875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0025/probes.csv",
+        "parameter": "delivery.grid.haircut",
+        "level": "0.85"
+      },
+      {
+        "run_id": "frontier_oat-0033",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 33.984375,
+        "upper_inclusive": 35.15625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0033/probes.csv",
+        "parameter": "wtp.speed_value_usd_per_mwh",
+        "level": "50.0"
+      },
+      {
+        "run_id": "frontier_oat-0035",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 82.03125,
+        "upper_inclusive": 83.203125,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0035/probes.csv",
+        "parameter": "cost.learning.background_multiplier",
+        "level": "1.0"
+      },
+      {
+        "run_id": "frontier_oat-0036",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 79.6875,
+        "upper_inclusive": 80.859375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0036/probes.csv",
+        "parameter": "cost.learning.background_multiplier",
+        "level": "3.0"
+      },
+      {
+        "run_id": "frontier_oat-0048",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 16.40625,
+        "upper_inclusive": 17.578125,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0048/probes.csv",
+        "parameter": "finance.wacc",
+        "level": "0.05"
+      },
+      {
+        "run_id": "frontier_oat-0049",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 42.1875,
+        "upper_inclusive": 43.359375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0049/probes.csv",
+        "parameter": "finance.wacc",
+        "level": "0.09"
+      },
+      {
+        "run_id": "frontier_oat-0050",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 56.25,
+        "upper_inclusive": 57.421875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0050/probes.csv",
+        "parameter": "finance.contract_years",
+        "level": "10"
+      },
+      {
+        "run_id": "frontier_oat-0051",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 19.921875,
+        "upper_inclusive": 21.09375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0051/probes.csv",
+        "parameter": "finance.contract_years",
+        "level": "30"
+      },
+      {
+        "run_id": "frontier_oat-0055",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 12.890625,
+        "upper_inclusive": 14.0625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0055/probes.csv",
+        "parameter": "demand.reference_price_basis",
+        "level": "as_built"
+      },
+      {
+        "run_id": "frontier_oat-0056",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": null,
+        "upper_inclusive": 0.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0056/probes.csv",
+        "parameter": "demand.reference_price_basis",
+        "level": "retail"
+      },
+      {
+        "run_id": "frontier_oat-0062",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 44.53125,
+        "upper_inclusive": 45.703125,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0062/probes.csv",
+        "parameter": "delivery.grid.haircut",
+        "level": "0.85"
+      },
+      {
+        "run_id": "frontier_oat-0070",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": null,
+        "upper_inclusive": 0.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0070/probes.csv",
+        "parameter": "wtp.speed_value_usd_per_mwh",
+        "level": "50.0"
+      },
+      {
+        "run_id": "frontier_oat-0072",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 22.265625,
+        "upper_inclusive": 23.4375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0072/probes.csv",
+        "parameter": "cost.learning.background_multiplier",
+        "level": "1.0"
+      },
+      {
+        "run_id": "frontier_oat-0073",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 17.578125,
+        "upper_inclusive": 18.75,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0073/probes.csv",
+        "parameter": "cost.learning.background_multiplier",
+        "level": "3.0"
+      }
+    ],
+    "ranking": [
+      {
+        "parameter": "demand.reference_price_basis",
+        "max_abs_upper_change": 70.3125,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "as_built",
+            "upper_change": -17.578125
+          },
+          {
+            "family": "B1",
+            "level": "retail",
+            "upper_change": -70.3125
+          },
+          {
+            "family": "B2",
+            "level": "as_built",
+            "upper_change": -16.40625
+          },
+          {
+            "family": "B2",
+            "level": "retail",
+            "upper_change": -30.46875
+          }
+        ]
+      },
+      {
+        "parameter": "finance.contract_years",
+        "max_abs_upper_change": 58.59375,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "10",
+            "upper_change": 58.59375
+          },
+          {
+            "family": "B1",
+            "level": "30",
+            "upper_change": -17.578125
+          },
+          {
+            "family": "B2",
+            "level": "10",
+            "upper_change": 26.953125
+          },
+          {
+            "family": "B2",
+            "level": "30",
+            "upper_change": -9.375
+          }
+        ]
+      },
+      {
+        "parameter": "wtp.speed_value_usd_per_mwh",
+        "max_abs_upper_change": 50.390625,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "50.0",
+            "upper_change": -50.390625
+          },
+          {
+            "family": "B2",
+            "level": "50.0",
+            "upper_change": -30.46875
+          }
+        ]
+      },
+      {
+        "parameter": "cost.tier",
+        "max_abs_upper_change": 44.53125,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "very_low",
+            "upper_change": -44.53125
+          },
+          {
+            "family": "B2",
+            "level": "very_low",
+            "upper_change": -10.546875
+          }
+        ]
+      },
+      {
+        "parameter": "finance.wacc",
+        "max_abs_upper_change": 28.125,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "0.05",
+            "upper_change": -24.609375
+          },
+          {
+            "family": "B1",
+            "level": "0.09",
+            "upper_change": 28.125
+          },
+          {
+            "family": "B2",
+            "level": "0.05",
+            "upper_change": -12.890625
+          },
+          {
+            "family": "B2",
+            "level": "0.09",
+            "upper_change": 12.890625
+          }
+        ]
+      },
+      {
+        "parameter": "delivery.grid.haircut",
+        "max_abs_upper_change": 28.125,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "0.85",
+            "upper_change": 28.125
+          },
+          {
+            "family": "B2",
+            "level": "0.85",
+            "upper_change": 15.234375
+          }
+        ]
+      },
+      {
+        "parameter": "wtp.clean_value_usd_per_mwh.clean_buyer",
+        "max_abs_upper_change": 12.890625,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "0.0",
+            "upper_change": 12.890625
+          },
+          {
+            "family": "B1",
+            "level": "30.0",
+            "upper_change": -10.546875
+          },
+          {
+            "family": "B2",
+            "level": "0.0",
+            "upper_change": 7.03125
+          },
+          {
+            "family": "B2",
+            "level": "30.0",
+            "upper_change": -9.375
+          }
+        ]
+      },
+      {
+        "parameter": "cost.learning.background_multiplier",
+        "max_abs_upper_change": 11.71875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "1.0",
+            "upper_change": -2.34375
+          },
+          {
+            "family": "B1",
+            "level": "3.0",
+            "upper_change": -4.6875
+          },
+          {
+            "family": "B2",
+            "level": "1.0",
+            "upper_change": -7.03125
+          },
+          {
+            "family": "B2",
+            "level": "3.0",
+            "upper_change": -11.71875
+          }
+        ]
+      },
+      {
+        "parameter": "siting.earliest_order_year_shift",
+        "max_abs_upper_change": 7.03125,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "-3",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B1",
+            "level": "3",
+            "upper_change": 7.03125
+          },
+          {
+            "family": "B2",
+            "level": "-3",
+            "upper_change": -1.171875
+          },
+          {
+            "family": "B2",
+            "level": "3",
+            "upper_change": 2.34375
+          }
+        ]
+      },
+      {
+        "parameter": "demand.existing_turnover_per_year",
+        "max_abs_upper_change": 5.859375,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "0.05",
+            "upper_change": -2.34375
+          },
+          {
+            "family": "B2",
+            "level": "0.05",
+            "upper_change": -5.859375
+          }
+        ]
+      },
+      {
+        "parameter": "demand.capacity_value_mode",
+        "max_abs_upper_change": 5.859375,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "uniform",
+            "upper_change": 5.859375
+          },
+          {
+            "family": "B2",
+            "level": "uniform",
+            "upper_change": 3.515625
+          }
+        ]
+      },
+      {
+        "parameter": "wtp.window.lock_years",
+        "max_abs_upper_change": 4.6875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "5",
+            "upper_change": -2.34375
+          },
+          {
+            "family": "B1",
+            "level": "10",
+            "upper_change": -1.171875
+          },
+          {
+            "family": "B1",
+            "level": "20",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B1",
+            "level": "99",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "5",
+            "upper_change": -4.6875
+          },
+          {
+            "family": "B2",
+            "level": "10",
+            "upper_change": -3.515625
+          },
+          {
+            "family": "B2",
+            "level": "20",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "99",
+            "upper_change": 3.515625
+          }
+        ]
+      },
+      {
+        "parameter": "delivery.grid.adder_usd_per_mwh",
+        "max_abs_upper_change": 4.6875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "12.0",
+            "upper_change": 4.6875
+          },
+          {
+            "family": "B2",
+            "level": "12.0",
+            "upper_change": 3.515625
+          }
+        ]
+      },
+      {
+        "parameter": "wtp.cfe.premium_usd_per_mwh",
+        "max_abs_upper_change": 4.6875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "10.0",
+            "upper_change": 4.6875
+          },
+          {
+            "family": "B2",
+            "level": "10.0",
+            "upper_change": 2.34375
+          }
+        ]
+      },
+      {
+        "parameter": "delivery.grid.upgrade_usd_per_kw",
+        "max_abs_upper_change": 2.34375,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "150.0",
+            "upper_change": -2.34375
+          },
+          {
+            "family": "B1",
+            "level": "450.0",
+            "upper_change": 1.171875
+          },
+          {
+            "family": "B2",
+            "level": "150.0",
+            "upper_change": -2.34375
+          },
+          {
+            "family": "B2",
+            "level": "450.0",
+            "upper_change": 1.171875
+          }
+        ]
+      },
+      {
+        "parameter": "wtp.window.recontract",
+        "max_abs_upper_change": 1.171875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "open",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "open",
+            "upper_change": -1.171875
+          }
+        ]
+      },
+      {
+        "parameter": "demand.unannounced_share",
+        "max_abs_upper_change": 1.171875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "0.5",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B1",
+            "level": "1.0",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "0.5",
+            "upper_change": -1.171875
+          },
+          {
+            "family": "B2",
+            "level": "1.0",
+            "upper_change": -1.171875
+          }
+        ]
+      },
+      {
+        "parameter": "delivery.grid.noniso_pooling",
+        "max_abs_upper_change": 1.171875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "macro",
+            "upper_change": -1.171875
+          },
+          {
+            "family": "B2",
+            "level": "macro",
+            "upper_change": -1.171875
+          }
+        ]
+      },
+      {
+        "parameter": "delivery.colo.pooling",
+        "max_abs_upper_change": 1.171875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "region",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "region",
+            "upper_change": -1.171875
+          }
+        ]
+      },
+      {
+        "parameter": "delivery.colo.bypass_value_usd_per_mwh",
+        "max_abs_upper_change": 1.171875,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "20.0",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "20.0",
+            "upper_change": -1.171875
+          }
+        ]
+      },
+      {
+        "parameter": "finance.max_merchant_share",
+        "max_abs_upper_change": 0.0,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "0.0",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B1",
+            "level": "0.5",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "0.0",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "0.5",
+            "upper_change": 0.0
+          }
+        ]
+      },
+      {
+        "parameter": "demand.eligibility",
+        "max_abs_upper_change": 0.0,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "smr_candidate",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "smr_candidate",
+            "upper_change": 0.0
+          }
+        ]
+      },
+      {
+        "parameter": "demand.unknown_ba",
+        "max_abs_upper_change": 0.0,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "exclude",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "exclude",
+            "upper_change": 0.0
+          }
+        ]
+      },
+      {
+        "parameter": "plant.min_fill",
+        "max_abs_upper_change": 0.0,
+        "cases": [
+          {
+            "family": "B1",
+            "level": "0.0",
+            "upper_change": 0.0
+          },
+          {
+            "family": "B2",
+            "level": "0.0",
+            "upper_change": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "policy": {
+    "interpretation": "B1 platform: lowest upper end P4b_48e_plus_carbon190 56.25; feasible at zero none; above the search limit none; B1 market: lowest upper end P4b_48e_plus_carbon190 60.9375; feasible at zero none; above the search limit none; B2 platform: lowest upper end P4_carbon190 0; feasible at zero P4_carbon190, P4b_48e_plus_carbon190; above the search limit none; B2 market: lowest upper end P4b_48e_plus_carbon190 32.8125; feasible at zero none; above the search limit none. The scale at a policy threshold should not be compared across policies as the net effect of policy at one price, because each cell has a different extra price.",
+    "evidence": "policy_frontiers.csv",
+    "cases": [
+      {
+        "run_id": "frontier_policy-0000",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P1_no_support",
+        "lower_exclusive": 113.671875,
+        "upper_inclusive": 114.84375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0000/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0001",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 84.375,
+        "upper_inclusive": 85.546875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0001/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0002",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P2_itc_extended",
+        "lower_exclusive": 79.6875,
+        "upper_inclusive": 80.859375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0002/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0003",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P3_ptc",
+        "lower_exclusive": 99.609375,
+        "upper_inclusive": 100.78125,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0003/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0004",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P4_carbon190",
+        "lower_exclusive": 83.203125,
+        "upper_inclusive": 84.375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0004/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0005",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P4b_48e_plus_carbon190",
+        "lower_exclusive": 55.078125,
+        "upper_inclusive": 56.25,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0005/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0006",
+        "family": "B1",
+        "lens": "platform",
+        "policy": "P6_loan_guarantee",
+        "lower_exclusive": 59.765625,
+        "upper_inclusive": 60.9375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0006/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0007",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P1_no_support",
+        "lower_exclusive": 32.8125,
+        "upper_inclusive": 33.984375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0007/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0008",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "lower_exclusive": 29.296875,
+        "upper_inclusive": 30.46875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0008/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0009",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P2_itc_extended",
+        "lower_exclusive": 19.921875,
+        "upper_inclusive": 21.09375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0009/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0010",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P3_ptc",
+        "lower_exclusive": 28.125,
+        "upper_inclusive": 29.296875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0010/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0011",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P4_carbon190",
+        "lower_exclusive": null,
+        "upper_inclusive": 0.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0011/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0012",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P4b_48e_plus_carbon190",
+        "lower_exclusive": null,
+        "upper_inclusive": 0.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0012/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0013",
+        "family": "B2",
+        "lens": "platform",
+        "policy": "P6_loan_guarantee",
+        "lower_exclusive": 19.921875,
+        "upper_inclusive": 21.09375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0013/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0014",
+        "family": "B1",
+        "lens": "market",
+        "policy": "P1_no_support",
+        "lower_exclusive": 124.21875,
+        "upper_inclusive": 125.390625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0014/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0015",
+        "family": "B1",
+        "lens": "market",
+        "policy": "P0_48e",
+        "lower_exclusive": 86.71875,
+        "upper_inclusive": 87.890625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0015/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0016",
+        "family": "B1",
+        "lens": "market",
+        "policy": "P2_itc_extended",
+        "lower_exclusive": 86.71875,
+        "upper_inclusive": 87.890625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0016/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0017",
+        "family": "B1",
+        "lens": "market",
+        "policy": "P3_ptc",
+        "lower_exclusive": 104.296875,
+        "upper_inclusive": 105.46875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0017/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0018",
+        "family": "B1",
+        "lens": "market",
+        "policy": "P4_carbon190",
+        "lower_exclusive": 90.234375,
+        "upper_inclusive": 91.40625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0018/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0019",
+        "family": "B1",
+        "lens": "market",
+        "policy": "P4b_48e_plus_carbon190",
+        "lower_exclusive": 59.765625,
+        "upper_inclusive": 60.9375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0019/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0020",
+        "family": "B1",
+        "lens": "market",
+        "policy": "P6_loan_guarantee",
+        "lower_exclusive": 60.9375,
+        "upper_inclusive": 62.109375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0020/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0021",
+        "family": "B2",
+        "lens": "market",
+        "policy": "P1_no_support",
+        "lower_exclusive": 85.546875,
+        "upper_inclusive": 86.71875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0021/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0022",
+        "family": "B2",
+        "lens": "market",
+        "policy": "P0_48e",
+        "lower_exclusive": 58.59375,
+        "upper_inclusive": 59.765625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0022/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0023",
+        "family": "B2",
+        "lens": "market",
+        "policy": "P2_itc_extended",
+        "lower_exclusive": 58.59375,
+        "upper_inclusive": 59.765625,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0023/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0024",
+        "family": "B2",
+        "lens": "market",
+        "policy": "P3_ptc",
+        "lower_exclusive": 66.796875,
+        "upper_inclusive": 67.96875,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0024/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0025",
+        "family": "B2",
+        "lens": "market",
+        "policy": "P4_carbon190",
+        "lower_exclusive": 51.5625,
+        "upper_inclusive": 52.734375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0025/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0026",
+        "family": "B2",
+        "lens": "market",
+        "policy": "P4b_48e_plus_carbon190",
+        "lower_exclusive": 31.640625,
+        "upper_inclusive": 32.8125,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0026/probes.csv"
+      },
+      {
+        "run_id": "frontier_policy-0027",
+        "family": "B2",
+        "lens": "market",
+        "policy": "P6_loan_guarantee",
+        "lower_exclusive": 38.671875,
+        "upper_inclusive": 39.84375,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0027/probes.csv"
+      }
+    ]
+  },
+  "null_table": {
+    "n_cases": 48,
+    "n_positive_deployment": 0,
+    "interpretation": "The table of 8 policies x 2 lenses at low/mid/high cost and component learning has zero deployment throughout.",
+    "evidence": "null_table.csv"
+  },
+  "ordinary_positive_deployment": {
+    "n_cases": 6,
+    "all_uniform_uplift_zero": true,
+    "interpretation": "A uniform extra price of zero does not mean there is no value from clean, speed, carbon or retail-price references. 6 cells: basis_mid-0005 (platform; demand.reference_price_basis=retail, policy.case=P4b_48e_plus_carbon190); basis_mid-0011 (market; demand.reference_price_basis=retail, policy.case=P4b_48e_plus_carbon190); value-0023 (platform; policy.case=P0_48e, wtp.cfe.premium_usd_per_mwh=50.0, wtp.clean_value_usd_per_mwh.clean_buyer=50.0, wtp.speed_value_usd_per_mwh=50.0); carbon-0001 (platform; policy.case=P4b_48e_plus_carbon190, cost.tier=low, wtp.cfe.enabled=False); carbon-0003 (platform; policy.case=P4b_48e_plus_carbon190, cost.tier=mid, wtp.cfe.enabled=False); value_carbon-0005 (platform; policy.case=P4b_48e_plus_carbon190, cost.tier=mid, wtp.cfe.premium_usd_per_mwh=50.0, wtp.speed_value_usd_per_mwh=50.0).",
+    "evidence": "nonzero_fixed_runs.csv",
+    "cases": [
+      {
+        "run_id": "basis_mid-0005",
+        "lens": "platform",
+        "policy": "P4b_48e_plus_carbon190",
+        "cost.tier": "mid",
+        "total_modules": 12.0,
+        "total_plants": 2.0,
+        "objective_usd": 580688548.0616609,
+        "mip_gap": 0.0009898159273574174,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0005/summary.json"
+      },
+      {
+        "run_id": "basis_mid-0011",
+        "lens": "market",
+        "policy": "P4b_48e_plus_carbon190",
+        "cost.tier": "mid",
+        "total_modules": 6.0,
+        "total_plants": 1.0,
+        "objective_usd": 550948141.8403602,
+        "mip_gap": null,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0011/summary.json"
+      },
+      {
+        "run_id": "value-0023",
+        "lens": "platform",
+        "policy": "P0_48e",
+        "cost.tier": "mid",
+        "total_modules": 30.0,
+        "total_plants": 5.0,
+        "objective_usd": 72021203.03154425,
+        "mip_gap": 0.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/value-0023/summary.json"
+      },
+      {
+        "run_id": "carbon-0001",
+        "lens": "platform",
+        "policy": "P4b_48e_plus_carbon190",
+        "cost.tier": "low",
+        "total_modules": 462.0,
+        "total_plants": 77.0,
+        "objective_usd": 14118454658.816364,
+        "mip_gap": 0.0009484899876089712,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/carbon-0001/summary.json"
+      },
+      {
+        "run_id": "carbon-0003",
+        "lens": "platform",
+        "policy": "P4b_48e_plus_carbon190",
+        "cost.tier": "mid",
+        "total_modules": 42.0,
+        "total_plants": 7.0,
+        "objective_usd": 908710776.1599691,
+        "mip_gap": 0.0009472310437657254,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/carbon-0003/summary.json"
+      },
+      {
+        "run_id": "value_carbon-0005",
+        "lens": "platform",
+        "policy": "P4b_48e_plus_carbon190",
+        "cost.tier": "mid",
+        "total_modules": 102.0,
+        "total_plants": 17.0,
+        "objective_usd": 7258534256.565803,
+        "mip_gap": 0.0008286608309068907,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/value_carbon-0005/summary.json"
+      }
+    ]
+  },
+  "duplicate_consistency": {
+    "n_groups": 24,
+    "n_member_runs": 74,
+    "n_extra_repeated_runs": 50,
+    "n_distinct_fingerprints": 242,
+    "fixed_groups_identical": 13,
+    "frontier_groups_identical_brackets": 11,
+    "contradictions": 0,
+    "interpretation": "All repeated main results agree. Repeated models need not have identical deployment shapes when there are several optimal solutions.",
+    "evidence": "duplicate_models.csv"
+  },
+  "threshold_plan_limits": {
+    "interpretation": "The following 3 cells have a complete feasible incumbent and a valid threshold proof; their scale and NPV did not reach the set optimality gap.",
+    "evidence": "threshold_plans.csv",
+    "cases": [
+      {
+        "run_id": "frontier_policy-0007",
+        "family": "B2",
+        "policy": "P1_no_support",
+        "required_uplift": 33.984375,
+        "objective_usd": 837777655.1497709,
+        "bound_usd": 909246938.8270664,
+        "mip_gap": 0.08530817602734798,
+        "total_modules": 510.0,
+        "total_plants": 85.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0007/threshold_plan/summary.json"
+      },
+      {
+        "run_id": "frontier_policy-0011",
+        "family": "B2",
+        "policy": "P4_carbon190",
+        "required_uplift": 0.0,
+        "objective_usd": 1217774421.035072,
+        "bound_usd": 1290056074.7643425,
+        "mip_gap": 0.05935553619843103,
+        "total_modules": 600.0,
+        "total_plants": 100.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0011/threshold_plan/summary.json"
+      },
+      {
+        "run_id": "frontier_policy-0012",
+        "family": "B2",
+        "policy": "P4b_48e_plus_carbon190",
+        "required_uplift": 0.0,
+        "objective_usd": 5474098703.166389,
+        "bound_usd": 5507417436.6146755,
+        "mip_gap": 0.0060866153964328155,
+        "total_modules": 600.0,
+        "total_plants": 100.0,
+        "evidence": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0012/threshold_plan/summary.json"
+      }
+    ],
+    "incomplete_cases": []
+  },
+  "ledger_audit": {
+    "n_differences_above_one_cent": 8,
+    "max_absolute_usd": 6.563779801130295,
+    "max_relative": 3.76339170028614e-08,
+    "interpretation": "The quantities of all 138 complete plans agree. The 8 cells whose objective and ledger differ by more than 1 cent are all listed; the two are not reported as identical.",
+    "evidence": "validation.json"
+  },
+  "source_evidence": {
+    "results/rerun_25d_2026-10-22/views/main/plan.csv": "37fbfca170aba3fdcff7d04c90dc696cc60b243019b95ecb73875fe5ef8f4647",
+    "results/rerun_25d_2026-10-22/views/main/summary.csv": "dc8376c1ce161150953e5a1ff0e6668bb6f510f5558d2af1f4068e381a810b68",
+    "results/rerun_25d_2026-10-22/views/main/experiments_meta.json": "adc45415d88d754624368842b89adbd207567a8c15af7cfb1206b6882afcad0c",
+    "results/rerun_25d_2026-10-22/views/main/execution_identity.json": "3c20672043468f188edc89ce1020d3571571f7ad2b1fa8b6678a7751e4c99272",
+    "results/rerun_25d_2026-10-22/stage1_main/experiments_meta.json": "deaee16dda55008b9958710431a5ef3b406f5a86cfbd9f674f7ef7bbb15942ae",
+    "results/rerun_25d_2026-10-22/stage1_main/execution_identity.json": "3c20672043468f188edc89ce1020d3571571f7ad2b1fa8b6678a7751e4c99272"
+  },
+  "analysis_evidence": [
+    "overview.json",
+    "validation.json",
+    "runs.csv",
+    "probes.csv",
+    "threshold_plans.csv",
+    "duplicate_models.csv",
+    "summarize_main.py",
+    "verify_main_artifacts.py"
+  ]
+}

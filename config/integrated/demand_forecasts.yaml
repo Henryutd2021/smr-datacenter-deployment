@@ -1,0 +1,97 @@
+# National totals. These are structural scenarios, not a probability distribution.
+schema_version: 1
+manifest: data/inputs/datacenter_forecasts/manifest.json
+target_scope: facility_total_excluding_cryptocurrency
+allow_scope_mismatch_sensitivity: false
+hours_per_year: 8760  # fixed model-year convention, including leap years
+stock_reference_year: 2026
+price_index:
+  source_case: counterfactual_baseline
+  sector: industrial   # default only; national_demand.yaml demand.price_projection.sector overrides it to commercial (the effective choice)
+  source_base_year: 2025
+  regional_base_year: 2024
+  regional_dollar_basis: real_2024_USD
+  base_year_bridge: constant_real_level_assumption
+  # The source starts in 2025. This is an explicit parent-level modeling bridge,
+  # not an observed 2024 price or a conversion of source price levels to 2024 USD.
+scenarios:
+  reference:
+    assumption_status: evidence_anchored_growth_with_flat_finance_tail_not_calibrated
+    near_term:
+      source_id: LBNL2025Update
+      source_case: reference
+      interpolation: log_linear  # assumed bracket curve, not reported annual values
+    indexed_growth: &baseline_index
+      source_id: EIAAEO2026
+      source_case: counterfactual_baseline
+      anchor_year: 2030
+      end_year: 2050
+      interpolation: linear  # only used if a requested year lacks a source point
+      # Constant bookkeeping values cancel exactly in the indexed formula.
+      # No additional reference efficiency assumption is imposed on the EIA index.
+      pue: {2030: 1.20, 2050: 1.20}
+      non_server_it_share: {2030: 0.15, 2050: 0.15}
+    terminal: &reference_terminal
+      end_year: 2130
+      allow_growth_rate_override: true
+      assumption_status: flat_total_finance_tail_not_a_source_forecast
+      # Rates apply to the annual transition ending in the listed/interpolated year.
+      activity_growth: {2050: 0.0, 2130: 0.0}
+      server_efficiency_improvement: {2050: 0.0, 2130: 0.0}
+      pue: {2050: 1.20, 2130: 1.20}
+      non_server_it_share: {2050: 0.15, 2130: 0.15}
+  low:
+    assumption_status: illustrative_efficiency_and_terminal_sensitivity_not_calibrated
+    near_term: {source_id: LBNL2025Update, source_case: low, interpolation: log_linear}
+    indexed_growth:
+      <<: *baseline_index
+      pue: {2030: 1.20, 2040: 1.12, 2050: 1.08}
+      non_server_it_share: {2030: 0.15, 2040: 0.11, 2050: 0.08}
+    terminal:
+      end_year: 2130
+      allow_growth_rate_override: true
+      assumption_status: illustrative_activity_efficiency_sensitivity_not_calibrated
+      activity_growth: {2050: 0.020, 2060: 0.015, 2100: 0.010, 2130: 0.005}
+      server_efficiency_improvement: {2050: 0.020, 2060: 0.020, 2100: 0.015, 2130: 0.010}
+      pue: {2050: 1.08, 2060: 1.06, 2100: 1.03, 2130: 1.02}
+      non_server_it_share: {2050: 0.08, 2060: 0.07, 2100: 0.05, 2130: 0.05}
+  high:
+    assumption_status: illustrative_efficiency_and_terminal_sensitivity_not_calibrated
+    near_term: {source_id: LBNL2025Update, source_case: high, interpolation: log_linear}
+    indexed_growth: &high_index
+      <<: *baseline_index
+      source_case: high_electricity_demand
+      pue: {2030: 1.20, 2040: 1.20, 2050: 1.20}
+      non_server_it_share: {2030: 0.15, 2040: 0.17, 2050: 0.20}
+    terminal: &high_terminal
+      end_year: 2130
+      allow_growth_rate_override: true
+      assumption_status: illustrative_activity_efficiency_sensitivity_not_calibrated
+      activity_growth: {2050: 0.040, 2060: 0.035, 2100: 0.025, 2130: 0.020}
+      server_efficiency_improvement: {2050: 0.010, 2060: 0.010, 2100: 0.010, 2130: 0.010}
+      pue: {2050: 1.20, 2060: 1.18, 2100: 1.15, 2130: 1.12}
+      non_server_it_share: {2050: 0.20, 2060: 0.20, 2100: 0.20, 2130: 0.20}
+  # Broad-scope context only: EPRI includes crypto and has no verified subtraction.
+  # These names are retained, but load_forecast rejects them by default. Explicit
+  # demand.macro.allow_scope_mismatch_sensitivity: true enables NOT-COMPARABLE
+  # sensitivity paths; it does not harmonize or rescale their endpoint values.
+  epri_low:
+    availability: broad_scope_context_only_not_model_ready
+    assumption_status: crypto_inclusive_endpoint_with_mixed_scope_history_not_comparable
+    near_term:
+      source_id: EPRI2026
+      source_case: low
+      interpolation: log_linear
+      history_anchor: {source_id: LBNL2025Update, source_case: reference, year: 2024}
+    indexed_growth: *baseline_index
+    terminal: *reference_terminal
+  epri_high:
+    availability: broad_scope_context_only_not_model_ready
+    assumption_status: crypto_inclusive_endpoint_with_mixed_scope_history_not_comparable
+    near_term:
+      source_id: EPRI2026
+      source_case: high
+      interpolation: log_linear
+      history_anchor: {source_id: LBNL2025Update, source_case: reference, year: 2024}
+    indexed_growth: *high_index
+    terminal: *high_terminal

@@ -1,0 +1,26 @@
+                        run_id     status  objective_usd    bound_usd  total_ordered_gwe  criterion_passed  joint_criterion_passed
+fixed_b1_threshold_plus20-0000    optimal   4.568915e+09 4.568915e+09              6.006             False                   False
+fixed_b1_threshold_plus20-0001    optimal   4.568915e+09 4.568961e+09              6.006             False                   False
+fixed_b1_threshold_plus20-0002    optimal   5.201960e+09 5.201960e+09              7.392             False                   False
+fixed_b1_threshold_plus20-0003    optimal   5.201960e+09 5.201960e+09              7.392             False                   False
+fixed_b1_threshold_plus20-0004    optimal   5.438933e+09 5.438933e+09              7.854             False                   False
+fixed_b1_threshold_plus20-0005    optimal   5.438933e+09 5.438933e+09              7.854             False                   False
+        fixed_b1_delta150-0000 time_limit   6.418914e+10 6.434367e+10             86.394              True                    True
+        fixed_b1_delta150-0001 time_limit   6.450768e+10 6.468042e+10             85.932              True                    True
+        fixed_b1_delta150-0002 time_limit   6.831647e+10 6.849526e+10             85.932              True                    True
+        fixed_b1_delta150-0003 time_limit   7.263906e+10 7.277969e+10             86.856              True                    True
+        fixed_b1_delta150-0004 time_limit   6.946076e+10 6.962426e+10             86.394              True                    True
+        fixed_b1_delta150-0005 time_limit   7.549705e+10 7.563839e+10             86.856              True                    True
+fixed_b2_threshold_plus20-0000 time_limit   3.397901e+10 3.418593e+10             85.932              True                    True
+fixed_b2_threshold_plus20-0001 time_limit   3.420165e+10 3.426923e+10             85.470              True                    True
+fixed_b2_threshold_plus20-0002 time_limit   3.571259e+10 3.587450e+10             85.008              True                    True
+fixed_b2_threshold_plus20-0003 time_limit   3.822044e+10 3.844817e+10             87.780              True                    True
+fixed_b2_threshold_plus20-0004 time_limit   3.620473e+10 3.633539e+10             85.008              True                    True
+fixed_b2_threshold_plus20-0005 time_limit   3.936010e+10 3.952813e+10             87.318              True                    True
+        fixed_b2_delta150-0000 time_limit   2.634144e+11 2.641177e+11            103.026              True                    True
+        fixed_b2_delta150-0001 time_limit   2.655162e+11 2.663495e+11            103.488              True                    True
+        fixed_b2_delta150-0002 time_limit   2.712645e+11 2.720700e+11            103.488              True                    True
+        fixed_b2_delta150-0003 time_limit   3.053230e+11 3.062464e+11            103.950              True                    True
+        fixed_b2_delta150-0004 time_limit   2.732004e+11 2.740358e+11            103.950              True                    True
+        fixed_b2_delta150-0005 time_limit   3.110115e+11 3.119914e+11            103.950              True                    True
+Wrote results/rerun_25d_2026-10-22/analysis/fixed_manufacturing

@@ -1,0 +1,55 @@
+{
+  "chord": "published",
+  "title": "Colour roles of the published figures; thin system-learning marks take their own tier S #BA82B5 (orchid #C68DC0 darkened to OKLCH L 0.68)",
+  "roles": {
+    "P": {
+      "L": "#EEEAF9",
+      "F": "#B3A7CF",
+      "M": "#776B97",
+      "D": "#4F587D"
+    },
+    "PE": {
+      "L": "#EEEAF9",
+      "F": "#B3A7CF",
+      "M": "#7D73A8",
+      "D": "#616495"
+    },
+    "K": {
+      "L": "#F5EBF4",
+      "F": "#D4A6CE",
+      "M": "#C68DC0",
+      "D": "#885383",
+      "S": "#BA82B5"
+    },
+    "A1": {
+      "L": "#ECF5FA",
+      "F": "#C2E0EE",
+      "M": "#87A4B1",
+      "D": "#536E7A"
+    },
+    "LI": {
+      "L": "#F3EDF9",
+      "F": "#DBC8ED",
+      "M": "#9E7DB2",
+      "D": "#735684"
+    },
+    "A2": {
+      "L": "#E6F0F9",
+      "F": "#AECBE5",
+      "M": "#7997B4",
+      "D": "#4D6990"
+    },
+    "A3": {
+      "L": "#E4F2F1",
+      "F": "#7EA8A7",
+      "M": "#3F6C6C",
+      "D": "#2D5555"
+    },
+    "N": {
+      "L": "#F2F2F2",
+      "F": "#D9D9D9",
+      "M": "#A6A6A6",
+      "D": "#626262"
+    }
+  }
+}

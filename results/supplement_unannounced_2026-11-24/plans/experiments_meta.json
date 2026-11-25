@@ -1,0 +1,34 @@
+{
+ "status": "done",
+ "experiments": [
+  "u_plans"
+ ],
+ "n_runs": 4,
+ "n_resumed": 0,
+ "workers_requested": 4,
+ "workers": 4,
+ "solves_per_worker": 1,
+ "threads_per_worker": 1,
+ "physical_cores": 64,
+ "memory_gb_per_worker": 2.0,
+ "scenarios_path": "studies/supplement_unannounced_2026-11-24/scenarios.yaml",
+ "scenarios_sha256": "e8f7315e3ad6ae92fbfebe9758df3f8a0715f124ffc9665e5f7d6b4304c02330",
+ "plan_sha256": "ac4cd267292341bc33505064672ea7530ff8c085fe121c76a6d2b7031cce15ee",
+ "git_commit": "2788294c7b0a2339c42726dffa7a2ef97cd5062a",
+ "git_dirty": false,
+ "git_dirty_paths": [],
+ "execution_identity_sha256": "c462d93369a9125ff7cc1466f961c42c5a85c53769d2209a788577e4049e966e",
+ "resumed_from": null,
+ "wall_s": 315.866008204408,
+ "n_done": 4,
+ "execution_identity_end_sha256": "c462d93369a9125ff7cc1466f961c42c5a85c53769d2209a788577e4049e966e",
+ "execution_identity_unchanged": true,
+ "n_error": 0,
+ "n_worker_died": 0,
+ "worker_died": [],
+ "git_commit_end": "2788294c7b0a2339c42726dffa7a2ef97cd5062a",
+ "n_distinct_models": {
+  "u_plans": 4
+ },
+ "duplicate_models": {}
+}

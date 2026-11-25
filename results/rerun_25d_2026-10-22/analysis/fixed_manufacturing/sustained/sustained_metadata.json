@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-25T19:39:40.414942+00:00",
+  "results_root": "results/rerun_25d_2026-10-22/views/fixed_manufacturing",
+  "output_directory": "results/rerun_25d_2026-10-22/analysis/fixed_manufacturing/sustained",
+  "scanned_summaries": 24,
+  "analysis_counts": {
+    "available": 24,
+    "unavailable": 0,
+    "invalid_input": 0,
+    "not_run_summary": 0
+  },
+  "annual_rows": 744,
+  "criterion_disagreements": 0,
+  "tolerance": {
+    "cohort_npv_usd": 1.0,
+    "cohort_npv_comparison_epsilon_usd": 1e-05,
+    "ordered_modules": 1e-09
+  },
+  "interpretation": {
+    "purpose": "Conditional descriptive postprocessing of saved deployment plans; no optimization or new constraints.",
+    "whole_plan": "Only optimal or time_limit with finite objective, no top-level/solver failed_year, no unresolved flag, complete unique cohort years, valid integer plant rows, and reconciled module totals. Otherwise derived metrics are null and annual rows are absent. Empty plants with complete zero cohorts is a legitimate zero-deployment plan.",
+    "time_limits": "A whole incumbent can be evaluated; time_limit does not certify optimality. Original time_limit_hit is retained because auxiliary stages can time out even when main status is optimal.",
+    "criterion": "After the saved support sunset, every year in a consecutive configured-length window must have ordered modules >= configured line minus 1e-9 and cohort NPV >= -1 USD with a separate 0.00001 USD absolute floating-point comparison allowance. Scan every possible window. Five-year total NPV is not a substitute for every year's viability. The configured length is usually five, not hard-coded.",
+    "cohort_aggregation": "Cohort NPV is the full-lifetime NPV of all plants ordered within the same year, in the saved model PV convention and base year; it includes tail/merchant value and permits cross-subsidy within that annual cohort. It is not calendar-year operating profit or proof of each plant's viability.",
+    "finite_observation": "Passing one full window does not prove indefinite commercialization. Report the remaining observed order years after its end, subsequent failing years and first failure. Continued-through-horizon is null if no remaining years exist. Fewer than another full window provides only that shorter follow-up, and nothing is extrapolated beyond the order horizon.",
+    "support_sunset": "Use summary.sunset_year: the last scheduled supported order year within the modeled horizon, not the last actual supported order or aid payment. Null means no supported order years in that horizon. configured_public_support_sunset_year is retained separately and governs L3, not every lens.",
+    "general_policy_delta": "Keep saved carbon/mandated-premium flags and the config WTP uplift Delta. These conditions are retained by this diagnostic; passing is not evidence of viability after removing them. Saved policy uplift is demand-volume weighted, not weighted by signed contracts. No L0 handoff counterfactual is computed.",
+    "funding": "Original peak_deficit_usd is a nonpositive minimum of cumulative full-lifetime undiscounted annual cash in 2024 USD. Positive peak_funding_need_usd is its negation. Tail and merchant cash remain at their payment years; future cash is not moved forward. Operating-year y cash is paid in y+1. This is not discounted support or a financing constraint.",
+    "l3_funding": "For public_min_support, flexible L3 support PV has no explicit payment schedule/injection in the cash ledger. The reported funding need is before those flexible support payments; ordinary ITC/grant/PTC cash, where applicable, is already in the ledger. Guarantees affect discounting, not a debt cash-flow schedule.",
+    "shortfall": "post_sunset_negative_cohort_years counts NPV < -1 USD minus the 0.00001 USD comparison allowance; raw NPV values are never rounded or changed. post_sunset_cohort_shortfall_usd sums max(0,-NPV) across all post-sunset years, retaining sub-dollar amounts. These are descriptive cohort PVs, not timed financing payments.",
+    "comparison": "Recomputed order-only criterion, first passing window, and longest streak are compared individually with original summary fields. Missing original comparison fields yield null, disagreements remain visible and do not erase an otherwise valid plan.",
+    "missing_values": "CSV empty cells mean unavailable/not applicable, never inferred zero. Invalid complete-plan claims are labeled invalid_input; non-run aggregate summaries are labeled not_run_summary.",
+    "frontier": "These are outcomes of individual saved paths. No monotonicity in Delta, binary frontier, threshold minimality, or post-handoff survival is inferred."
+  },
+  "sources": [
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0000",
+      "input_sha256": {
+        "summary.json": "8cf2a1258ca64321eb93069dfe188d3210c50b109528ead53bc81a66486d479e",
+        "config.yaml": "8d1794c9d1294c4af298a8d78b0ac071304699fd630c9748552ccf6e2a767768",
+        "plants.csv": "bfdb506a105143a6a44078f3e26dfdd08f995c1c3edc90229318d05a71b16046",
+        "cohorts.csv": "043c45860019f1abc66a43ad7c7ac5e92adf0febde6e586b250c5ccc0043f196"
+      },
+      "run_relative_path": "fixed_b1_delta150-0000"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0001",
+      "input_sha256": {
+        "summary.json": "a744daea444a844b4d8c0057338b12a8b9e36d85e9246ea5e1f225bd156d1b1e",
+        "config.yaml": "ebcbf4502dbf4dbab8afb1c53a6c5c2b81581fa26a6f5142ae2310d012f18c8b",
+        "plants.csv": "d8facbe3b01f31b0ab24856cf8f343a746ca5566458a65385e9597d89cb73b85",
+        "cohorts.csv": "2ec2bead31255a5c7c630a59a8dee217d43ff8c7a5cab1525b1c2337cc15459e"
+      },
+      "run_relative_path": "fixed_b1_delta150-0001"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0002",
+      "input_sha256": {
+        "summary.json": "b15606a8f482cd539177867dc2aa618ca5c6547ca6715d02164c71b24a899b99",
+        "config.yaml": "df265b6075a2ce85d7ca3f764f832ce250bd44049abf4818654f435749291ac1",
+        "plants.csv": "4b247f0bc734af43b9e8da6fe7dd50ab2a964789150ecd9735244eebc951e8a1",
+        "cohorts.csv": "7f290733034bd22a5c15b1d34256e91ac6312bf1383d81220f65ff8dda42c6b7"
+      },
+      "run_relative_path": "fixed_b1_delta150-0002"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0003",
+      "input_sha256": {
+        "summary.json": "ce284766326b47c5612556af682d89e45fe55f567f41c646c8eeb759459c31f3",
+        "config.yaml": "f8b83f71df8f773e925313d8912d480f25dd362b443402a1f1b9d7378bb1b2a5",
+        "plants.csv": "b2076da76b2ce0cbf469e54a920b7ac5e8f3bc23f913309a5a2b7baec06046da",
+        "cohorts.csv": "d911f032fa83b9b81793c786affa3bd9778c159b42efcc580dcd9428e220be0d"
+      },
+      "run_relative_path": "fixed_b1_delta150-0003"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0004",
+      "input_sha256": {
+        "summary.json": "4c2405b1b4a96c84aa2d95517d0cf2e307f8b5e2219e8a4d51a276d387984d83",
+        "config.yaml": "1fda261418484a1d2b7a8706e9f8a52dbb7a236bd7fbb43a0ef604a3276d3959",
+        "plants.csv": "7c6494c0c0a19f7e4ac9560d79e902ce2a4d31acb6aa0b89efa5245b4d12abac",
+        "cohorts.csv": "85dff139d8281ad5445d930a300f669d02271104c8001807c34cb9361e183229"
+      },
+      "run_relative_path": "fixed_b1_delta150-0004"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0005",
+      "input_sha256": {
+        "summary.json": "e03071533afb01012c5e96da9b9114ce8a6d11a5c3963d84fdcf1131fb455bdc",
+        "config.yaml": "7fa9b933893c3406dc7d66eaac379c7cd1b8b75744d42ba5b9b4e0d28e33d82f",
+        "plants.csv": "776963d13640b8f93cf71671f75589f80d6553ffb2f907903a63a62e2635a2b5",
+        "cohorts.csv": "ec57735db1d3f4a54d9a28e45b7a1423b12b2bb42ce63b1173b2ac0db021fdb1"
+      },
+      "run_relative_path": "fixed_b1_delta150-0005"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0000",
+      "input_sha256": {
+        "summary.json": "8572d56018ae5148dfc1503c776e9a5c420c482c4b3772bd7261af3280d27fab",
+        "config.yaml": "9a4d9a9679d3169505afad5b7da47b1216c94f7a69904dd940492f00172cd4ed",
+        "plants.csv": "d984cbd3ddcb16ad0344031bb90b0eafc11a06370eec3e76dce8f619763850cd",
+        "cohorts.csv": "c49c88ec0d2b7f9c8dae92f60f1ccf19e7876d6d18d9c518e8cc20d95986188c"
+      },
+      "run_relative_path": "fixed_b1_threshold_plus20-0000"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0001",
+      "input_sha256": {
+        "summary.json": "b26c8308621be8262573182e671d2bb0b58206ac8ce5abf4587e7ccdcda6e218",
+        "config.yaml": "bd8228243007ea8bd7e68bc5a3df913547049b04b0533119691c449cd9fa917f",
+        "plants.csv": "36c79e6f13804ed8f3d38e6bf850b5e0f083169a2d0a31e64e42e619ef29e475",
+        "cohorts.csv": "14a8810d556ed7a381ed548f9b2394fe5211d3637e1de78658bfd9f2fade2364"
+      },
+      "run_relative_path": "fixed_b1_threshold_plus20-0001"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0002",
+      "input_sha256": {
+        "summary.json": "3b24d370cd5d716dfd141e44492102e498a897e5e3d910e68669d6fec7920572",
+        "config.yaml": "0ebef1d08743b57db8a99c7baa85952d35d3d6a8738362748d31272a9f1f45f2",
+        "plants.csv": "8515f305d2960511efa6016be971b75d6ad3659a8413ec8ac14e051625011c16",
+        "cohorts.csv": "c9f476d62e892b3d44215e299de658bf3d56d163ffeb4cfd17951385dcff3475"
+      },
+      "run_relative_path": "fixed_b1_threshold_plus20-0002"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0003",
+      "input_sha256": {
+        "summary.json": "349e55e1ae33ed4e00f0d371fd0c2b2268bdf6363215ca99a563e23062ababd8",
+        "config.yaml": "15055cdcd586ad9eebe0865ff0492fb83a488a1f3d1d60bbd5efdc53690a150d",
+        "plants.csv": "23dd2f692d60c1a673190b4c9152bdbd949427ea8b943752d697c0945a4d495d",
+        "cohorts.csv": "8918993b60438336cb91d85ee1f7572216bb47d48df46b568f03e07be6f9b529"
+      },
+      "run_relative_path": "fixed_b1_threshold_plus20-0003"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0004",
+      "input_sha256": {
+        "summary.json": "ce958d814917c702d47973140e1e8df12ca66f5b6123b18475148effe569a1dd",
+        "config.yaml": "392abfe5259aee697aca0236573bc5847fcd2482efd54ed80bbfeec178dbaf42",
+        "plants.csv": "7ad971be69bec488402e78b12046be7a606b50266d8d0082fb7c9dcde9ebc227",
+        "cohorts.csv": "695d997783fba2f601262022f98736800e60f9bb2b7c7b68ca1fae6cad15570d"
+      },
+      "run_relative_path": "fixed_b1_threshold_plus20-0004"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0005",
+      "input_sha256": {
+        "summary.json": "aed37f59ef8bb9ff2167741b042815330e7069622c2e6d364324e58e3ed3686f",
+        "config.yaml": "0a80f4a48992bc367bb85400f2caa9fdadc0f51296d821f95485cf390afa82e2",
+        "plants.csv": "fcc73e328a16886055d16c14c1fd670dfc7b350c9e6083271fe0ecaa34a0fd4e",
+        "cohorts.csv": "b85736c9ab9f7bf2c02a669eea3383f563e3f48dcc80a646b32ba4052afb7a3f"
+      },
+      "run_relative_path": "fixed_b1_threshold_plus20-0005"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0000",
+      "input_sha256": {
+        "summary.json": "391e4a0ccff13f49bcacbe486c7fa8984fdcc124d1a72273ca045c12e1b8348e",
+        "config.yaml": "6e394d1b4b9aefa05ea6f5f79f259969508242e044318b78ed782c0f4fc36227",
+        "plants.csv": "8cf948c62f6de320642dcff0fa9879fd14514f92d23b0f5cb03875a6a3c31590",
+        "cohorts.csv": "f7bfcae8e855f04f0934f219ab63484088acf97c78fe29731f6e7b9f477b48e0"
+      },
+      "run_relative_path": "fixed_b2_delta150-0000"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0001",
+      "input_sha256": {
+        "summary.json": "8b9c07ea1d32ec292f4e3071527514ff192ee92bf9f38f761c3aa741fbf77e9a",
+        "config.yaml": "1de428792d33c06f75091204f1d5841081b9c1e22a4a33dd63fa4610fab21a02",
+        "plants.csv": "7d2e3d13cf5cb7e4879c3921a62e9fd2c7d97cc09c193a7137977e3c24ddcff8",
+        "cohorts.csv": "4000d1bcbbe3df280f8767ba5092d38a97746baa3298abfac4d98f28be338559"
+      },
+      "run_relative_path": "fixed_b2_delta150-0001"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0002",
+      "input_sha256": {
+        "summary.json": "93c50deebf7f1d16de3e93ceb83f03cc68580f66391cfe1de2d88849faa2b0f2",
+        "config.yaml": "0c740c04270c160ea9261b8574cc47e136e4e38da0527df7410ad6ba0eca25d5",
+        "plants.csv": "49480cad20e56b818f6f32be34e99563ca1ad2d7f590b534752d7ceb51db89a8",
+        "cohorts.csv": "0f7c1dad0e81ab636b46078b1cce3281b33870eec6315b8afdc4e9e3571a018e"
+      },
+      "run_relative_path": "fixed_b2_delta150-0002"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0003",
+      "input_sha256": {
+        "summary.json": "edc40d70654798623d6aabc60bd0f25c493b51399339e7808e4af384e32bc723",
+        "config.yaml": "738480f18d0c4c5b679d2e66d5281aa86a25663d0711bb7c5e1ee3b23842ad64",
+        "plants.csv": "dfab82c2a7e189610c28374158317f8249cae58e8c3efbca8f5a788a587e970e",
+        "cohorts.csv": "52fb11102a5db2dfae3fd3a167c020c01b71deb3ba278f3777bd4b02b2eebf3d"
+      },
+      "run_relative_path": "fixed_b2_delta150-0003"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0004",
+      "input_sha256": {
+        "summary.json": "dfc29f892094fdee8fedf54e8c7c4a40778efdbde432ab21af19dd577a528534",
+        "config.yaml": "b6eee9db69831a74ccd02bcaf2c873865f4449cbcbc3ad70982c782dbd711710",
+        "plants.csv": "b4f0d919f608fb636ba4e76d9a7dbce09dfa6646bd1b2f23ec5378b3e645ffe4",
+        "cohorts.csv": "695b3e40a838e0087ab38c8cbda6c1b64db210abc9e81744d5a6a2271a74e9f5"
+      },
+      "run_relative_path": "fixed_b2_delta150-0004"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0005",
+      "input_sha256": {
+        "summary.json": "2d17b352350336ec35078076f59daaf960862ea7f03be018e0592b06b1776f35",
+        "config.yaml": "1a691819c6afeeb9ec4fb5e66924a148c08f035a580b91596407abfe446eda4b",
+        "plants.csv": "6732f593c06e632c1a29d99df3e09fb90b6248a94c169f688e345c3dc6e1e0df",
+        "cohorts.csv": "b71b0042df2914b6872181353939f925275ec98812bd79aee12ff225e8d64441"
+      },
+      "run_relative_path": "fixed_b2_delta150-0005"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0000",
+      "input_sha256": {
+        "summary.json": "4c070954f33321f9ad6c6fb84e66b6dc6f08cad5b3a61ec4ac547ed4ad2b9cfa",
+        "config.yaml": "8399183222b6e7a4a07dd97a93b4fb650283876dac52f58c13e848c8d87b9daa",
+        "plants.csv": "7e1038b07fc27564669811ed502f21b504ffd96da0e4aa2c85afed4b0f2c213d",
+        "cohorts.csv": "f3d2bdd698b5d3ad5ba57fe847d3e447bc03d20965313df60bef49e5d7897051"
+      },
+      "run_relative_path": "fixed_b2_threshold_plus20-0000"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0001",
+      "input_sha256": {
+        "summary.json": "fc0aaca78a4a2e416181afa62a83123943fc909df6a8265a7058063026d1ce20",
+        "config.yaml": "f6629f0e713af2b5212168991e303eac0274d71800e31bfc5d03fb43baf546c2",
+        "plants.csv": "4e9b31f38db7e1706fcdecac565aa46afc4279434d9d792e11c2fd1d48fa32af",
+        "cohorts.csv": "03a43f6b1ea84c4f467608172bf993a2bb22936c21170119a2520a1f31e95f7d"
+      },
+      "run_relative_path": "fixed_b2_threshold_plus20-0001"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0002",
+      "input_sha256": {
+        "summary.json": "513365669a4e8c906e03a15c531490eb636d15e12bf57e831170657d5992554d",
+        "config.yaml": "0338ae99736176c1cfa6b42cab5a2ee0e102e144b113506e17144a77fbe0afb3",
+        "plants.csv": "8eb5d05c1823b0592dd3e2ad8df238d055855a759b1450b317a1ef7542677a58",
+        "cohorts.csv": "b6d42d4ce05cd907f940946e0667202d3b1e0a44387329636a1ec05daf83be26"
+      },
+      "run_relative_path": "fixed_b2_threshold_plus20-0002"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0003",
+      "input_sha256": {
+        "summary.json": "786eef594702f84998527614ba6bdcd01d387e2401d378e622a66ec4baf4ae51",
+        "config.yaml": "8012e7743d91b4bcccaaa89bc63b9abaaffa22cad2058269902c1f26c30d9da0",
+        "plants.csv": "d1bc79f55ba670247f3af8cd8631cbecce5c076d2ec9d3727ee7ba303a27b049",
+        "cohorts.csv": "69c7bdec0bda430b7a7a3f6ca350c06f0117b63f9260dc5c39f0850f4900e211"
+      },
+      "run_relative_path": "fixed_b2_threshold_plus20-0003"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0004",
+      "input_sha256": {
+        "summary.json": "0d3c9efed617c282ee9ca68609b62acb1a0c6d4191b109bb5ae92db9c951a239",
+        "config.yaml": "789178e0bb50172a3db17ce9fd18b577426ab18869d773f2a94997138ec83c17",
+        "plants.csv": "d92472aa6863e60d22e6d2c383cd0c09603c6041989612e2424a7616972cae19",
+        "cohorts.csv": "2d5a305356c0fe5d355a63c948defd6a54d4b456c6735d97d72668e99d89418c"
+      },
+      "run_relative_path": "fixed_b2_threshold_plus20-0004"
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0005",
+      "input_sha256": {
+        "summary.json": "e8066d4360fda21d37f19316b4c9a8fe154473b936f130407845934fb8dc6e71",
+        "config.yaml": "9d28a02e45f92e9f491d4cea425cc8309fdb2781fc93b40bfd5c51123194517a",
+        "plants.csv": "0fb9f71e2e8decd5e4b97a0783f49b0ae3df450f428858e3e50c5c349e3853b8",
+        "cohorts.csv": "de24c160c80f53b932d8977f0e46d871c5649766b62c04e27cea29f9ba3324a4"
+      },
+      "run_relative_path": "fixed_b2_threshold_plus20-0005"
+    }
+  ],
+  "script_sha256": "2f2a7ec259f657bfcf5e3b452bca74fc5f708faf5017b0ef423960b46980e915"
+}

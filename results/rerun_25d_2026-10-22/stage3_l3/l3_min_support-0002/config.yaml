@@ -1,0 +1,132 @@
+lens: public_min_support
+inputs:
+  processed_dir: data/processed/integrated_grouped_2026-09-25d
+  frozen_manifest: config/commercialization/frozen_inputs_2026-09-25d.yaml
+  integrated_base: config/integrated/base.yaml
+  policy_cases: config/integrated/policy_cases.yaml
+  integrated_config: config/integrated/national_demand.yaml
+horizon:
+  base_year: 2030
+  first_order_year: 2030
+  last_order_year: 2060
+  last_demand_year: 2070
+plant:
+  design: ipwr77
+  module_mwe: 77.0
+  modules_per_plant: 6
+  availability: 0.93
+  construction_years: 5
+  construction_delay_years: 0
+  economic_life_years: 30
+  min_fill: 0.2
+cost:
+  tier: low
+  tier_multipliers:
+    very_low: 0.6
+    low: 0.75
+    mid: 1.0
+    high: 1.5
+  learning:
+    form: system_lr
+    case: base
+    factory_lr_multiplier: 1.0
+    onsite_lr_multiplier: 1.0
+    onsite_clock: plant
+    onsite_transfer: 1.0
+    onsite_index_cap: null
+    contingency_follows_learning: false
+    indirect_learning_rate: 0.0
+    noak_premium_learning_rate: 0.0
+    two_bucket:
+      factory_lr: 0.16
+      onsite_lr: 0.05
+    system_lr:
+      learning_rate: 0.15
+      floor_share: 0.2
+      clock: module
+    background_multiplier: 0.0
+    component_rates: {}
+    breakpoints:
+      max_relative_error: 0.0001
+      max_increment_error: 0.005
+finance:
+  wacc: 0.07
+  contract_years: 20
+  tail_price_factor: 0.8
+  max_merchant_share: 0.2
+  spend_profile: level
+  standby_usd_per_kw_yr: 50.0
+  standby_dollar_year: 2022
+demand:
+  unannounced_share: 0.0
+  existing_turnover_per_year: 0.0
+  existing_turnover_start_year: 2030
+  unknown_ba: assign_candidates
+  reference_price_basis: wholesale_plus_adders
+  noniso_capacity_value_usd_per_mwh: 6.3
+  capacity_value_mode: as_built
+  reference_delivery_adder_usd_per_mwh: 8.0
+  eligibility: model_eligible
+  price_bin_usd_per_mwh: 10.0
+  arrival_first_year: 2027
+  colocation_share_multiplier: 1.0
+  min_segment_mw: 0.5
+  clean_buyer_tiers:
+  - H
+  - H-AI
+wtp:
+  clean_value_usd_per_mwh:
+    clean_buyer: 15.0
+    other: 0.0
+  speed_value_usd_per_mwh: 0.0
+  uplift_usd_per_mwh: 40.15625
+  grid_emission_t_per_mwh: 0.35
+  cfe:
+    enabled: true
+    premium_usd_per_mwh: 25.0
+    emission_t_per_mwh: 0.05
+    available_year: 2034
+  window:
+    early_years: 1
+    wait_years: 1
+    lock_years: 15
+    recontract: cyclic
+delivery:
+  grid:
+    adder_usd_per_mwh: 8.0
+    upgrade_usd_per_kw: 300.0
+    haircut: 1.0
+    lead_tier: T2
+    noniso_pooling: ba
+  colo:
+    adder_usd_per_mwh: 2.0
+    upgrade_usd_per_kw: 150.0
+    haircut: 1.0
+    pooling: t1_components
+    bypass_value_usd_per_mwh: 0.0
+  fallback_lead_years: 4.0
+siting:
+  scenario: S2_screen_strict
+  earliest_order_year_shift: 0
+manufacturing:
+  modules_per_year_first: 12
+  growth: 0.2
+  national_cap_mwe_per_yr:
+    2030: 1500
+    2035: 3000
+    2040: 6000
+    2050: 12000
+market:
+  entry_rule: sequential
+policy:
+  case: P1_no_support
+public_support:
+  sunset_year: 2035
+criterion:
+  line_modules_per_year: 12
+  consecutive_years: 5
+solver:
+  threads: 1
+  mip_gap: 0.001
+  time_limit_s: 300
+  l3_workers: 16

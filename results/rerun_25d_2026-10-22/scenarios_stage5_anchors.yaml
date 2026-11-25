@@ -1,0 +1,22 @@
+# Stage 5 of the 25d rerun (2026-10-28): two anchor tests for the paper framework, same base and solver settings as the
+# stage-2 paired cases (B1: mid FOAK, component learning, platform, growth 0.20, cap x1, 300 s) at T1 + 20 = 105.546875
+# and 150 USD/MWh, so each run pairs with fixed_b1_threshold_plus20 / fixed_b1_delta150 and the E and B' groups.
+experiments:
+  new_g_policy_p2_equal_delta:     # policy clock: the same 30 % ITC as P0 but kept through 2050 (P0 sunsets in 2035)
+    lens: [platform]
+    base:
+      cost: {tier: mid, learning: {form: component, case: base}}
+      solver: {time_limit_s: 300}
+      policy: {case: P2_itc_extended}
+    cells:
+      - wtp: {uplift_usd_per_mwh: 105.546875}
+      - wtp: {uplift_usd_per_mwh: 150.0}
+  new_h_site_shift3:               # site readiness only: every site's earliest order year +3, sites and lead times kept (S8 changes all three)
+    lens: [platform]
+    base:
+      cost: {tier: mid, learning: {form: component, case: base}}
+      solver: {time_limit_s: 300}
+      siting: {earliest_order_year_shift: 3}
+    cells:
+      - wtp: {uplift_usd_per_mwh: 105.546875}
+      - wtp: {uplift_usd_per_mwh: 150.0}

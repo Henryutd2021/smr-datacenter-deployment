@@ -1,0 +1,251 @@
+# Named experiment grids (expansion rules: experiments.expand). Keys under grid
+# and oat are dotted config paths; a grid value may be a whole sub-tree (deep-merged), and cells lists explicit override sets.
+bases:
+  # The two base cells (cost sub-trees) of the one-at-a-time, policy and anchor frontiers.
+  B1: &b1 {tier: mid, learning: {form: component, case: base}}                          # default economics
+  B2: &b2 {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}    # deploy-friendly
+experiments:
+  null_table:
+    # The table at zero uplift: every cost tier and policy case on both deployment lenses at the base learning case.
+    lens: [market, platform]
+    grid:
+      cost.tier: [low, mid, high]
+      policy.case: [P1_no_support, P0_48e, P2_itc_extended, P3_ptc, P4_carbon190, P4b_48e_plus_carbon190, P5_clean_firm_premium, P6_loan_guarantee]
+  basis_mid:
+    # The zero-uplift result at mid cost against the reference-price basis, with and without a carbon price, on both
+    # deployment lenses: wholesale_plus_adders and as_built build nothing; retail (EIA-861 industrial everywhere) builds a
+    # few modules with the carbon price (P4b) only. retail is the upper bound: it credits grid contracts with T&D charges
+    # a third-party SMR cannot collect.
+    lens: [platform, market]
+    grid:
+      demand.reference_price_basis: [wholesale_plus_adders, as_built, retail]
+      policy.case: [P0_48e, P4b_48e_plus_carbon190]
+  value:
+    # Value mechanisms without a carbon price. Every priced year is 2035 or later (first order 2030
+    # plus five construction years), after the clean-firm substitute arrives (2034), so W = p + min(clean value, premium)
+    # + speed value in the green window: the substitute premium (25, sensitivity 10 and 50) caps the clean value.
+    # Cells with the same min(clean, premium) are one MILP (clean 0 at every premium; clean 15/30/50 at premium 10; clean
+    # 30/50 at 25; clean 15 at 25 and 50): 12 distinct models in 24 runs, all kept for a rectangular table and recorded in
+    # experiments_meta.json duplicate_models.
+    lens: [platform]
+    base: {policy: {case: P0_48e}}
+    grid:
+      wtp.clean_value_usd_per_mwh.clean_buyer: [0.0, 15.0, 30.0, 50.0]
+      wtp.cfe.premium_usd_per_mwh: [10.0, 25.0, 50.0]
+      wtp.speed_value_usd_per_mwh: [0.0, 50.0]
+  value_substitute:
+    # The clean-firm substitute on/off at its default premium (25) without a carbon price: what the cap on the clean value
+    # removes. On and off coincide for clean 15 (below the premium). The carbon-price pairs are in carbon.
+    lens: [platform]
+    base: {policy: {case: P0_48e}}
+    grid:
+      wtp.cfe.enabled: [true, false]
+      wtp.clean_value_usd_per_mwh.clean_buyer: [15.0, 50.0]
+  carbon:
+    # Under the carbon price (P4b): the headline, where the clean-firm substitute caps what the carbon price adds to
+    # willingness to pay (cfe.enabled true), against full pass-through of the carbon price (false), reported in pairs.
+    lens: [platform]
+    base: {policy: {case: P4b_48e_plus_carbon190}}
+    grid:
+      wtp.cfe.enabled: [true, false]
+      cost.tier: [low, mid]
+  value_carbon:
+    # Under the carbon price with the substitute on, every buyer pays W = p + premium + C x e_cfe, so the substitute
+    # premium is the value parameter that decides deployment: premium 10/25/50 x speed value 0/50 at mid cost.
+    lens: [platform]
+    base: {policy: {case: P4b_48e_plus_carbon190}, cost: {tier: mid}}
+    grid:
+      wtp.cfe.premium_usd_per_mwh: [10.0, 25.0, 50.0]
+      wtp.speed_value_usd_per_mwh: [0.0, 50.0]
+  # Required-uplift frontiers (inverse boundary): each cell bisects a uniform extra willingness to pay
+  # (wtp.uplift_usd_per_mwh, USD/MWh on every contract) on [0, 150] to a bracket of 2 USD/MWh (9 probes in all; 1 when
+  # 0 meets the target, 2 when 150 does not) for its target. A probe the solves cannot settle (after its one retry) stops
+  # the bisection with the bracket settled so far when it lies above 0; an undecided 0 does not, since a failing probe
+  # above it still closes the bracket. bracket_proven (frontier.required_uplift): the required uplift is 0; or none
+  # meets the target and 150 fails; or both ends are settled (required met, below failing) and required - below <= 2.
+  # Learning forms: component base and high, NOAK premium learned away (L3), and system learning rates 10/15/20 % (L5
+  # and beyond).
+  frontier_platform_deploy:
+    # The main table: the uplift at which the platform builds a plant, per cost tier, learning form and policy.
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {solver: {time_limit_s: 300}}
+    grid:
+      cost.tier: [low, mid, high]
+      cost.learning: &learning_forms
+        - {form: component, case: base}
+        - {form: component, case: high}
+        - {form: component, case: base, noak_premium_learning_rate: 0.095}
+        - {form: system_lr, system_lr: {learning_rate: 0.10}}
+        - {form: system_lr, system_lr: {learning_rate: 0.15}}
+        - {form: system_lr, system_lr: {learning_rate: 0.20}}
+      policy.case: [P1_no_support, P0_48e]
+  frontier_market_deploy:
+    # The uplift at which the market lens makes its first entry. No learning axis: before the first entry the market's
+    # experience is zero and every learning form is calibrated to the same first plant, so first entry depends only on it
+    # (sequential entry, no background modules).
+    lens: [market]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {solver: {time_limit_s: 300}}
+    grid:
+      cost.tier: [low, mid, high]
+      policy.case: [P1_no_support, P0_48e]
+  frontier_market_basis:
+    # How the reference-price basis moves the market's first-entry uplift (P0, low and mid cost). The basis shifts the
+    # entry threshold, so it is read as a threshold rather than at a fixed uplift. The two wholesale_plus_adders cells
+    # repeat frontier_market_deploy's P0 low and mid cells (one model each, duplicate_models).
+    lens: [market]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P0_48e}, solver: {time_limit_s: 300}}
+    grid:
+      cost.tier: [low, mid]
+      demand.reference_price_basis: [wholesale_plus_adders, as_built, retail]
+  frontier_l3:
+    # The uplift at which lens public_min_support is feasible for the sunset year, per cost tier and learning form.
+    lens: [public_min_support]
+    frontier: {target: l3, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P1_no_support}, solver: {time_limit_s: 120}}
+    grid:
+      cost.tier: [low, mid, high]
+      cost.learning: *learning_forms
+      public_support.sunset_year: [2035, 2040]
+  frontier_policy:
+    # The uplift each policy instrument still leaves at its standard intensity, on both deployment lenses and both base
+    # cells, with the public support PV of the plan at that uplift (report_plan: threshold_* columns). P5 is left out: its
+    # mandated premium (40) is added uncapped, so its remaining uplift is P1's minus 40 by construction.
+    lens: [platform, market]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0, report_plan: true}
+    base: {solver: {time_limit_s: 300}}
+    grid:
+      cost: [*b1, *b2]
+      policy.case: [P1_no_support, P0_48e, P2_itc_extended, P3_ptc, P4_carbon190, P4b_48e_plus_carbon190, P6_loan_guarantee]
+  frontier_oat:
+    # One-at-a-time shifts of the platform's required uplift (P0) on the two base cells: each level is applied alone on
+    # each base. Lock 99 is a permanent lock; the lock levels keep the cyclic re-tender rule, and recontract open (every
+    # delivery year from the first re-tender point on) is its optimistic sensitivity; turnover 0.05 is an optimistic
+    # upper bound (no lock, no latest delivery); bypass 20 is an analyst assumption; very_low is the 0.6 cost-tier check;
+    # the data-center contribution is read from the clean value 0, speed value 50 and contract 10/30 levels. Without a
+    # carbon price a substitute premium binds only below the clean value (15), so its one level is 10; its role under the
+    # carbon price is in value_carbon. The non-data-center deployment multiplier b enters G(N) in every learning form, so
+    # it is read on both bases.
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P0_48e}, solver: {time_limit_s: 300}}
+    grid:
+      cost: [*b1, *b2]
+    oat:
+      wtp.window.lock_years: [5, 10, 20, 99]
+      wtp.window.recontract: [open]
+      demand.existing_turnover_per_year: [0.05]
+      demand.unannounced_share: [0.5, 1.0]
+      siting.earliest_order_year_shift: [-3, 3]
+      finance.wacc: [0.05, 0.09]
+      finance.contract_years: [10, 30]
+      finance.max_merchant_share: [0.0, 0.5]
+      cost.tier: [very_low]
+      demand.reference_price_basis: [as_built, retail]
+      demand.eligibility: [smr_candidate]
+      demand.unknown_ba: [exclude]
+      demand.capacity_value_mode: [uniform]
+      delivery.grid.noniso_pooling: [macro]
+      delivery.grid.adder_usd_per_mwh: [12.0]
+      delivery.grid.haircut: [0.85]
+      delivery.grid.upgrade_usd_per_kw: [150.0, 450.0]
+      delivery.colo.pooling: [region]
+      delivery.colo.bypass_value_usd_per_mwh: [20.0]
+      plant.min_fill: [0.0]
+      wtp.clean_value_usd_per_mwh.clean_buyer: [0.0, 30.0]
+      wtp.speed_value_usd_per_mwh: [50.0]
+      wtp.cfe.premium_usd_per_mwh: [10.0]
+      cost.learning.background_multiplier: [1.0, 3.0]
+  frontier_oat_learning:
+    # Learning-mechanism shifts of the required uplift on the default-economics base (B1): onsite transfer and contingency
+    # learning act only in the component form, so they run on B1 only.
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P0_48e}, cost: *b1, solver: {time_limit_s: 300}}
+    oat:
+      cost.learning.onsite_transfer: [0.0]
+      cost.learning.contingency_follows_learning: [true]
+  frontier_components:
+    # Fixed-FOAK component interventions. Rates are reference-class upper priors, not observed SMR learning rates.
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P0_48e}, cost: *b1, solver: {time_limit_s: 300}}
+    oat:
+      cost.learning.component_rates:
+        - {21.site_labor: 0.08}
+        - {22.factory_manufacturing: 0.14}
+        - {23.factory_manufacturing: 0.12}
+        - {21.site_material: 0.02}
+        - {21.site_labor: 0.08, 22.factory_manufacturing: 0.14, 23.factory_manufacturing: 0.12}
+      cost.learning.factory_lr_multiplier: [2.0]
+      cost.learning.onsite_lr_multiplier: [3.0]
+      cost.learning.indirect_learning_rate: [0.03]
+      cost.learning.noak_premium_learning_rate: [0.095]
+      cost.learning.contingency_follows_learning: [true]
+  frontier_manufacturing:
+    # Separate exponential ramp from the national ceiling: a faster ramp alone need not relax the long-run cap.
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0, report_plan: true}
+    base: {policy: {case: P0_48e}, solver: {time_limit_s: 300}}
+    grid:
+      cost: [*b1, *b2]
+      manufacturing.growth: [0.20, 0.30, 0.40]
+      manufacturing.national_cap_mwe_per_yr:
+        - {2030: 1500, 2035: 3000, 2040: 6000, 2050: 12000}
+        - {2030: 3000, 2035: 6000, 2040: 12000, 2050: 24000}
+  frontier_windows:
+    # wait_years changes BOTH procurement-window width and the renewal phase/cycle. These feasible sets are not nested.
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P0_48e}, solver: {time_limit_s: 300}}
+    grid:
+      cost: [*b1, *b2]
+      wtp.window.wait_years: [1, 2, 3]
+  frontier_substitute_timing:
+    # External clean-firm availability, not an endogenous competitor build. Premium stays at 25 USD/MWh.
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {solver: {time_limit_s: 300}}
+    grid:
+      cost: [*b1, *b2]
+      policy.case: [P0_48e, P4b_48e_plus_carbon190]
+      wtp.cfe.available_year: [2034, 2040, 2045]
+  l3_min_support:
+    # Minimum public support on feasible L3 cells (cost tier, system learning rate, sunset year).
+    # Cell uplifts (cyclic re-tender rule, earlier 2026-09-25b input build): proven feasible frontier upper endpoint + 5 USD/MWh.
+    # The cells of the article (on the 25d inputs) are defined in studies/rerun_25d_2026-10-22/scenarios_stage3.yaml.
+    # The first three brackets meet the 2 USD/MWh precision target. High/system20/sunset2035 has a
+    # proven bracket (70.3125, 75], width 4.6875; 80 is conservative, not an exact threshold + 5.
+    # Its margin above the unknown threshold is [5, 9.6875) USD/MWh.
+    # Each run solves the post-sunset gap and then the
+    # minimum support, each in up to ceil(window starts / 16) waves x 2 stages x 300 s (sunset 2035: 21 starts, 2 waves,
+    # about 40 min worst case per run; sunset 2040: 16 starts, 1 wave). Batch admission counts the 16 processes of each run
+    # (workers x 16 <= physical cores), so run this experiment alone: in a mixed batch every other run also waits for one
+    # of the cores // 16 workers.
+    lens: [public_min_support]
+    base: {policy: {case: P1_no_support}, solver: {l3_workers: 16, time_limit_s: 300}}
+    cells:
+      - {cost: *b2, public_support: {sunset_year: 2035}, wtp: {uplift_usd_per_mwh: 29.609375}}
+      - {cost: *b2, public_support: {sunset_year: 2040}, wtp: {uplift_usd_per_mwh: 21.40625}}
+      - {cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.15}}}, public_support: {sunset_year: 2035}, wtp: {uplift_usd_per_mwh: 40.15625}}
+      - {cost: {tier: high, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}, public_support: {sunset_year: 2035}, wtp: {uplift_usd_per_mwh: 80.0}}
+  # Anchor regression set: frontier cells rerun after model changes, about 40 min with --workers 4 (anchor_l3 dominates).
+  # Reference required uplift, USD/MWh, P1_no_support, cyclic re-tender, on the earlier 2026-09-25b input build:
+  # 114.84375 B1 and 33.984375 B2 platform, 125.390625 market mid, 24.609375 L3 low/system20/sunset2035.
+  # Every bracket is proven and 1.171875 USD/MWh wide; values are feasible upper endpoints.
+  anchor_platform:
+    lens: [platform]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P1_no_support}, solver: {time_limit_s: 300}}
+    grid:
+      cost: [*b1, *b2]
+  anchor_market:
+    lens: [market]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P1_no_support}, cost: {tier: mid}, solver: {time_limit_s: 300}}
+  anchor_l3:
+    lens: [public_min_support]
+    frontier: {target: l3, hi: 150.0, tol: 2.0}
+    base: {policy: {case: P1_no_support}, cost: *b2, public_support: {sunset_year: 2035}, solver: {time_limit_s: 120}}

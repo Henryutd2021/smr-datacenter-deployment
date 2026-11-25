@@ -1,0 +1,75 @@
+﻿州代码,州/State,核电特别门槛或状态,主要州级选址/公用事业路径,适用范围与容量口径,州—地方关系及其他限制,已核实要点,仍需补查/不可推断,核验等级,来源ID,原始来源URL
+AL,Alabama / 阿拉巴马,未完成核电专项禁限建穷尽核验,PSC；Ala.Code §37-4-28,公用事业建设审批，普通延伸等例外,ADEM环境许可；地方分区逐址核验,官方PSC说明确认建设许可职能,现行法条、非公用事业/自备厂及地方适用未逐一核实,B,AL,https://psc.alabama.gov/wp-content/uploads/2025/01/2024-APSC-Annual-Report.pdf
+AK,Alaska / 阿拉斯加,非微反应堆涉及立法指定土地；微反应堆另有明确退距,AS18.45.020/.025/.900；18AAC87,州微反应堆定义≤50MWe且须满足先进反应堆定义；非所有SMR,DEC许可；有建制市镇审批；非建制区涉及州立法机关,50ft地界、100ft公共ROW、2700ft住宅、侵蚀/保护地/水源条件,官方最终附件读取失败；以法规正文转载+DEC现行性确认；不得沿用意见答复概括错误,A2/B,AKDEC|AKRULE,"https://dec.alaska.gov/commish/regulations/18-aac-87/
+https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+AZ,Arizona / 亚利桑那,2026 SB1418拟议SMR选址豁免已被否决,ACC/Power Plant & Transmission Line Siting Committee；ARS40-360系列,传统框架容量及所有权触发须项目化核验,地方规划、水权、ADEQ许可独立核实,2026-06-19官方否决公告；拟议豁免不可使用,本次未完整逐条核对现行CEC容量门槛与全部例外,B/C,AZVETO,https://azgovernor.gov/office-arizona-governor/news/2026/06/governor-katie-hobbs-legislative-action-update-0
+AR,Arkansas / 阿肯色,未完成核电专项禁限建穷尽核验,APSC；CECPN；§23-18-510及相关定义/豁免,major utility facility；需核对§23-18-503/504/508,环境许可及地方管制另行适用,已核对法条要求建设前取得适用证书,不得把2025议案的豁免直接当现行法；非公用事业适用需复核,A2/C,AR,https://law.justia.com/codes/arkansas/title-23/subtitle-1/chapter-18/subchapter-5/section-23-18-510/
+CA,California / 加利福尼亚,PRC25524.1/.2：废物处置等条件构成新核电关键门槛,CEC热电站选址；PRC25500等；地方/州环境许可,CEC一般热电站≥50MW；核电特别限制另核适用，不能靠拆成小模块规避,CEQA、海岸、水权、生态等；州认证与地方关系须具体判断,永久高放废物处置设施条件不能被一般NRC厂内储存许可替代,本次25524.1及全部例外未完整复核；2026改革议案不能视为已生效,A2/C,CA,https://california.public.law/codes/public_resources_code_section_25524.2
+CO,Colorado / 科罗拉多,核电专项禁限建状态待补查，非认定无限制,核验入口：PUC；CRS40-5-101；地方1041权力CRS24-65.1,公用事业与地方重要设施程序应分别判断,水权、县市土地利用、CDPHE、州/联邦土地,建立了责任机构及法条索引,未完成2026现行正文、适用例外和地方条例核验,C,,
+CT,Connecticut / 康涅狄格,§22a-136废物条件；既有核电站址例外；2025增加先进核电地方选择机制,Connecticut Siting Council；§16-50g及以下；DEEP,既有站址例外按2022-10-01法定时点；先进反应堆按法律定义,先进核电项目涉及所在地及NRC EPZ内其他市镇同意,PA25-173与DEEP官方实施说明；不能将全州简单列禁建/开放,市镇选择决议及EPZ边界需逐项目取得；Somers另有法典禁用条款,A2/B,CT|CTDEEP|SOMERS,"https://law.justia.com/codes/connecticut/title-22a/chapter-446/section-22a-136/
+https://portal.ct.gov/deep/news-releases/news-releases---2025/deep-launches-informational-process-to-explore-new-nuclear-energy-capacity-in-connecticut
+https://ecode360.com/8851834"
+DE,Delaware / 特拉华,海岸区重工业限制可能构成重大选址门槛；不是全州核电禁令,7Del.C.Ch70 Coastal Zone Act；DNREC；PSC按主体适用,新重工业一般禁入；指定14个旧工业场址有转换许可路径,海岸许可前涉及地方分区；取排水、湿地、生态另行审批,已核对海岸重工业与转换许可结构,核电是否属于具体法定重工业类别需DNREC裁定；20acre不是机械豁免线,A,DE,https://delcode.delaware.gov/title7/c070/index.html
+FL,Florida / 佛罗里达,无已核验核电特例禁令结论；一般电厂选址制度重要,Power Plant Siting Act；Fla.Stat.403.503/.506,蒸汽或太阳能≥75MW；含核燃料蒸汽发电；小项目可选择适用,州综合认证；地方规划一致性及水管理机构参与,≥75MW是许可触发而非禁建阈值,非蒸汽先进反应堆、小机组聚合和具体豁免须另核,A,FL,https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0403/0403.html
+GA,Georgia / 佐治亚,未完成核电专项禁限建穷尽核验,PSC；OCGA46-3A-3发电设施认证/综合资源计划,受监管公用事业；非公用事业不可直接外推,EPD、水、土地利用及地方管制,2026 PSC具体案件印证认证路径,全部现行法规及自备/merchant项目适用待补查,B,GA,https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224882/106095
+HI,Hawaii / 夏威夷,州宪法ArtXI§8要求立法两院各2/3多数批准,PUC、州土地使用委员会、州/县环境与规划,核裂变发电厂及特定放射性材料处置；不是简单绝对禁建,县土地利用、海岸特殊管理区和州环境评价,宪法级特别批准门槛已核验,项目其他州/县审批清单未穷尽,A,HI,https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/05-CONST/CONST_0011-0008.htm
+ID,Idaho / 爱达荷,商用NRC项目与INL/DOE项目不能混为一谈；特别门槛未穷尽,核验入口：IPUC；Idaho Code61-526等,公用事业证书及适用例外待核验,DEQ、水权及地方分区；联邦土地有额外许可,形成核验索引，不作为许可已确认,官方条文读取未完成；不能因州支持核能认定地块可建,C,,
+IL,Illinois / 伊利诺伊,2026年已撤销剩余新核电禁建限制,220ILCS5/8-406等ICC程序；州环境/应急与地方管制,不能继续把2023≤300MWe例外当作2026只准小型核电的上限,地方分区及环境许可仍需适用性审查,EO2026-01及现行Public Utilities Act确认政策改变,取消禁令不等于具体厂址、成本回收或建设已获批准,A/B,IL|ILACT,"https://www.illinois.gov/government/executive-orders/executive-order.executive-order-2026-01.2026.html
+https://www.ilga.gov/legislation/ILCS/details?ActID=1277&ActName=Public+Utilities+Act.&ChapAct=220+ILCS+5%2F&Chapter=&ChapterID=23&MajorTopic=&SeqEnd=17600000&SeqStart=11200000"
+IN,Indiana / 印第安纳,公用事业SMR设专门证据与许可要求，非强制只能煤电旧址,IURC；170IAC4-11-5；IC8-1-8.5,公共事业建设、购买、租赁、拥有或运营SMR须CPCN,需NRC/IDEM/其他机构/地方审批计划与社区沟通计划,需说明退役煤/气容量替代及旧址/近址利用；(c)允许其他位置,州SMR法定容量定义及2025/2026试点资格需另核；不能外推为所有自备厂同一路径,A2,IN|IN5|IN7,"https://iar.iga.in.gov/register/20240904-IR-170240091FRA
+https://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-5
+https://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-7"
+IA,Iowa / 爱荷华,州级发电设施认证；县核电专门分区已出现,Iowa Utilities Commission；Iowa Code476A；199IAC24,一处厂址单厂或组合≥25MWe；不得仅按单模块拆分,地方适用/州优先需具体判断；Linn EU2有核电条款,476A.1/.2容量定义与建设前证书已核验,Linn仅无建制地区，不是全州统一200ft；旧项目祖父条款不适用一般新建,A,IA|LINN|LINNUPDATE,"https://www.legis.iowa.gov/docs/code/476A.html
+https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=
+https://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+KS,Kansas / 堪萨斯,未完成核电专项禁限建穷尽核验,KCC；KSA66-131公用事业经营证书；其他州程序,66-131不是所有新发电站通用的一张选址许可证,KDHE、水权、县市分区及线路权利,已核实66-131法条及经营/市政例外结构,法条中的3mile供区例外不得当作核电退距；厂址建设证书范围须补核,A/C,KS,https://www.kslegislature.gov/b2025_26/laws/066_000_0000_chapter/066_001_0000_article/066_001_0031_section/066_001_0031_k/
+KY,Kentucky / 肯塔基,历史核电限制2017改革需结合现行正文复核,核验入口：PSC KRS278.020；merchant siting KRS278.700系列,公用事业与非管制商用发电设施分开,州环保、水权与地方分区；地方优先/州许可权需核实,建立审查入口,未完成2026现行条文逐项核验；不能直接认定无核电门槛,C,,
+LA,Louisiana / 路易斯安那,核电特别门槛未穷尽核验,核验入口：LPSC公用事业资源/建设程序；LDEQ/LDENR,需按受监管utility、merchant、自备等主体区分,湿地、海岸、水、地方分区、USACE,建立主管机构索引,未确认覆盖所有项目的统一电厂选址法，不应虚构一张通用证书,C,,
+ME,Maine / 缅因,35-A4302全州公投；4373/4374公用事业证书与永久高放处置条件,PUC；35-A Ch43；DEP Site Location/NRPA,新核电站特别程序，按法定定义判断,地方分区仍需核验；Saco现行法典排除核电,公投和废物处置条件已核验,不能以小型/数据中心配套自动豁免；当地禁用是否被上位法排除需法律分析,A,ME|MEWASTE|SACO,"https://legislature.maine.gov/statutes/35-a/title35-Ach43sec0.html
+https://legislature.maine.gov/statutes/35-A/title35-Asec4374.html
+https://ecode360.com/38558514"
+MD,Maryland / 马里兰,CPCN审批包括发电站址与环境社会因素,PSC；Public Utilities §7-207,电站建设原则需CPCN；豁免按技术、规模、用途核验,在所在地县/市听证，考虑地方建议、总体规划与分区；非自动地方绝对否决,法条包含环境、航空、历史、废弃物等考虑,网站同时含多生效版本；必须按拟许可日期选版本；豁免未穷尽,A,MD,https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=7-207
+MA,Massachusetts / 马萨诸塞,Acts1982Ch503§3：立法两院多数特别认定并全州公投,EFSB；MGL164§69G以下；MEPA；州环境及地方许可,高放处置、应急、排放、退役、最优组合等条件；旧项目有祖父条款,法律§7要求尽可能先取得其他许可再立法审议,已读官方1982原法；2026 H5151等改革仍不能据议案视为废止,本次未获得确认废止已生效的2026法案；决策前须复查最终session law,A/C,MA|MAPROPOSED,"https://archives.lib.state.ma.us/server/api/core/bitstreams/83644ef4-7bd7-4246-9ead-438139f936cb/content
+https://malegislature.gov/Bills/194/H5151.Html"
+MI,Michigan / 密歇根,未完成核电专项禁限建穷尽核验,MPSC；MCL460.6s成本/CON；460.6t IRP,460.6s为适用公用事业可申请的CON，不应写成所有电站强制选址许可,EGLE、水和地方分区；太阳能/风电选址新法不自动覆盖核电,官方MPSC框架说明已查阅,现行460.6s全文未成功读取；私人自备和地方管辖范围待核验,B/C,MI,https://www.michigan.gov/mpsc/commission/workgroups/2016-energy-legislation
+MN,Minnesota / 明尼苏达,216B.243 subd3b禁止委员会发放适用新核电需求证书,PUC；216B.243；新选址框架216I,应先核实large energy facility定义/容量门槛；不能跳过后宣称每台微反应堆必受同条禁止,地方权力与州站址证书关系依216I；环境程序另核,新核电CON限制现行条文明示,2025-07-01后不能只引用旧216E框架；小容量、特殊主体适用需具体核验,A/C,MN,https://www.revisor.mn.gov/statutes/cite/216b.243
+MS,Mississippi / 密西西比,核电特别门槛未穷尽核验,核验入口：PSC；Miss.Code77-3-11；MDEQ,适用公用事业CCN；非公用事业/自备需分开核实,地方分区、取排水及湿地,建立责任机构索引,2026法典及地方权限未完成逐项核验,C,,
+MO,Missouri / 密苏里,电力公司建设权限需PSC许可；非核电统一禁令,PSC；RSMo393.170,适用electrical corporation；法条有≤1MW例外,地方特许/同意文件及环境许可；全部所有权类别需复核,现行法条建设及2年内开工条件已核实,不得将1MW理解成允许免NRC的小核电容量；企业资格先判断,A,MO,https://revisor.mo.gov/main/OneSection.aspx?section=393.170
+MT,Montana / 蒙大拿,历史核电公投2021变更需现行核验,核验入口：MCA75-20 MFSA；PSC；DEQ,MFSA发电及线路适用范围近年变动，不能沿用旧清单,州土地、水权和地方分区,建立核验索引,未核实2026全部核电特别条款与MFSA门槛,C,,
+NE,Nebraska / 内布拉斯加,发电/输电审批；10英里军事设施范围触发设备来源证明,Power Review Board；Neb.Rev.Stat70-1012,法条有项目/主体例外；需先判定,军事邻近条款属供应链/认证，不是禁建缓冲,within10miles的外国对手制造组件限制及部分例外已核实,不得把军事10英里直接删除GIS候选场址；地方规则另核,A,NE,https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012
+NV,Nevada / 内华达,UEPA发电设施许可可能覆盖核电，不可用错误150MW统一门槛,PUCN；NRS704.820–.900，特别704.860/.865,发电设施定义广；某些可再生≤70MW例外不是核电例外,州证书与其他机关环境/地方许可并行；主体豁免须逐一核查,未见可适用于所有核电的150MW触发；自用不当然免UEPA,exclusive federal jurisdiction例外不等于所有NRC项目免州管辖,A,NV,https://www.leg.state.nv.us/NRS/NRS-704.html
+NH,New Hampshire / 新罕布什尔,SEC能源设施选址认证,RSA162-H,发电≥30MW；其他设施可由委员会依法纳入管辖,整合州级程序；地方影响/适用权重需个案分析,现行30MW定义和小设施catchall已核实,不能认定<30MW必然不受SEC；全部地方优先关系未穷尽,A,NH,https://www.gc.nh.gov/rsa/html/XII/162-H/162-H-mrg.htm
+NJ,New Jersey / 新泽西,2026-04-08取消CAFRA永久高放处置设施这一旧障碍，允许NRC认可储存路径,CAFRA N.J.S.A13:19；NJDEP；BPU按主体适用,改变的是海岸许可废物条件，不是废除CAFRA/全部核电许可,海岸、湿地、水、地方分区依旧；Lacey M100明确允许核电设施,官方S3870/A4528签署公告已核实,不能依据旧州禁限建表继续列为相同废物禁令；地点仍需认证,A/B,NJ|LACEY,"https://www.nj.gov/governor/news/2026/20260408a.shtml
+https://ecode360.com/5064584"
+NM,New Mexico / 新墨西哥,公用事业CCN与大型发电设施位置批准分开,PRC；NMSA62-9-1与62-9-3,位置批准常见≥300MW；具体项目及例外须核正文,州工程师水权、NMED及地方分区,官方PRC说明确认两种法律机制,不能因<300MW免某位置许可就认定无需公用事业CCN或NRC,B,NM,https://www.prc.nm.gov/rps-report-6-28-final/
+NY,New York / 纽约,PAL1020-T只限制LIPA在其服务区建造/运营核电；不是全州禁核,发电设施州选址与环境程序；PSL Article10适用需项目化核验,LIPA限制按主体+服务区；NYPA上州先进核电政策另存,地方存在全区及地块/分区核电禁用文字，须检查上位法与州许可排除关系,LIPA法条与NYPA官方政策直接排除全州禁核误读,ORES可再生许可路径不能自动套核电；地方禁用最终效力未作司法意见,A/B,NY|NYNEW|SLOATS|GREENBUSH|SOMERSET,"https://www.nysenate.gov/legislation/laws/PBA/1020-T
+https://www.governor.ny.gov/news/governor-hochul-directs-new-york-power-authority-develop-zero-emission-advanced-nuclear-energy
+https://ecode360.com/45096193
+https://ecode360.com/10879355
+https://ecode360.com/10930340"
+NC,North Carolina / 北卡罗来纳,适用电站CPCN；主要自用设施可能豁免该证书,NCUC；GS62-110.1(a)/(g),主要自用/非主要向公众售电、热、蒸汽适用(g)；仍须信息报告,豁免不涉及NRC、环境、水、地方土地使用和互联,自备核电/数据中心尤其应逐案核查(g),不得将CPCN豁免误称核电选址或建设全面免许可,A,NC,https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_62/GS_62-110.1.html
+ND,North Dakota / 北达科他,PSC大型能源设施选址,NDCC49-22,非风发电超过50MW；onsite backup等排除；线路单独触发,场址/走廊证书及地方环境关系按法条核验,现行门槛是>50MW而不是100MW,多模块聚合、备用定义、非公用事业适用需逐案核验,A,ND,https://ndlegis.gov/cencode/t49c22.pdf
+OH,Ohio / 俄亥俄,OPSB major utility facility certificate,ORC4906.01及Chapter4906,发电≥50MW，按2025-08-14生效版本,地方土地/其他许可关系依州法；县风电/太阳能权不自动外推核电,50MW现行定义已核验,<50MW不等于免地方、环境或NRC许可,A,OH,https://codes.ohio.gov/ohio-revised-code/section-4906.01
+OK,Oklahoma / 俄克拉荷马,核电特别门槛未穷尽核验,核验入口：Corporation Commission；17OS；DEQ,公用事业资源/成本审批与厂址许可应分开,水资源委员会及地方分区,建立主管机构索引,未确认覆盖所有核电项目的一般站址证书，不能虚构,C,,
+OR,Oregon / 俄勒冈,ORS469.595永久高放处置条件；469.597全州公投,EFSC场址证书；ORS469；OAR345-076,核电特别许可条件，不能以SMR身份自动避开,州选址、土地使用、生态水资源及地方参与,法条及核电专项规则已核验,县级SMR例外议案未确认生效；不能作为现行豁免,A,OR|ORRULE,"https://www.oregonlegislature.gov/bills_laws/ors/ors469.html
+https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=1592"
+PA,Pennsylvania / 宾夕法尼亚,核电特别门槛未穷尽；州环保与地方分区可能关键,核验入口：PUC Title66适用资格；DEP；Municipalities Planning Code,不同utility/merchant/自用主体区别；不得把线路条文当电厂通用许可,SRBC/DRBC流域可能另需取水/耗水/排水批准,联邦/流域框架已核验；Luzerne找到的是草案,全州统一核电站址许可及全部县市条文未完成核验,C,SRBC|DRBC|LUZERNE,"https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf
+https://nj.gov/drbc/programs/project/background.html
+https://www.luzernecounty.org/DocumentCenter/View/47756/20260308_LCPC_Zoning_Ordinance_Amendment_1_of_2026_V4"
+RI,Rhode Island / 罗得岛,42-64-14.1由州议会保留核电所在地/建设最终批准权,General Assembly；EFSB Chapter42-98,州议会特别程序；一般设施许可另判断,法条notwithstanding地方；Lincoln现行法典仍有核电禁用文字,不能把州议会批准与地方法典文字二选一简单化,地方条款是否被州/联邦排除需专门法律判断,A,RI|LINCOLN,"https://webserver.rilegislature.gov/Statutes/TITLE42/42-64/42-64-14.1.htm
+https://www.lincolnri.gov/DocumentCenter/View/2616"
+SC,South Carolina / 南卡罗来纳,major utility facility建设证书,PSC；SC Code Title58 Chapter33,发电超过75MW；注意不是≥75MW,公共需求、环境、水资源及地方事项；2025修法例外需适用性分析,>75MW及法定审查结构已核验,不能把煤电再开发/repowering部分豁免外推所有核电,A,SC,https://www.scstatehouse.gov/code/t58c033.php
+SD,South Dakota / 南达科他,核电站与放射性废物设施特别规则不可混同,核验入口：PUC SDCL49-41B；ARSD20:10:22,大型能源设施许可门槛与技术定义待核验,地方分区、水、环境与土地,已标明核电/废物类别易混淆,34-21-1.1废物条款不得未经分析写成所有新核电禁令；全州现行正文待补查,C,,
+TN,Tennessee / 田纳西,TVA联邦主体与TPUC监管企业需分开,核验入口：Tenn.Code65-4-201；TVA联邦程序；TDEC,主体不同会改变州公用事业证书适用,地方分区、环境、水、联邦土地,建立主体区分框架,未完整核验2026核电专项州法与TVA优先范围,C,,
+TX,Texas / 得克萨斯,PUCT注册/公用事业证书不应误称全州统一核电站址许可,核验入口：PURA37.051等；16TAC25.109；TCEQ,发电公司、受监管utility、municipal/co-op、自用及ERCOT外分别判断,县与city土地利用权限不同；取排水、海岸、输电和互联另查,建立机构及法规入口；适合后续ERCOT项目逐址核验,本次现行正文与地方权限未完成穷尽；不能列为无限制州,C,,
+UT,Utah / 犹他,2025/2026核电开发区域与支持政策需区分许可效力,核验入口：PSC、州能源办公室、DEQ、水权与地方分区,激励/指定区资格不是核安全许可,州土地、联邦土地及地方权限,识别近期改革需要单独核验,未完成HB249/HB78最终生效文本核实，不作为现行豁免依据,C,,
+VT,Vermont / 佛蒙特,30VSA248(e)(1)新核电需州议会批准后方可发CPG,PUC；30VSA248,新建核电与既有电站延寿诉讼不是同一条款,土地、环境、社会经济因素按§248,新核电立法门槛已查得,不得把涉及既有厂延寿的联邦优先判决机械扩展为新厂门槛全无效,A,VT,https://legislature.vermont.gov/statutes/section/30/005/00248
+VA,Virginia / 弗吉尼亚,SCC发电许可+地方分区；没有因州支持SMR而自动可建,Va.Code56-580D、56-46.1；地方15.2-2280系列,utility/merchant适用先判断；投资回收激励不是场址许可,Surry ET可条件许可SMR，园区500acre最低不是每台机组用地,SCC法条与Surry已通过分区条例核验,Campbell/Goochland讨论材料不能作已通过核电退距,A,VA|SURRY|CAMPBELL|GOOCHLAND,"https://law.lis.virginia.gov/vacode/title56/chapter23/section56-580/
+https://www.surrycountyva.gov/DocumentCenter/View/1528
+https://www.campbellcountyva.gov/AgendaCenter/ViewFile/ArchivedAgenda/_07072026-672
+https://www.goochlandva.us/Faq.aspx?TID=63"
+WA,Washington / 华盛顿,EFSEC能源设施综合选址与认证框架,RCW80.50；WAC463-60/-62等,核电设施具体适用与项目边界需核法规,土地使用一致性程序；州可依法处理不一致，非地方绝对否决,EFSEC官方一致性程序已核验,RCW/WAC核电专项全部技术条文未逐条完成核验,B/C,WA,https://efsec.wa.gov/siting-process/land-use-and-adjudication/land-use-consistency
+WV,West Virginia / 西弗吉尼亚,2022核电禁建改革需结合最新法条；不等于免州许可,核验入口：PSC WVCode24-2-11；DEP及地方,公用事业CPCN与非公用事业区别,水、环境与地方分区,建立审查索引,未完成2026现行正文与所有权例外逐项核验,C,,
+WI,Wisconsin / 威斯康星,历史废物门槛已改革；现有电厂CPCN制度仍在,PSC；Wis.Stat196.491；196.49,≥100MW一般需CPCN；较小公用事业项目可能需CA,环境与地方土地使用关系按PSC程序判断,官方申报说明核实100MW触发,不得把<100MW视为免所有建设许可或核电特殊核验,B,WI,https://psc.wi.gov/Pages/ServiceType/Energy/FilingRequirements.aspx
+WY,Wyoming / 怀俄明,不能再沿用只准退役煤电场址的旧限制,Wyo.Stat35-11-2101；Industrial Siting Act35-12,NRC核电项目仍涉及非重复州工业选址及社会经济程序,核废物遵NRC，州报告与其他环境许可按法适用,2022煤电选址限制改革及现行核电条文已核验,州30天/5天报告要求触发和已报例外需对照具体项目,A2/A,WY|WY2022,"https://law.justia.com/codes/wyoming/title-35/chapter-11/article-21/section-35-11-2101/
+https://www.wyoleg.gov/Legislation/2022/HB0131"

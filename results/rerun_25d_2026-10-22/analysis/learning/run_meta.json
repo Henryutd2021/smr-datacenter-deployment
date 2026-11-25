@@ -1,0 +1,428 @@
+{
+ "git_commit": "",
+ "git_dirty": false,
+ "git_dirty_paths": [],
+ "input_hashes": {
+  "data/processed/integrated_grouped_2026-09-25d/anchor_demand.parquet": "200f21172abbc257e697f70b1c3affa5c3bfbb09ab66c96cf3c01c02ab8ce70a",
+  "data/processed/integrated_grouped_2026-09-25d/outside_price_paths.parquet": "e226b79966fe35b47eb1550dc440da0347ceb05b91786f729a427bff78a64779",
+  "data/processed/integrated_grouped_2026-09-25d/smr_candidate_sites.parquet": "e19308e034d498ff5fa5a101eeba77dcb12c778a56f64d8264d5b65d63ac98a8",
+  "data/processed/integrated_grouped_2026-09-25d/delivery_edges.parquet": "06546fab6e8f6c2a7e032e5d3ce954432385c2f2ed31b2779d96c2766757fd5a",
+  "config/integrated/base.yaml": "a3a5daf2c20fb1e433b71a94b76be69626e8562820b46e3823aec69830d155ef",
+  "config/integrated/national_demand.yaml": "60dc5ca7abdbee1a83fc431fd5259ec50459614cfecc97d6707de071bd77b8cc",
+  "config/integrated/policy_cases.yaml": "b94c46512a4d8fd8c6b3c68628a447575d925cb6b980ab82a134518cc3e38647",
+  "data/inputs/components/SMR-component-learning-rates-integrated-v1.0.xlsx": "5f7da98a466ff1cebdc1aa1a0ad39834691c527df9351095339540edd66ec46d",
+  "data/inputs/components/INL-RPT-24-77048-R1.xlsx": "84f8f462bfa30045d1bd3e50472ce7694cf6616b261b580c4a56ef47f412b856"
+ },
+ "tail_price_usd_per_mwh": 29.648770346471526,
+ "tail_source": "model",
+ "learning": {
+  "form": "component",
+  "case": "base",
+  "factory_lr_multiplier": 1.0,
+  "onsite_lr_multiplier": 1.0,
+  "onsite_clock": "plant",
+  "onsite_transfer": 1.0,
+  "onsite_index_cap": null,
+  "contingency_follows_learning": false,
+  "indirect_learning_rate": 0.0,
+  "noak_premium_learning_rate": 0.0,
+  "two_bucket": {
+   "factory_lr": 0.16,
+   "onsite_lr": 0.05
+  },
+  "system_lr": {
+   "learning_rate": 0.1,
+   "floor_share": 0.2,
+   "clock": "module"
+  },
+  "background_multiplier": 0.0,
+  "component_rates": {},
+  "breakpoints": {
+   "max_relative_error": 0.0001,
+   "max_increment_error": 0.005
+  }
+ },
+ "tier": "mid",
+ "cases": {
+  "L0_component_base": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L1_rates_low": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 0.5,
+   "onsite_lr_multiplier": 0.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L1_rates_high": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 2.0,
+   "onsite_lr_multiplier": 3.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L2a_contingency_follows": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": true,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L2b_contingency_and_indirects": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": true,
+   "indirect_learning_rate": 0.03,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L3_noak_premium_learns": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.095,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L4_two_bucket_per_site": {
+   "form": "two_bucket",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": 4,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L4_two_bucket_fleet": {
+   "form": "two_bucket",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L5_system_10pct": {
+   "form": "system_lr",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "L5_system_15pct": {
+   "form": "system_lr",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.15,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "S_onsite_module_clock": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "module",
+   "onsite_transfer": 1.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  },
+  "S_no_onsite_transfer": {
+   "form": "component",
+   "case": "base",
+   "factory_lr_multiplier": 1.0,
+   "onsite_lr_multiplier": 1.0,
+   "component_rates": {},
+   "contingency_follows_learning": false,
+   "indirect_learning_rate": 0.0,
+   "noak_premium_learning_rate": 0.0,
+   "onsite_clock": "plant",
+   "onsite_transfer": 0.0,
+   "onsite_index_cap": null,
+   "two_bucket": {
+    "factory_lr": 0.16,
+    "onsite_lr": 0.05
+   },
+   "system_lr": {
+    "learning_rate": 0.1,
+    "floor_share": 0.2,
+    "clock": "module"
+   }
+  }
+ },
+ "wtp_levels": {
+  "DC p50 at arrival": 50.940037400361824,
+  "DC p90 at arrival": 68.28124955739099
+ },
+ "audit_notes": {
+  "evidence": "Component rates are transferred reference-class priors or analyst assumptions, not observed SMR component cost sequences. Low/base/high are not confidence intervals.",
+  "cost_boundary": "INL MMNC NOAK 6x77 account weights, FOAK 12x74 channel proxies, independent FOAK anchor and calibrated factory share.",
+  "decommissioning_boundary": "GN54 is the first decommissioning trust payment, not physical dismantling work. Retain its cost and original priors, but disable component and premium learning.",
+  "constant_costs": "A zero learning rate is not evidence of a physically constant cost. The asymptote is conditional on frozen non-learning cost drivers and experience transfer.",
+  "foak_calibration": "Each learning group's first-plant mean is fixed. Its shared calibration factor can redistribute individual first-plant contributions; sensitivity reports the net whole-plant effect.",
+  "combination": "Structural switches are not additive: indirect learning removes those accounts from the constant-cost premium channel; contingency changes the learned cost base.",
+  "scale": "Finite costs are for the marginal complete plant at ceil(target GWe / plant GWe), not fleet-average costs. Infinite-volume limits are mathematical limits, not attainable NOAK forecasts.",
+  "override": "Component rates are absolute after case/multipliers; admissible factory/site clocks come from the workbook high case after commercialization cost-boundary corrections. GN54 trust payments cannot be reactivated."
+ },
+ "audit_component_set_metadata": {
+  "sheet": "MASTER_DATA_PROCESSED",
+  "use_conditional": false,
+  "calibrated": true,
+  "split_block_id": 100,
+  "scale_total_to": 10000.0,
+  "factory_share_target": 0.25993943385559787,
+  "calibration_alpha": 1.1503542504344513,
+  "archetype": "ipwr77",
+  "label": "iPWR 77 MWe independently deployable module",
+  "cap_mwe": 77.0,
+  "cap_mwt": 250.0,
+  "fuel": "lwr",
+  "foak_dollar_year": 2022,
+  "totals_block": {
+   "block_id": 100,
+   "metadata_sheet": "MASTER_DATA_PROCESSED",
+   "metadata_channel": "total",
+   "metadata_column": "CZ",
+   "source": "Stewart et. al.",
+   "reactor_type": "PWR",
+   "reactor_name": "MMNC",
+   "reactor_group": 0,
+   "deployment": "NOAK",
+   "n_units": 6.0,
+   "mwe_per_unit": 77.0,
+   "mwe_total": 462.0,
+   "dollar_year": 2022.0,
+   "thermal_efficiency": 0.33
+  },
+  "split_block": {
+   "block_id": 100,
+   "metadata_sheet": "MASTER_DATA_MAPPED",
+   "metadata_channel": "factory",
+   "metadata_column": "CW",
+   "source": "Stewart et. al.",
+   "reactor_type": "PWR",
+   "reactor_name": "MMNC",
+   "reactor_group": 0,
+   "deployment": "FOAK",
+   "n_units": 12,
+   "mwe_per_unit": 74.0,
+   "mwe_total": 888,
+   "dollar_year": 2022,
+   "thermal_efficiency": 0
+  },
+  "cost_reference_basis": "noak_account_weights_foak_channel_proxy_external_foak_anchor",
+  "lr_case": "base",
+  "foak_escalation": 0.0,
+  "factory_lr_multiplier": 1.0,
+  "onsite_lr_multiplier": 1.0,
+  "cost_boundary_corrections": {
+   "54.dismantling_labor": {
+    "reason": "GN54 is the first decommissioning trust payment, not physical dismantling work. Retain its cost and original priors, but disable component and premium learning.",
+    "source": "INL-RPT-24-77048-R1.xlsx Backend!S47 comment; report sections 5.1.5-5.1.6",
+    "source_url": "https://inldigitallibrary.inl.gov/sites/STI/STI/Sort_107010.pdf",
+    "original_k": 0.95,
+    "original_clock": "site"
+   },
+   "54.waste_conditioning": {
+    "reason": "GN54 is the first decommissioning trust payment, not physical dismantling work. Retain its cost and original priors, but disable component and premium learning.",
+    "source": "INL-RPT-24-77048-R1.xlsx Backend!S47 comment; report sections 5.1.5-5.1.6",
+    "source_url": "https://inldigitallibrary.inl.gov/sites/STI/STI/Sort_107010.pdf",
+    "original_k": 0.97,
+    "original_clock": "site"
+   },
+   "54.transport_disposal": {
+    "reason": "GN54 is the first decommissioning trust payment, not physical dismantling work. Retain its cost and original priors, but disable component and premium learning.",
+    "source": "INL-RPT-24-77048-R1.xlsx Backend!S47 comment; report sections 5.1.5-5.1.6",
+    "source_url": "https://inldigitallibrary.inl.gov/sites/STI/STI/Sort_107010.pdf",
+    "original_k": 1.0,
+    "original_clock": "none"
+   },
+   "54.site_remediation": {
+    "reason": "GN54 is the first decommissioning trust payment, not physical dismantling work. Retain its cost and original priors, but disable component and premium learning.",
+    "source": "INL-RPT-24-77048-R1.xlsx Backend!S47 comment; report sections 5.1.5-5.1.6",
+    "source_url": "https://inldigitallibrary.inl.gov/sites/STI/STI/Sort_107010.pdf",
+    "original_k": 1.0,
+    "original_clock": "none"
+   },
+   "54.project_regulatory": {
+    "reason": "GN54 is the first decommissioning trust payment, not physical dismantling work. Retain its cost and original priors, but disable component and premium learning.",
+    "source": "INL-RPT-24-77048-R1.xlsx Backend!S47 comment; report sections 5.1.5-5.1.6",
+    "source_url": "https://inldigitallibrary.inl.gov/sites/STI/STI/Sort_107010.pdf",
+    "original_k": 1.0,
+    "original_clock": "none"
+   }
+  }
+ },
+ "analysis_source_hashes": {
+  "src/smr_dc_learning/learning/__init__.py": "41fec0cc206f2e3042b72dee415e33921b988451a29c5be6d0cb58e1c132d8c7",
+  "src/smr_dc_learning/learning/aggregate.py": "2c4be9dcbf5aebfc69e28e9d3aeccf03ca997b4630b75893c607804b2ab59166",
+  "src/smr_dc_learning/learning/curves.py": "1853cfbaec22867403f87f89c31f68db831864df2bfd588e26eb578baf51a119",
+  "src/smr_dc_learning/learning/designs.py": "8717f871224ccfd8bbb279da900d08593e87dc652a66190028804b2c6eccb989",
+  "src/smr_dc_learning/learning/inl_workbook.py": "0a8a15c9b635fa4e0fa41f6940a92514be0533fef912b7b4466738bc14164151",
+  "src/smr_dc_learning/learning/lr_workbook.py": "bf32cdfca4c4dd11fe0082b7eb0e21ba57e1f296ad56669b37ef70d686a40a9e",
+  "src/smr_dc_learning/integrated/learning_state.py": "c03e57fb2da5f35bf43b2cde174bb355f5c708597b726184025051390e038dfe",
+  "src/smr_dc_learning/commercialization/learning_analysis.py": "e5972b88f01c637031db3ef8c52ee8e3163b7054be9f741b05b8abf9fd512981",
+  "src/smr_dc_learning/commercialization/costs.py": "af8747373e479d89868a49937058eac9e57abdb6c4a4bbf443058dc550ce395b"
+ },
+ "wall_s": 13.327078738249838,
+ "created_utc": "2026-11-25T19:39:57.253743+00:00"
+}

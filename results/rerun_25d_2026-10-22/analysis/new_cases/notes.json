@@ -1,0 +1,52 @@
+{
+ "base": "results/rerun_25d_2026-10-22/views",
+ "derived_prices": {
+  "platform_deploy_P0": {
+   "B1": 85.546875,
+   "B1_proven": true,
+   "B2": 30.46875,
+   "B2_proven": true
+  },
+  "l3_frontier": {
+   "low20_s2035": {
+    "required": 24.609375,
+    "proven": true,
+    "uplift_used": 29.609375
+   },
+   "low20_s2040": {
+    "required": 16.40625,
+    "proven": true,
+    "uplift_used": 21.40625
+   },
+   "low15_s2035": {
+    "required": 35.15625,
+    "proven": false,
+    "uplift_used": 40.15625
+   },
+   "high20_s2035": {
+    "required": 75.0,
+    "proven": false,
+    "uplift_used": 80.0
+   }
+  }
+ },
+ "min_support_cases": {
+  "low20_s2035": "l3_min_support-0000",
+  "s2040": "l3_min_support-0001",
+  "low15_s2035": "l3_min_support-0002",
+  "high20_s2035": "l3_min_support-0003"
+ },
+ "n_runs": 40,
+ "n_pairs": 20,
+ "n_curve_points": 13,
+ "n_l3_pairs": 2,
+ "n_diag_p4": 2,
+ "reading": [
+  "uplift = extra contract price on every contract, 2024 USD/MWh; not a willingness to pay",
+  "time-limited plans differ by up to their mip_gap; read small changes as no discernible change",
+  "B' S8 changes the whole siting screen (site set, earliest order years, lead times), not only the slot count",
+  "A' open re-tender is the nested upper bound of any wider re-tender window",
+  "A (stage 4) extends every window by 2 years and keeps its opening year; B scales the slot caps, not the sites",
+  "stage 4 ran from a later commit that added two configuration keys at no-op defaults; model_fingerprints.json shows that every stage 1-4 model is unchanged"
+ ]
+}

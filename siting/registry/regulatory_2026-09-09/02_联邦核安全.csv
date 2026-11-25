@@ -1,0 +1,52 @@
+﻿规则ID,主题,要求摘要,适用范围/触发,约束性质,选址所需数据/材料,例外及误读提醒,主要法条/规范,核验等级,来源URL
+F01,NRC许可路径,开工及运行分别遵守适用的建设/运行许可或合并许可要求；可分离申请早期场址许可等,商用裂变反应堆,许可前置,技术类型、模块数、申请人、阶段与设计参数包,ESP或设计认证不是可以直接建设/运行的完整许可；Part52细则未逐条审查,10CFR50/52,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.ecfr.gov/current/title-10/chapter-I/part-52"
+F02,2026新许可路径,Part53已成为可选择的风险知情、技术包容许可框架,选择Part53的商业核电申请,许可框架,许可路径选择、风险评估方法及设计/场址接口,2026-04-29生效；不要沿用其仍是提案的旧资料,10CFR53；91FR15696,A 正文,"https://www.nrc.gov/reactors/new-reactors/advanced/modernizing/rulemaking/part-53
+https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+F03,场址控制权,足够的土地控制与进入/活动控制，满足排除区要求,适用排除区项目,法律/空间控制,地籍、所有权、租赁、地役权、现有通道及第三方活动,拥有土地不是充分条件；反之不一定要求所有土地完全自有,10CFR100.3、100.21,A 正文,https://www.ecfr.gov/current/title-10/chapter-I/part-100
+F04,事故剂量/边界,用事故源项、释放时序和现场气象验证EAB及LPZ的规定剂量准则,适用50.34/53.530路径,性能型核安全,源项、剂量模型、风场、边界、人口分布,新建评价的25rem TEDE是事故参考准则，不是正常年度排放许可；旧100.11身体/甲状腺口径不同,10CFR50.34(a)(1)、53.530,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.530"
+F05,人口分布及增长,评价居住、临时、季节性人口，人口中心和未来增长；低人口密度地区优先,所有相关新建选址,人口/风险审查,人口栅格、建筑及昼夜人口、旅游/学校/工业园、增长情景,不能只用县平均人口密度；指南替代路线须与机型风险相匹配,10CFR100.20/100.21；RG4.7,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations"
+F06,地震危险,评估区域地震、断层及场地反应，采用适用的概率/确定性地震分析,场址及安全重要结构,性能型核安全,地震目录、构造、PSHA、地层、地震动/反应谱,不存在全国统一断层缓冲带或统一PGA最高允许值；设计包络是否覆盖很关键,10CFR100.23、Part50 AppendixS；53.510,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+F07,地基与地质,调查液化、沉降、地基承载、岩溶、采空区、滑坡及土岩稳定性等,所有地面/地下布置,技术可行性,钻探、岩土试验、地下空洞、坡度、滑坡和矿区图,坡度百分比等文献筛选阈值不是自动成为联邦禁建规则,10CFR100.23；53.510,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+F08,洪水与水动力,分析河洪、局地强降雨、风暴潮、海啸、波浪、上游坝失效及适用组合,可能受水风险影响场址,性能型核安全,高程、历史与极端水文、坝库运行、海岸/河道演变,FEMA百年洪水图不等于NRC最终设计基准，核安全评价不能仅用该图替代,10CFR100.20/100.23；GDC2；53.510,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050
+https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+F09,气象极端与大气扩散,评估强风、龙卷风、飓风、冰雪、极端冷热、烟尘及释放物扩散,依机型和现场风险适用,技术/风险约束,现场气象代表性、风频稳定度、极值、区域气象资料,固定一圈退距不能替代源项和扩散评价,10CFR100.20；GDC2；53.510,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050
+https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+F10,工业与运输外部危险,识别邻近管道、储罐、化工、氢/氨设施、公铁路及水运的火灾爆炸毒气等风险,周边或同址存在危险源,风险论证,设施清单、物质库存/运输频率、事故频率、冲击/热辐射及毒气模型,调查范围不是一刀切禁建半径；共址数据中心备用燃料也须纳入,10CFR100.20/100.21；53.510；GDC4,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510
+https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050"
+F11,航空危险,审查民航/军航/小型航空/直升机活动导致的外部事故危险及适用飞机撞击设计要求,机场和航路影响场址；部分新设计另有要求,核安全与航空双重审查,跑道、运行量、航路、机型、构筑物高度、坠机风险,FAA净空通知不取代NRC坠机分析；50.150不是对所有机型/路径无差别适用,10CFR50.150、100.20；14CFR77,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77"
+F12,最终热阱与余热排出,必须有与安全功能相匹配、能在适用事故/极端环境下工作的热移除途径,依获批设计和许可路径,性能型核安全,水源可靠性/干旱、环境温度、干式/湿式/混合冷却、系统能力,不是所有反应堆必须临江/临海；热阱与常规发电冷却水需求须区分,GDC44等；Part53设计要求,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050
+https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+F13,安全电源及场外电网,传统适用GDC17设计要求现场电源及两个物理独立的场外回路等,适用该GDC的设计，尤其传统轻水堆,设计/场址接口,接入点、变电站、共同失效、输电路由及备用电源,两个回路不必有不同通行权；非轻水堆/Part53替代准则不得误判为全国禁止孤网,GDC17,A 正文,https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050
+F14,多模块和共用设施,评估多机组/模块相互影响、共用系统及共同原因事件，不可仅逐台独立筛选,多模块或旧厂增设新堆,系统性风险论证,模块间距、共同冷却/电源、总源项、工地与运行厂隔离,单模块许可证/安全论证不自动覆盖整个园区总规模,10CFR100；GDC5；Part53,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050
+https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+F15,应急可实施性,依适用法规提交应急方案，证明警报、保护措施、协调与疏散等可以实施,按50.47/50.160/Part53适用,许可与行政协调,道路容量、医院学校监狱、行动不便群体、公众告警和部门职责,SMR较小EPZ不等于没有任何应急义务；跨州/县/部落要确认责任,10CFR50.47、50.160；AppendixE,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.federalregister.gov/documents/2023/11/16/2023-25163/emergency-preparedness-for-small-modular-reactors-and-other-new-technologies
+https://www.nrc.gov/about-nrc/emerg-preparedness/about-emerg-preparedness/planning-zones"
+F16,物理保护和保安布局,满足适用的保安、访问控制与安全功能保护要求，并留出相应布置空间,按机型、风险和许可路径,许可/设计约束,安全区边界、公共通道冲突、地形、设施接口,本台账不编制敏感保安布局；不存在可直接用于所有堆型的公开统一退距,10CFR73及Part53相关要求,B 框架已核，详细保安条款待项目核定,"https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors
+https://www.ecfr.gov/current/title-10/chapter-I/part-100"
+F17,正常运行公众剂量,正常运行暴露与排放须满足适用Part20、EPA Part190及轻水堆ALARA等要求；不是只检查事故剂量,放射性物质及反应堆运行,剂量合规,排放路径、占居、剂量模型和监测位置,20.1301通常公众1mSv/年TEDE；Part190适用铀燃料循环正常运行另有25mrem全身/75mrem甲状腺/25mrem其他器官年剂量标准。Part50 AppendixI为适用轻水堆排放ALARA设计目标；具体对象与剂量口径不可混用,10CFR20.1301；40CFR190.01/.02/.10；10CFR50 AppendixI,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-20/subpart-D/section-20.1301
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-F/part-190
+https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20I%20to%20Part%2050"
+F18,乏燃料及废物,场内贮存、搬运及最终退役须具备许可证、空间和财务安排,反应堆全寿命；ISFSI适用Part72,许可/全寿命占地,燃料周转、池/干贮、运输通达、废物流及退役资金,有NRC干贮许可不能自动满足某州永久处置库前提,10CFR50.75、72.104/72.106,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.ecfr.gov/current/title-10/chapter-I/part-72/subpart-E"
+F19,工程标准的法律地位,仅被法规引用、许可证承诺或批准条件纳入的规范，在相应范围具有约束力,核级结构/设备与现场工程,标准适用性判定,适用ASME等版本、设计准则、替代/豁免及许可承诺清单,ASME/IEEE/ANSI/ACI/EPRI或IAEA标准不能全部当作现行美国法；新版本不自动生效,10CFR50.55a；NRC Regulatory Guides,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"
+F20,申请人/所有权资格,满足适用申请资格、财务/技术能力及外国所有、控制或支配限制,商用申请人及公司架构,非地理性前置约束,股权/控制安排、融资、技术与运维能力,不是对一块土地的物理缓冲带；资本来源审查与场址技术审查不同,10CFR50.33、50.38；Part53,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+F21,联邦—州权力边界,核安全/放射性风险由联邦占有主要监管领域；经济、用地和非放射性环境权力仍需分项判断,所有州与地方项目,管辖/法律有效性,条款目的、州授权、联邦优先效力及相关判例,地方核电禁令有条文不代表已被法院确认有效；NRC许可也不是全能地方豁免,AEA；PG&E 461US190；42USC2021(k),A 正文,https://supreme.justia.com/cases/federal/us/461/190/
+F22,Agreement State并非反应堆发证权下放,即使为Agreement State，商用核电反应堆仍由NRC核监管,50州、DC及领地中的适用商用项目,管辖,监管机构分工图,部分核材料的州许可权不等于州可以代替NRC签发反应堆许可证,AEA协议州制度,B 官方说明,https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/agreement-states
+F23,旧核电场址/煤改核,既有用地、接入和取水设施可复用，但需确认新用途、容量和风险能否沿用许可证,重启、增容、增建或煤改核,变更/新申请判定,原批准文件、失效期限、既有污染、改造内容、新旧共享设施,退役许可证、旧取水权、旧煤电用途不自动转成新核电许可,10CFR50/51/52及州地方原批准条件,A 正文,"https://www.ecfr.gov/current/title-10/chapter-I/part-50
+https://www.ecfr.gov/current/title-10/chapter-I/part-51/subpart-A/subject-group-ECFR7b7bc185a88ae9a/section-51.20
+https://www.ecfr.gov/current/title-10/chapter-I/part-52"

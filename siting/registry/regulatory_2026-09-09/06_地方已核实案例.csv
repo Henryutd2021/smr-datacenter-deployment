@@ -1,0 +1,11 @@
+﻿地方ID,州,County/City/Town,地理适用范围,核电用途状态,量化要求/其他条件,法条/通过或版本信息,上位法与例外,核验等级,来源ID,原始来源URL
+L01,IA,Linn County,县无建制地区；EU2分区,核电发电/废物储存有分别申请与审批,一般各向200ft；特定相邻核电用途、旧结构、取排水/连接等允许0；site plan、host agreement、退役财保；不接收外部集中中间储存,2025-09-03通过EU2；2025-11-12删除LESA要求,不是全县市界内均适用；例外原文优先；地方与州优先需项目化判断,A,LINN|LINNUPDATE,"https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=
+https://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+L02,NJ,Lacey Township,M-100工业区；非全镇所有土地,明确允许核电及相关电力设施,当前最小5acre；前150ft；侧/后50ft；max不透水80%；Route9出入规定；NRC围栏规则例外,§335-65.1；最小面积2021-10-14修改,旧2009条例100acre已不是当前地块门槛；NRC边界要求另算,A,LACEY,https://ecode360.com/5064584
+L03,VA,Surry County,ET能源技术分区及获批masterplan地块,SMR属conditional use，不是by-right,园区最小500连续acre；一般75ft高度等；退距由masterplan确定；有条件用途/规划审批及环境影响资料,2024-01-04通过；§3-1100以下,500acre不是每台SMR用地；不能外推全州固定退距,A,SURRY,https://www.surrycountyva.gov/DocumentCenter/View/1528
+L04,RI,Town of Lincoln,现行用途表列出的各分区,法典表中核裂变/聚变电厂均标N,核电用途分类禁止，非以固定退距放行,§260-19D用途表与定义；读取现行官方整编PDF,仅证明法典在册文字；未判定其与RI州议会权限/NRC优先的最终司法效力,A,LINCOLN,https://www.lincolnri.gov/DocumentCenter/View/2616
+L05,ME,City of Saco,所有分区,§230-306E排除核电生产；G另排除核废物处置,河道500ft/100年洪泛平原最大1000ft是另一个许可地域定义，不是核电退距,现行eCode360法典,地方禁令有效性与州/联邦优先需另查；不能混同河道规则与核安全,A,SACO,https://ecode360.com/38558514
+L06,CT,Town of Somers,所有分区,§214-6.1C(8)列核电厂为禁止用途,现行禁止用途文字；非住宅缓冲距离,§214-6.1修订2026-03-31，2026-05-01生效,结合CT先进反应堆市镇选择机制；本次不对联邦优先下最终效力作结论,A,SOMERS,https://ecode360.com/8851834
+L07,NY,Village of Sloatsburg,所有分区,补充规定J(2)(a)明确列核电厂禁止,用途禁止，不是可依退距解除的条件,现行eCode360 ArticleVIII,州选址法与联邦优先、既有权利/变更程序另行判断,A,SLOATS,https://ecode360.com/45096193
+L08,NY,Town of North Greenbush,RPI特定重分区土地；不是全镇,§197-75A(1)禁止核电发电设施；(2)禁止废物再处理,地块附带用途限制；还要求登记限制性契约,Rensselaer Polytechnic Institute Rezoning条款,必须加载重分区地块图/契约；不能做全镇禁建掩膜,A,GREENBUSH,https://ecode360.com/10879355
+L09,NY,Town of Somerset,GI General Industrial分区,§205-41A明确排除核电及核设施,允许化石电厂不意味着允许核电替代；GI另有噪声等标准,现行eCode360 ArticleXII,只对GI分区作已核验判断，未穷尽其他分区或州优先权,A,SOMERSET,https://ecode360.com/10930340

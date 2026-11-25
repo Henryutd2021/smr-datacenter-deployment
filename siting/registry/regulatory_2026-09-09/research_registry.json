@@ -1,0 +1,3304 @@
+{
+  "as_of": "2026-09-09",
+  "scope": "US commercial civilian fission reactor siting; federal framework, 50-state index with partial verification, nine verified local examples; not exhaustive local law survey",
+  "sheets": {
+    "01_距离与边界": {
+      "headers": [
+        "规则ID",
+        "管辖区",
+        "适用对象",
+        "规则/距离事项",
+        "原始数值",
+        "单位",
+        "折合米（公式）",
+        "法律性质",
+        "测量或判定口径",
+        "例外及不可误用之处",
+        "核验/状态",
+        "来源ID",
+        "原始来源URL"
+      ],
+      "rows": [
+        [
+          "D01",
+          "联邦",
+          "Part50/52路径新反应堆",
+          "Exclusion Area / EAB 无全国固定半径",
+          null,
+          "非固定",
+          null,
+          "性能约束",
+          "申请人对排除区拥有必要控制权；依事故后果及气象确定边界",
+          "排除区边界≠地产边界≠保安区边界；不得把设计示例当法律退距",
+          "A 现行",
+          "F100|F50",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50"
+        ],
+        [
+          "D02",
+          "联邦",
+          "Part50/52路径",
+          "Low Population Zone 无全国固定半径",
+          null,
+          "非固定",
+          null,
+          "性能约束",
+          "按人口特征和采取保护措施的可行性确定",
+          "LPZ不等于无人区，也不是固定10英里",
+          "A 现行",
+          "F100",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100"
+        ],
+        [
+          "D03",
+          "联邦",
+          "适用10CFR100.21的新建项目",
+          "人口中心距离 ≥ 4/3 × LPZ最远外边界距离",
+          1.3333333333333333,
+          "比例",
+          null,
+          "法定几何关系",
+          "反应堆到约超过25,000人的密集人口中心边缘；不是市政府行政边界",
+          "不是统一离城市X公里；复杂几何及现有城市增长需专门审查",
+          "A 现行",
+          "F100",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100"
+        ],
+        [
+          "D04",
+          "联邦",
+          "选择Part53路径项目",
+          "人口中心4/3关系，允许经接受的替代综合评价",
+          1.3333333333333333,
+          "比例",
+          null,
+          "有条件/替代论证",
+          "53.530规定人口、剂量及场地评价路径",
+          "不能把替代分析理解为城市内自动获批或没有人口限制",
+          "A 生效2026-04-29",
+          "F53530|F53FR",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.530\nhttps://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+        ],
+        [
+          "D05",
+          "联邦",
+          "传统大型核电应急规划",
+          "烟羽暴露路径EPZ约10英里",
+          10,
+          "mi",
+          null,
+          "应急规划范围",
+          "围绕核电厂结合地理和应急条件确定区域",
+          "不是核电厂与居民、道路、城市之间的禁建缓冲带",
+          "B 现行官方说明",
+          "EPZ",
+          "https://www.nrc.gov/about-nrc/emerg-preparedness/about-emerg-preparedness/planning-zones"
+        ],
+        [
+          "D06",
+          "联邦",
+          "传统大型核电应急规划",
+          "摄入路径EPZ约50英里",
+          50,
+          "mi",
+          null,
+          "应急规划范围",
+          "食品、水及农产品保护规划",
+          "不是距离饮用水源50英里的禁建规定",
+          "B 现行官方说明",
+          "EPZ",
+          "https://www.nrc.gov/about-nrc/emerg-preparedness/about-emerg-preparedness/planning-zones"
+        ],
+        [
+          "D07",
+          "联邦",
+          "采用50.160的合格SMR/非轻水堆",
+          "EPZ按后果确定，可能止于场地边界",
+          null,
+          "非固定",
+          null,
+          "性能约束",
+          "场外区域：96小时投影剂量>1rem且需要及时预定保护行动等法定判据",
+          "不是所有SMR均无需场外应急计划；多模块共同风险需考虑",
+          "A 2023最终规则",
+          "SMREP",
+          "https://www.federalregister.gov/documents/2023/11/16/2023-25163/emergency-preparedness-for-small-modular-reactors-and-other-new-technologies"
+        ],
+        [
+          "D08",
+          "联邦",
+          "Part72独立乏燃料等贮存设施",
+          "处理/贮存建筑到受控区边界≥100m",
+          100,
+          "m",
+          null,
+          "法定最小距离",
+          "72.106(b)：spent fuel、HLW、reactor-related GTCC处理/贮存建筑→controlled area边界",
+          "适用对象是Part72设施，不能套用为所有反应堆距住宅100m",
+          "A 现行",
+          "P72",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-72/subpart-E"
+        ],
+        [
+          "D09",
+          "联邦",
+          "人口选址指南",
+          "传统筛选参考500人/平方英里",
+          500,
+          "人/mi²",
+          null,
+          "指南/非强制法规",
+          "RG4.7传统方法：对不同半径内平均密度及人口增长考察",
+          "不是县平均密度硬阈值；Rev.4有先进堆替代方法；本次PDF正文抓取失败，精细算法应复核",
+          "B 公告已核；参数方法需复核",
+          "RG47|RG47PDF|RGSTATUS",
+          "https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations\nhttps://www.nrc.gov/docs/ML2334/ML23348A082.pdf\nhttps://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"
+        ],
+        [
+          "D10",
+          "联邦",
+          "人口选址指南",
+          "传统人口密度考察半径可至20英里",
+          20,
+          "mi",
+          null,
+          "指南/研究范围",
+          "与D09人口计算方法共同使用",
+          "20英里不是无人居住区，也不是一律排除城市的缓冲带",
+          "B 指南方法待正文复核",
+          "RG47|RG47PDF",
+          "https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations\nhttps://www.nrc.gov/docs/ML2334/ML23348A082.pdf"
+        ],
+        [
+          "D11",
+          "联邦/FAA",
+          "高构筑物与施工吊车",
+          "超过200英尺AGL通常触发FAA通知",
+          200,
+          "ft",
+          null,
+          "申报触发高度",
+          "建筑物、冷却塔、烟囱、吊车相对地面高度",
+          "不是反应堆距机场200英尺；Part77有附加适用条件及例外",
+          "A 现行",
+          "FAA|FAAHELP",
+          "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77\nhttps://www.faa.gov/air_traffic/publications/atpubs/pham_html/chap5_section_2.html"
+        ],
+        [
+          "D12",
+          "联邦/FAA",
+          "长跑道附近构筑物",
+          "100:1申报面覆盖距跑道20,000英尺",
+          20000,
+          "ft",
+          null,
+          "航空申报评估范围",
+          "至少一条跑道>3,200ft的适用机场；测到最近跑道点及相应坡面",
+          "不是6.1km内禁止核电；仍须独立做NRC飞机坠落风险评价",
+          "A 现行",
+          "FAA",
+          "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77"
+        ],
+        [
+          "D13",
+          "联邦/FAA",
+          "较短跑道附近构筑物",
+          "50:1申报面覆盖10,000英尺",
+          10000,
+          "ft",
+          null,
+          "航空申报评估范围",
+          "适用跑道≤3,200ft的机场及77.9条件",
+          "不能当3.05km核电强制退距",
+          "A 现行",
+          "FAA",
+          "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77"
+        ],
+        [
+          "D14",
+          "联邦/FAA",
+          "直升机场附近构筑物",
+          "25:1申报面覆盖5,000英尺",
+          5000,
+          "ft",
+          null,
+          "航空申报评估范围",
+          "适用直升机场，结合高度坡面判断",
+          "不是1.52km核电禁建圈",
+          "A 现行",
+          "FAA",
+          "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77"
+        ],
+        [
+          "D15",
+          "联邦",
+          "河流、湖泊、饮用水取水口",
+          "没有所有反应堆通用的距水源X米标准",
+          null,
+          "非固定",
+          null,
+          "多许可/逐址论证",
+          "水权、取排水、源水保护区、洪水和污染路径分别审查",
+          "地方饮用水保护区可能直接限建或禁建；无统一距离≠无约束",
+          "A/B 分项法规",
+          "F100|CWA401|INTAKE|AKRULE",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.epa.gov/cwa-401/overview-cwa-section-401-certification\nhttps://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-125/subpart-I\nhttps://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "D16",
+          "联邦",
+          "机场、化工厂、铁路、管道、军用设施",
+          "没有统一的核电X公里退距",
+          null,
+          "非固定",
+          null,
+          "外部事件风险评价",
+          "交通频率、危险品、爆炸火灾毒气、飞机坠落、洪水等情景",
+          "文献或SRP中的调查半径不是统一法定禁建圈",
+          "A 现行",
+          "F100|F53510",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+        ],
+        [
+          "D17",
+          "Alaska",
+          "18AAC87微反应堆设施",
+          "反应堆至设施地产边界≥50ft",
+          50,
+          "ft",
+          null,
+          "州法定退距",
+          "微反应堆→设施property boundary；水平距离",
+          "适用州法microreactor定义；不是全国/所有功率核电规则",
+          "A2 正文+官方现行性确认",
+          "AKRULE|AKDEC",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300\nhttps://dec.alaska.gov/commish/regulations/18-aac-87/"
+        ],
+        [
+          "D18",
+          "Alaska",
+          "同上",
+          "反应堆至公共通行权≥100ft",
+          100,
+          "ft",
+          null,
+          "州法定退距",
+          "微反应堆→public right-of-way；水平距离",
+          "通行权边界不等于道路中心线",
+          "A2 现行",
+          "AKRULE|AKDEC",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300\nhttps://dec.alaska.gov/commish/regulations/18-aac-87/"
+        ],
+        [
+          "D19",
+          "Alaska",
+          "同上",
+          "反应堆至最近住宅≥2,700ft",
+          2700,
+          "ft",
+          null,
+          "州法定退距",
+          "微反应堆→nearest residence；水平距离",
+          "不得改成距住宅地产边界或推广至其他州",
+          "A2 现行",
+          "AKRULE|AKDEC",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300\nhttps://dec.alaska.gov/commish/regulations/18-aac-87/"
+        ],
+        [
+          "D20",
+          "Alaska",
+          "同上",
+          "距已知/疑似/预期侵蚀区≥500ft",
+          500,
+          "ft",
+          null,
+          "州法定退距",
+          "考察至少设备/设施生命周期两倍期间可能发生侵蚀的区域",
+          "最终规则并不是一律距海岸和百年洪泛区500ft",
+          "A2 现行",
+          "AKRULE|AKDEC",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300\nhttps://dec.alaska.gov/commish/regulations/18-aac-87/"
+        ],
+        [
+          "D21",
+          "Alaska",
+          "同上",
+          "距条文列举保护地/关键栖息地≥300ft",
+          300,
+          "ft",
+          null,
+          "州法定退距",
+          "州指定保护区、所列联邦保护地及ESA关键栖息地",
+          "适用清单以87.300(e)为准，不能扩展为所有绿地",
+          "A2 现行",
+          "AKRULE|AKDEC",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300\nhttps://dec.alaska.gov/commish/regulations/18-aac-87/"
+        ],
+        [
+          "D22",
+          "Alaska",
+          "同上",
+          "饮用水保护区原则限制，允许证明无不利影响",
+          null,
+          "区域",
+          null,
+          "有条件区域限制",
+          "18AAC80.015划定的活动公共供水源保护区",
+          "存在向DEC证明无不利影响的明确例外，不应无条件GIS删除",
+          "A2 现行",
+          "AKRULE",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "D23",
+          "Alaska",
+          "同上",
+          "风暴潮易受影响海岸区不得选址",
+          null,
+          "区域",
+          null,
+          "区域禁限建",
+          "最终87.300(c)(1)使用受影响区域本身",
+          "不是统一海岸线500ft退距；需风暴潮风险图",
+          "A2 现行",
+          "AKRULE",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "D24",
+          "Alaska",
+          "同上",
+          "百年洪泛区须证明不被冲走或损坏而形成非放射性危险",
+          100,
+          "年重现期",
+          null,
+          "有条件技术约束",
+          "87.300(d)；100年洪水概率口径不是距离",
+          "不是百年洪泛区一律禁建，也不是距其500ft",
+          "A2 现行",
+          "AKRULE",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "D25",
+          "Nebraska",
+          "70-1012覆盖电力设施/供应者",
+          "军事基地10英里内触发设备原产地认证",
+          10,
+          "mi",
+          null,
+          "设备认证触发区",
+          "拟建设施与military installation的距离及供应者资格",
+          "不是核电禁建半径；有NERC-CIP合规通知及批准例外",
+          "A 现行",
+          "NE",
+          "https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012"
+        ],
+        [
+          "D26",
+          "Iowa / Linn County",
+          "未建制区域EU-2核能区",
+          "前后侧及转角侧退界均200ft",
+          200,
+          "ft",
+          null,
+          "地方退界",
+          "条例定义principal uses及相关活动相对地界",
+          "邻接相关用途/现有原核电设备重叠、必要取排水/互联等可减至0",
+          "A 2025条例+后续报告",
+          "LINN|LINNUPDATE",
+          "https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=\nhttps://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+        ],
+        [
+          "D27",
+          "New Jersey / Lacey",
+          "M-100区核电及相关电力设施",
+          "前院退界150ft",
+          150,
+          "ft",
+          null,
+          "地方退界",
+          "§335-65.1，主用途和附属用途均适用",
+          "2021修订后最小地块是5英亩；不能沿用2009的100英亩",
+          "A 现行法典",
+          "LACEY",
+          "https://ecode360.com/5064584"
+        ],
+        [
+          "D28",
+          "New Jersey / Lacey",
+          "同上",
+          "两侧及后院退界各50ft",
+          50,
+          "ft",
+          null,
+          "地方退界",
+          "同一M-100用途条款",
+          "不是NJ全州核电退距；另需公路9号通达及不透水覆盖≤80%",
+          "A 现行法典",
+          "LACEY",
+          "https://ecode360.com/5064584"
+        ],
+        [
+          "D29",
+          "Maine / Saco River Corridor",
+          "位于法定河流走廊的开发",
+          "500ft走廊；100年洪泛区可延伸至1,000ft",
+          500,
+          "ft",
+          null,
+          "额外许可辖区",
+          "§230-305：河流平均高潮线起算；具体走廊边界结合洪泛区",
+          "500/1000ft是辖区范围不是一律禁止施工；Saco另有核电用途禁令",
+          "A 现行法典",
+          "SACO",
+          "https://ecode360.com/38558514"
+        ],
+        [
+          "D30",
+          "Virginia / Surry",
+          "Emerging Technologies区",
+          "退界由获批总图确定，无统一最小数值",
+          null,
+          "非固定",
+          null,
+          "项目条件约束",
+          "§3-1103的master development plan规定各退界",
+          "最小500连续英亩是园区规模要求，不是全国每台SMR占地要求",
+          "A 2024已通过",
+          "SURRY",
+          "https://www.surrycountyva.gov/DocumentCenter/View/1528"
+        ]
+      ]
+    },
+    "02_联邦核安全": {
+      "headers": [
+        "规则ID",
+        "主题",
+        "要求摘要",
+        "适用范围/触发",
+        "约束性质",
+        "选址所需数据/材料",
+        "例外及误读提醒",
+        "主要法条/规范",
+        "核验等级",
+        "来源URL"
+      ],
+      "rows": [
+        [
+          "F01",
+          "NRC许可路径",
+          "开工及运行分别遵守适用的建设/运行许可或合并许可要求；可分离申请早期场址许可等",
+          "商用裂变反应堆",
+          "许可前置",
+          "技术类型、模块数、申请人、阶段与设计参数包",
+          "ESP或设计认证不是可以直接建设/运行的完整许可；Part52细则未逐条审查",
+          "10CFR50/52",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-52"
+        ],
+        [
+          "F02",
+          "2026新许可路径",
+          "Part53已成为可选择的风险知情、技术包容许可框架",
+          "选择Part53的商业核电申请",
+          "许可框架",
+          "许可路径选择、风险评估方法及设计/场址接口",
+          "2026-04-29生效；不要沿用其仍是提案的旧资料",
+          "10CFR53；91FR15696",
+          "A 正文",
+          "https://www.nrc.gov/reactors/new-reactors/advanced/modernizing/rulemaking/part-53\nhttps://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+        ],
+        [
+          "F03",
+          "场址控制权",
+          "足够的土地控制与进入/活动控制，满足排除区要求",
+          "适用排除区项目",
+          "法律/空间控制",
+          "地籍、所有权、租赁、地役权、现有通道及第三方活动",
+          "拥有土地不是充分条件；反之不一定要求所有土地完全自有",
+          "10CFR100.3、100.21",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100"
+        ],
+        [
+          "F04",
+          "事故剂量/边界",
+          "用事故源项、释放时序和现场气象验证EAB及LPZ的规定剂量准则",
+          "适用50.34/53.530路径",
+          "性能型核安全",
+          "源项、剂量模型、风场、边界、人口分布",
+          "新建评价的25rem TEDE是事故参考准则，不是正常年度排放许可；旧100.11身体/甲状腺口径不同",
+          "10CFR50.34(a)(1)、53.530",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.530"
+        ],
+        [
+          "F05",
+          "人口分布及增长",
+          "评价居住、临时、季节性人口，人口中心和未来增长；低人口密度地区优先",
+          "所有相关新建选址",
+          "人口/风险审查",
+          "人口栅格、建筑及昼夜人口、旅游/学校/工业园、增长情景",
+          "不能只用县平均人口密度；指南替代路线须与机型风险相匹配",
+          "10CFR100.20/100.21；RG4.7",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations"
+        ],
+        [
+          "F06",
+          "地震危险",
+          "评估区域地震、断层及场地反应，采用适用的概率/确定性地震分析",
+          "场址及安全重要结构",
+          "性能型核安全",
+          "地震目录、构造、PSHA、地层、地震动/反应谱",
+          "不存在全国统一断层缓冲带或统一PGA最高允许值；设计包络是否覆盖很关键",
+          "10CFR100.23、Part50 AppendixS；53.510",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+        ],
+        [
+          "F07",
+          "地基与地质",
+          "调查液化、沉降、地基承载、岩溶、采空区、滑坡及土岩稳定性等",
+          "所有地面/地下布置",
+          "技术可行性",
+          "钻探、岩土试验、地下空洞、坡度、滑坡和矿区图",
+          "坡度百分比等文献筛选阈值不是自动成为联邦禁建规则",
+          "10CFR100.23；53.510",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+        ],
+        [
+          "F08",
+          "洪水与水动力",
+          "分析河洪、局地强降雨、风暴潮、海啸、波浪、上游坝失效及适用组合",
+          "可能受水风险影响场址",
+          "性能型核安全",
+          "高程、历史与极端水文、坝库运行、海岸/河道演变",
+          "FEMA百年洪水图不等于NRC最终设计基准，核安全评价不能仅用该图替代",
+          "10CFR100.20/100.23；GDC2；53.510",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+        ],
+        [
+          "F09",
+          "气象极端与大气扩散",
+          "评估强风、龙卷风、飓风、冰雪、极端冷热、烟尘及释放物扩散",
+          "依机型和现场风险适用",
+          "技术/风险约束",
+          "现场气象代表性、风频稳定度、极值、区域气象资料",
+          "固定一圈退距不能替代源项和扩散评价",
+          "10CFR100.20；GDC2；53.510",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+        ],
+        [
+          "F10",
+          "工业与运输外部危险",
+          "识别邻近管道、储罐、化工、氢/氨设施、公铁路及水运的火灾爆炸毒气等风险",
+          "周边或同址存在危险源",
+          "风险论证",
+          "设施清单、物质库存/运输频率、事故频率、冲击/热辐射及毒气模型",
+          "调查范围不是一刀切禁建半径；共址数据中心备用燃料也须纳入",
+          "10CFR100.20/100.21；53.510；GDC4",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050"
+        ],
+        [
+          "F11",
+          "航空危险",
+          "审查民航/军航/小型航空/直升机活动导致的外部事故危险及适用飞机撞击设计要求",
+          "机场和航路影响场址；部分新设计另有要求",
+          "核安全与航空双重审查",
+          "跑道、运行量、航路、机型、构筑物高度、坠机风险",
+          "FAA净空通知不取代NRC坠机分析；50.150不是对所有机型/路径无差别适用",
+          "10CFR50.150、100.20；14CFR77",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77"
+        ],
+        [
+          "F12",
+          "最终热阱与余热排出",
+          "必须有与安全功能相匹配、能在适用事故/极端环境下工作的热移除途径",
+          "依获批设计和许可路径",
+          "性能型核安全",
+          "水源可靠性/干旱、环境温度、干式/湿式/混合冷却、系统能力",
+          "不是所有反应堆必须临江/临海；热阱与常规发电冷却水需求须区分",
+          "GDC44等；Part53设计要求",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050\nhttps://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+        ],
+        [
+          "F13",
+          "安全电源及场外电网",
+          "传统适用GDC17设计要求现场电源及两个物理独立的场外回路等",
+          "适用该GDC的设计，尤其传统轻水堆",
+          "设计/场址接口",
+          "接入点、变电站、共同失效、输电路由及备用电源",
+          "两个回路不必有不同通行权；非轻水堆/Part53替代准则不得误判为全国禁止孤网",
+          "GDC17",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050"
+        ],
+        [
+          "F14",
+          "多模块和共用设施",
+          "评估多机组/模块相互影响、共用系统及共同原因事件，不可仅逐台独立筛选",
+          "多模块或旧厂增设新堆",
+          "系统性风险论证",
+          "模块间距、共同冷却/电源、总源项、工地与运行厂隔离",
+          "单模块许可证/安全论证不自动覆盖整个园区总规模",
+          "10CFR100；GDC5；Part53",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050\nhttps://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+        ],
+        [
+          "F15",
+          "应急可实施性",
+          "依适用法规提交应急方案，证明警报、保护措施、协调与疏散等可以实施",
+          "按50.47/50.160/Part53适用",
+          "许可与行政协调",
+          "道路容量、医院学校监狱、行动不便群体、公众告警和部门职责",
+          "SMR较小EPZ不等于没有任何应急义务；跨州/县/部落要确认责任",
+          "10CFR50.47、50.160；AppendixE",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.federalregister.gov/documents/2023/11/16/2023-25163/emergency-preparedness-for-small-modular-reactors-and-other-new-technologies\nhttps://www.nrc.gov/about-nrc/emerg-preparedness/about-emerg-preparedness/planning-zones"
+        ],
+        [
+          "F16",
+          "物理保护和保安布局",
+          "满足适用的保安、访问控制与安全功能保护要求，并留出相应布置空间",
+          "按机型、风险和许可路径",
+          "许可/设计约束",
+          "安全区边界、公共通道冲突、地形、设施接口",
+          "本台账不编制敏感保安布局；不存在可直接用于所有堆型的公开统一退距",
+          "10CFR73及Part53相关要求",
+          "B 框架已核，详细保安条款待项目核定",
+          "https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-100"
+        ],
+        [
+          "F17",
+          "正常运行公众剂量",
+          "正常运行暴露与排放须满足适用Part20、EPA Part190及轻水堆ALARA等要求；不是只检查事故剂量",
+          "放射性物质及反应堆运行",
+          "剂量合规",
+          "排放路径、占居、剂量模型和监测位置",
+          "20.1301通常公众1mSv/年TEDE；Part190适用铀燃料循环正常运行另有25mrem全身/75mrem甲状腺/25mrem其他器官年剂量标准。Part50 AppendixI为适用轻水堆排放ALARA设计目标；具体对象与剂量口径不可混用",
+          "10CFR20.1301；40CFR190.01/.02/.10；10CFR50 AppendixI",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-20/subpart-D/section-20.1301\nhttps://www.ecfr.gov/current/title-40/chapter-I/subchapter-F/part-190\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20I%20to%20Part%2050"
+        ],
+        [
+          "F18",
+          "乏燃料及废物",
+          "场内贮存、搬运及最终退役须具备许可证、空间和财务安排",
+          "反应堆全寿命；ISFSI适用Part72",
+          "许可/全寿命占地",
+          "燃料周转、池/干贮、运输通达、废物流及退役资金",
+          "有NRC干贮许可不能自动满足某州永久处置库前提",
+          "10CFR50.75、72.104/72.106",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-72/subpart-E"
+        ],
+        [
+          "F19",
+          "工程标准的法律地位",
+          "仅被法规引用、许可证承诺或批准条件纳入的规范，在相应范围具有约束力",
+          "核级结构/设备与现场工程",
+          "标准适用性判定",
+          "适用ASME等版本、设计准则、替代/豁免及许可承诺清单",
+          "ASME/IEEE/ANSI/ACI/EPRI或IAEA标准不能全部当作现行美国法；新版本不自动生效",
+          "10CFR50.55a；NRC Regulatory Guides",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"
+        ],
+        [
+          "F20",
+          "申请人/所有权资格",
+          "满足适用申请资格、财务/技术能力及外国所有、控制或支配限制",
+          "商用申请人及公司架构",
+          "非地理性前置约束",
+          "股权/控制安排、融资、技术与运维能力",
+          "不是对一块土地的物理缓冲带；资本来源审查与场址技术审查不同",
+          "10CFR50.33、50.38；Part53",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+        ],
+        [
+          "F21",
+          "联邦—州权力边界",
+          "核安全/放射性风险由联邦占有主要监管领域；经济、用地和非放射性环境权力仍需分项判断",
+          "所有州与地方项目",
+          "管辖/法律有效性",
+          "条款目的、州授权、联邦优先效力及相关判例",
+          "地方核电禁令有条文不代表已被法院确认有效；NRC许可也不是全能地方豁免",
+          "AEA；PG&E 461US190；42USC2021(k)",
+          "A 正文",
+          "https://supreme.justia.com/cases/federal/us/461/190/"
+        ],
+        [
+          "F22",
+          "Agreement State并非反应堆发证权下放",
+          "即使为Agreement State，商用核电反应堆仍由NRC核监管",
+          "50州、DC及领地中的适用商用项目",
+          "管辖",
+          "监管机构分工图",
+          "部分核材料的州许可权不等于州可以代替NRC签发反应堆许可证",
+          "AEA协议州制度",
+          "B 官方说明",
+          "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/agreement-states"
+        ],
+        [
+          "F23",
+          "旧核电场址/煤改核",
+          "既有用地、接入和取水设施可复用，但需确认新用途、容量和风险能否沿用许可证",
+          "重启、增容、增建或煤改核",
+          "变更/新申请判定",
+          "原批准文件、失效期限、既有污染、改造内容、新旧共享设施",
+          "退役许可证、旧取水权、旧煤电用途不自动转成新核电许可",
+          "10CFR50/51/52及州地方原批准条件",
+          "A 正文",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-51/subpart-A/subject-group-ECFR7b7bc185a88ae9a/section-51.20\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-52"
+        ]
+      ]
+    },
+    "03_环境土地许可": {
+      "headers": [
+        "规则ID",
+        "主题",
+        "要求摘要",
+        "适用范围/触发",
+        "约束性质",
+        "选址所需数据/材料",
+        "例外及误读提醒",
+        "主要法条/规范",
+        "核验等级",
+        "来源URL"
+      ],
+      "rows": [
+        [
+          "E01",
+          "环境审查/替代场址",
+          "按NRC Part51及相关机构程序开展环境审查；评价合理替代、无项目方案及环境影响",
+          "需要联邦许可、土地授权或资助等适用项目",
+          "程序＋实质许可条件",
+          "环境报告、备选场地/冷却技术、生态水文、社会经济和累积影响材料",
+          "并非所有微反应堆必走同一EIS程序；豁免/EA/通用分析能否适用须核实，Part57草案不能提前使用",
+          "NEPA；10CFR51",
+          "A/B 分项已核",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-51/subpart-A/subject-group-ECFR7b7bc185a88ae9a/section-51.20\nhttps://www.federalregister.gov/documents/2026/05/01/2026-08550/licensing-requirements-for-microreactors-and-other-reactors-with-comparable-risk-profiles"
+        ],
+        [
+          "E02",
+          "取水权与供水许可",
+          "取得实际可用且合法的地表/地下水取用或供水权；容量、用途、地点和枯水期受约束",
+          "需取水/供水的配置",
+          "州/流域水权与资源约束",
+          "取水量、耗水量、最低流量、旱期配给、井/河流、契约与许可证期限",
+          "离河近不代表有取水权；旧煤电取水许可不一定覆盖新核电",
+          "各州水法；流域法规",
+          "A/B 分项已核",
+          "https://www.srbc.gov/regulatory/regulations/docs/susquehanna-river-basin-commission-regulation-projects-cfr.pdf\nhttps://nj.gov/drbc/programs/project/background.html\nhttps://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "E03",
+          "排水与热排放",
+          "取得适用NPDES及州水质许可；控制水温、化学物质和其他污染物",
+          "向受管辖水体点源排放",
+          "排放许可/运行条件",
+          "排水量、温度、受纳水体水质标准、混合区、模型和采样计划",
+          "核电并非因低碳就免除水污染许可；热排放变通不是自动获准",
+          "CWA402、316(a)；州授权NPDES",
+          "B 官方制度已核；具体排放限值逐水体确定",
+          "https://www.epa.gov/cwa-401/overview-cwa-section-401-certification\nhttps://www.epa.gov/cooling-water-intakes\nhttps://nj.gov/drbc/programs/project/background.html"
+        ],
+        [
+          "E04",
+          "冷却水取水生态要求",
+          "新设施达到125.81条件时按316(b)控制撞击/卷吸，采用适用最佳可用取水技术要求",
+          "设计取水>2MGD且至少一取水结构取水≥25%用于冷却等条件",
+          "位置/设计/运行要求",
+          "鱼类/卵幼体、季节性流量、取水速度和配置、循环冷却方案",
+          "2MGD是该子部触发阈值，不是所有核电最大可用水量；既有设施规则不同",
+          "40CFR125 SubpartI，CWA316(b)",
+          "A/B 分项已核",
+          "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-125/subpart-I"
+        ],
+        [
+          "E05",
+          "州/部落水质认证",
+          "相关可能造成排放的联邦许可/批准须取得适用401认证或有效放弃",
+          "适用联邦许可项目",
+          "跨层级许可前置",
+          "州/部落水质标准、工程图、排放及湿地影响",
+          "401有程序期限、管辖和条件限制；本表未把拟议修法当现行规则",
+          "CWA401",
+          "A/B 分项已核",
+          "https://www.epa.gov/cwa-401/overview-cwa-section-401-certification"
+        ],
+        [
+          "E06",
+          "湿地/水体填挖",
+          "涉及受管辖水域填方/疏浚时申请404许可，优先避免、再减少、补偿影响",
+          "受管辖水域中的施工",
+          "环境许可",
+          "现场湿地划界、管辖判定、替代方案、补偿计划",
+          "NWI湿地图≠最终联邦管辖边界；联邦WOTUS与州湿地范围不一致",
+          "CWA404；40CFR230",
+          "A/B 分项已核",
+          "https://www.epa.gov/cwa-404/permit-program-under-cwa-section-404"
+        ],
+        [
+          "E07",
+          "通航水域",
+          "在通航水域内、上方或影响航行的结构/工程取得Section10许可",
+          "取排水口、码头、桥、管道等",
+          "许可前置",
+          "航道、通航净空、河床工程及施工方案",
+          "反应堆主体不在河里，取水管、码头仍可能触发许可",
+          "Rivers and Harbors Act §10",
+          "A/B 分项已核",
+          "https://www.spl.usace.army.mil/Missions/Regulatory/Jurisdictional-Determination/Section-10-of-the-Rivers-Harbors-Act/"
+        ],
+        [
+          "E08",
+          "联邦土木工程",
+          "改变/占用/影响联邦防洪堤、坝、航道等工程时取得408许可",
+          "有关附属水工/线性工程",
+          "许可前置",
+          "联邦工程资产界线、设计、公共利益和原功能影响",
+          "不能只筛反应堆地块，须把全部连接工程纳入",
+          "33USC408",
+          "A/B 分项已核",
+          "https://www.usace.army.mil/Missions/Civil-Works/Section408/"
+        ],
+        [
+          "E09",
+          "跨州流域审批",
+          "SRBC/DRBC等流域机构另行管制取水、耗水、引水或排放等",
+          "项目位于流域管辖范围",
+          "区域许可/运行约束",
+          "流域界、取水/耗水、旱期限流、费用/补偿、既有docket",
+          "SRBC水量审批不是县用地批准；不同流域机构权限不一样",
+          "18CFR806；Delaware River Basin Compact §3.8",
+          "A/B 分项已核",
+          "https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf\nhttps://www.srbc.gov/regulatory/regulations/docs/susquehanna-river-basin-commission-regulation-projects-cfr.pdf\nhttps://nj.gov/drbc/programs/project/background.html"
+        ],
+        [
+          "E10",
+          "饮用水水源保护",
+          "州/地方供水源与井口保护区可能限制工业用途或要求特殊证明",
+          "进入相应保护区/集水区",
+          "区域限制/用途许可",
+          "法定保护区边界、井位、水文联系、危险品和排水",
+          "保护区不是统一圆形固定半径；Alaska明确存在无不利影响证明例外",
+          "州/地方源水规则；Alaska18AAC87.300",
+          "A/B 分项已核",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300\nhttps://ecode360.com/38558514"
+        ],
+        [
+          "E11",
+          "Sole Source Aquifer",
+          "受联邦财政资助、位于指定SSA审查区且可能污染水源的项目接受EPA审查",
+          "联邦财务援助＋SSA审查区等条件",
+          "资助条件/水源审查",
+          "SSA法定边界、资金结构、地下水污染风险",
+          "不是所有SSA上的私人项目都自动受同一审查，也不是全国核电绝对禁建区",
+          "SDWA1424(e)",
+          "A/B 分项已核",
+          "https://www.epa.gov/dwssa/sole-source-aquifer-project-review"
+        ],
+        [
+          "E12",
+          "海岸带一致性",
+          "相关联邦许可项目应符合获批准州海岸管理计划的适用可执行政策",
+          "对沿海资源/利用有相关影响",
+          "州一致性/联邦程序",
+          "海岸管理边界、州可执行政策、湿地/景观/用海及材料",
+          "可能影响内陆但影响沿海资源的附属设施；不是统一距海岸X米禁建",
+          "CZMA307；15CFR930",
+          "A/B 分项已核",
+          "https://coast.noaa.gov/czm/act/sections/"
+        ],
+        [
+          "E13",
+          "濒危物种/关键栖息地",
+          "联邦行动触发ESA7咨询时，应避免危及物种存续及破坏性改变关键栖息地",
+          "可能影响受保护物种/栖息地的联邦行动",
+          "咨询＋实质保护",
+          "物种调查、季节、栖息地、取排水/输电/施工影响",
+          "关键栖息地不是全国统一一律禁建；特定州如Alaska另有硬退距",
+          "ESA7；50CFR402",
+          "A/B 分项已核",
+          "https://www.fws.gov/services/consultation-and-technical-assistance/esa-section-7-consultation\nhttps://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "E14",
+          "历史文化与部落资源",
+          "履行Section106识别、评估和咨询，处理历史遗产/考古/文化资源影响",
+          "联邦undertaking及其影响区域",
+          "程序/缓解条件",
+          "APE影响区域、历史登记/资格、遗址调查、SHPO/THPO/部落咨询",
+          "咨询并非一般性无限否决权；实际土地所有权同意是另一项",
+          "NHPA106；36CFR800",
+          "A/B 分项已核",
+          "https://www.achp.gov/digital-library-section-106-landing/section-106-applicant-toolkit\nhttps://www.achp.gov/training-guidance/106-resources-Indian-tribes"
+        ],
+        [
+          "E15",
+          "国家野生风景河流",
+          "联邦协助水资源工程须审查对自由流动、水质和保护价值的影响",
+          "取水、护岸、桥梁、管线等影响指定/研究河流",
+          "保护性限制/审查",
+          "指定河段、法定价值、工程对水流和水质影响",
+          "不仅水电站会触发；核电取排水附属工程也需筛查",
+          "Wild and Scenic Rivers Act §7",
+          "A/B 分项已核",
+          "https://www.fws.gov/rivers/project-review\nhttps://rivers.gov/question/what-types-projects-may-fall-under-purview-section-7-wild-scenic-rivers-act"
+        ],
+        [
+          "E16",
+          "联邦公共土地",
+          "获得土地管理机构授权，并与土地管理计划和允许用途一致",
+          "BLM等联邦土地上的厂址/道路/管线",
+          "土地使用许可",
+          "产权、管理单元、用地计划、ROW/租赁、占地及恢复方案",
+          "BLM可再生能源费率/专项程序不能自动套用于核电；国家公园/荒野需独立法律审查",
+          "FLPMA TitleV；土地管理计划",
+          "A/B 分项已核",
+          "https://www.blm.gov/programs/lands-and-realty/rights-way"
+        ],
+        [
+          "E17",
+          "部落/信托土地",
+          "依土地地位取得适用部落/所有人同意和BIA租赁/通行权批准",
+          "Indian trust/restricted land及穿越工程",
+          "土地授权/政府间协调",
+          "土地权属、部落法、所有人同意、ROW和租赁、THPO咨询",
+          "不得将部落土地当普通县工业区；Part169的法定例外也须逐案检查",
+          "25CFR162/169",
+          "A/B 分项已核",
+          "https://www.ecfr.gov/current/title-25/chapter-I/subchapter-H/part-169\nhttps://www.bia.gov/service/rights-of-way-individually-owned-indian-and-tribal-lands\nhttps://www.achp.gov/training-guidance/106-resources-Indian-tribes"
+        ],
+        [
+          "E18",
+          "辅助燃烧设备空气许可",
+          "柴油机、锅炉及其他燃烧源可能需NSR/PSD、州施工许可或TitleV",
+          "达到有关源类别/排放/项目阈值",
+          "排放/建设许可",
+          "设备数量、功率、运行小时、NOx/PM/VOC等和周边空气质量",
+          "核反应本身无燃烧排放并不豁免辅助设备；共址数据中心的源聚合须另查",
+          "Clean Air Act；州实施计划",
+          "A/B 分项已核",
+          "https://www.epa.gov/stationary-sources-air-pollution/clean-air-act-resources-data-centers\nhttps://www.epa.gov/title-v-operating-permits/who-has-obtain-title-v-permit"
+        ],
+        [
+          "E19",
+          "施工雨水/侵蚀控制",
+          "扰动≥1英亩或属于最终≥1英亩共同开发计划的小地块，一般需适用施工雨水NPDES覆盖",
+          "受管辖施工雨水排放",
+          "施工前程序/现场控制",
+          "总扰动面积、施工分期、雨水计划、沉砂/侵蚀控制",
+          "1英亩是该许可触发值而不是SMR最小地块；许可可能由州或EPA签发",
+          "CWA402；construction general permits",
+          "A/B 分项已核",
+          "https://www.epa.gov/npdes/stormwater-discharges-construction-activities"
+        ],
+        [
+          "E20",
+          "地方土地/建筑/消防体系",
+          "核对用途允许、重划、附条件/特殊用途许可、总图、地块退界、高度、覆盖率和非核级建筑消防要求",
+          "具体县、市、town及特殊区",
+          "地方程序/尺寸条件",
+          "法定分区图、用途表、总图、公众听证、消防/噪声交通材料",
+          "核电未列入用途表不等于自动允许；州选址委员会可能改变地方许可权限",
+          "地方zoning/subdivision/building/fire codes",
+          "A/B 分项已核",
+          "https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=\nhttps://ecode360.com/5064584\nhttps://www.surrycountyva.gov/DocumentCenter/View/1528\nhttps://ecode360.com/38558514"
+        ],
+        [
+          "E21",
+          "噪声、照明、交通和视觉",
+          "在地方批准程序中评价并满足适用噪声、照明、道路、绿化、景观等条件",
+          "冷却设备、涡轮、备用机组、施工交通和园区",
+          "地方性能/项目条件",
+          "昼夜噪声、敏感点、灯光、车辆路线、视域分析",
+          "这些阈值常在一般工业条例而不在核电专章；未作全国县市逐条穷尽",
+          "地方许可条件",
+          "A/B 分项已核",
+          "https://www.surrycountyva.gov/DocumentCenter/View/1528\nhttps://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=\nhttps://ecode360.com/5064584"
+        ],
+        [
+          "E22",
+          "既有污染及额外自然资源限制",
+          "棕地污染、油罐/危废、保护地契、优质农地、州野生生物/林地/洪泛区等需补充核验",
+          "触及这些资源/活动的项目",
+          "补充尽调清单",
+          "历史用途、环境场地调查、地契、保护地和当地保护范围",
+          "这是待逐地块核查项，不是本次已完成全部法规条文的清单",
+          "CERCLA/RCRA；州保护与土地法等",
+          "C 类别清单，具体条款未穷尽",
+          "https://delcode.delaware.gov/title7/c070/index.html\nhttps://www.blm.gov/programs/lands-and-realty/rights-way\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-51/subpart-A/subject-group-ECFR7b7bc185a88ae9a/section-51.20"
+        ],
+        [
+          "E23",
+          "连接线及物流单独审批",
+          "场外输电、取排水管、道路/铁路/码头、大件运输可能各有独立选址与许可",
+          "连接设施和建设物流",
+          "独立许可依赖",
+          "全线廊道、交叉口、桥载、地役权、涉水/部落/公有地",
+          "只对反应堆中心点做GIS筛选会漏掉许可失败的连接廊道",
+          "各州线性工程法；FAA、USACE及BIA规则",
+          "A/B 分项已核",
+          "https://www.spl.usace.army.mil/Missions/Regulatory/Jurisdictional-Determination/Section-10-of-the-Rivers-Harbors-Act/\nhttps://www.usace.army.mil/Missions/Civil-Works/Section408/\nhttps://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77\nhttps://www.ecfr.gov/current/title-25/chapter-I/subchapter-H/part-169\nhttps://nebraskalegislature.gov/laws/statutes.php?statute=70-1012"
+        ]
+      ]
+    },
+    "04_50州索引": {
+      "headers": [
+        "州代码",
+        "州/State",
+        "核电特别门槛或状态",
+        "主要州级选址/公用事业路径",
+        "适用范围与容量口径",
+        "州—地方关系及其他限制",
+        "已核实要点",
+        "仍需补查/不可推断",
+        "核验等级",
+        "来源ID",
+        "原始来源URL"
+      ],
+      "rows": [
+        [
+          "AL",
+          "Alabama / 阿拉巴马",
+          "未完成核电专项禁限建穷尽核验",
+          "PSC；Ala.Code §37-4-28",
+          "公用事业建设审批，普通延伸等例外",
+          "ADEM环境许可；地方分区逐址核验",
+          "官方PSC说明确认建设许可职能",
+          "现行法条、非公用事业/自备厂及地方适用未逐一核实",
+          "B",
+          "AL",
+          "https://psc.alabama.gov/wp-content/uploads/2025/01/2024-APSC-Annual-Report.pdf"
+        ],
+        [
+          "AK",
+          "Alaska / 阿拉斯加",
+          "非微反应堆涉及立法指定土地；微反应堆另有明确退距",
+          "AS18.45.020/.025/.900；18AAC87",
+          "州微反应堆定义≤50MWe且须满足先进反应堆定义；非所有SMR",
+          "DEC许可；有建制市镇审批；非建制区涉及州立法机关",
+          "50ft地界、100ft公共ROW、2700ft住宅、侵蚀/保护地/水源条件",
+          "官方最终附件读取失败；以法规正文转载+DEC现行性确认；不得沿用意见答复概括错误",
+          "A2/B",
+          "AKDEC|AKRULE",
+          "https://dec.alaska.gov/commish/regulations/18-aac-87/\nhttps://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "AZ",
+          "Arizona / 亚利桑那",
+          "2026 SB1418拟议SMR选址豁免已被否决",
+          "ACC/Power Plant & Transmission Line Siting Committee；ARS40-360系列",
+          "传统框架容量及所有权触发须项目化核验",
+          "地方规划、水权、ADEQ许可独立核实",
+          "2026-06-19官方否决公告；拟议豁免不可使用",
+          "本次未完整逐条核对现行CEC容量门槛与全部例外",
+          "B/C",
+          "AZVETO",
+          "https://azgovernor.gov/office-arizona-governor/news/2026/06/governor-katie-hobbs-legislative-action-update-0"
+        ],
+        [
+          "AR",
+          "Arkansas / 阿肯色",
+          "未完成核电专项禁限建穷尽核验",
+          "APSC；CECPN；§23-18-510及相关定义/豁免",
+          "major utility facility；需核对§23-18-503/504/508",
+          "环境许可及地方管制另行适用",
+          "已核对法条要求建设前取得适用证书",
+          "不得把2025议案的豁免直接当现行法；非公用事业适用需复核",
+          "A2/C",
+          "AR",
+          "https://law.justia.com/codes/arkansas/title-23/subtitle-1/chapter-18/subchapter-5/section-23-18-510/"
+        ],
+        [
+          "CA",
+          "California / 加利福尼亚",
+          "PRC25524.1/.2：废物处置等条件构成新核电关键门槛",
+          "CEC热电站选址；PRC25500等；地方/州环境许可",
+          "CEC一般热电站≥50MW；核电特别限制另核适用，不能靠拆成小模块规避",
+          "CEQA、海岸、水权、生态等；州认证与地方关系须具体判断",
+          "永久高放废物处置设施条件不能被一般NRC厂内储存许可替代",
+          "本次25524.1及全部例外未完整复核；2026改革议案不能视为已生效",
+          "A2/C",
+          "CA",
+          "https://california.public.law/codes/public_resources_code_section_25524.2"
+        ],
+        [
+          "CO",
+          "Colorado / 科罗拉多",
+          "核电专项禁限建状态待补查，非认定无限制",
+          "核验入口：PUC；CRS40-5-101；地方1041权力CRS24-65.1",
+          "公用事业与地方重要设施程序应分别判断",
+          "水权、县市土地利用、CDPHE、州/联邦土地",
+          "建立了责任机构及法条索引",
+          "未完成2026现行正文、适用例外和地方条例核验",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "CT",
+          "Connecticut / 康涅狄格",
+          "§22a-136废物条件；既有核电站址例外；2025增加先进核电地方选择机制",
+          "Connecticut Siting Council；§16-50g及以下；DEEP",
+          "既有站址例外按2022-10-01法定时点；先进反应堆按法律定义",
+          "先进核电项目涉及所在地及NRC EPZ内其他市镇同意",
+          "PA25-173与DEEP官方实施说明；不能将全州简单列禁建/开放",
+          "市镇选择决议及EPZ边界需逐项目取得；Somers另有法典禁用条款",
+          "A2/B",
+          "CT|CTDEEP|SOMERS",
+          "https://law.justia.com/codes/connecticut/title-22a/chapter-446/section-22a-136/\nhttps://portal.ct.gov/deep/news-releases/news-releases---2025/deep-launches-informational-process-to-explore-new-nuclear-energy-capacity-in-connecticut\nhttps://ecode360.com/8851834"
+        ],
+        [
+          "DE",
+          "Delaware / 特拉华",
+          "海岸区重工业限制可能构成重大选址门槛；不是全州核电禁令",
+          "7Del.C.Ch70 Coastal Zone Act；DNREC；PSC按主体适用",
+          "新重工业一般禁入；指定14个旧工业场址有转换许可路径",
+          "海岸许可前涉及地方分区；取排水、湿地、生态另行审批",
+          "已核对海岸重工业与转换许可结构",
+          "核电是否属于具体法定重工业类别需DNREC裁定；20acre不是机械豁免线",
+          "A",
+          "DE",
+          "https://delcode.delaware.gov/title7/c070/index.html"
+        ],
+        [
+          "FL",
+          "Florida / 佛罗里达",
+          "无已核验核电特例禁令结论；一般电厂选址制度重要",
+          "Power Plant Siting Act；Fla.Stat.403.503/.506",
+          "蒸汽或太阳能≥75MW；含核燃料蒸汽发电；小项目可选择适用",
+          "州综合认证；地方规划一致性及水管理机构参与",
+          "≥75MW是许可触发而非禁建阈值",
+          "非蒸汽先进反应堆、小机组聚合和具体豁免须另核",
+          "A",
+          "FL",
+          "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0403/0403.html"
+        ],
+        [
+          "GA",
+          "Georgia / 佐治亚",
+          "未完成核电专项禁限建穷尽核验",
+          "PSC；OCGA46-3A-3发电设施认证/综合资源计划",
+          "受监管公用事业；非公用事业不可直接外推",
+          "EPD、水、土地利用及地方管制",
+          "2026 PSC具体案件印证认证路径",
+          "全部现行法规及自备/merchant项目适用待补查",
+          "B",
+          "GA",
+          "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224882/106095"
+        ],
+        [
+          "HI",
+          "Hawaii / 夏威夷",
+          "州宪法ArtXI§8要求立法两院各2/3多数批准",
+          "PUC、州土地使用委员会、州/县环境与规划",
+          "核裂变发电厂及特定放射性材料处置；不是简单绝对禁建",
+          "县土地利用、海岸特殊管理区和州环境评价",
+          "宪法级特别批准门槛已核验",
+          "项目其他州/县审批清单未穷尽",
+          "A",
+          "HI",
+          "https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/05-CONST/CONST_0011-0008.htm"
+        ],
+        [
+          "ID",
+          "Idaho / 爱达荷",
+          "商用NRC项目与INL/DOE项目不能混为一谈；特别门槛未穷尽",
+          "核验入口：IPUC；Idaho Code61-526等",
+          "公用事业证书及适用例外待核验",
+          "DEQ、水权及地方分区；联邦土地有额外许可",
+          "形成核验索引，不作为许可已确认",
+          "官方条文读取未完成；不能因州支持核能认定地块可建",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "IL",
+          "Illinois / 伊利诺伊",
+          "2026年已撤销剩余新核电禁建限制",
+          "220ILCS5/8-406等ICC程序；州环境/应急与地方管制",
+          "不能继续把2023≤300MWe例外当作2026只准小型核电的上限",
+          "地方分区及环境许可仍需适用性审查",
+          "EO2026-01及现行Public Utilities Act确认政策改变",
+          "取消禁令不等于具体厂址、成本回收或建设已获批准",
+          "A/B",
+          "IL|ILACT",
+          "https://www.illinois.gov/government/executive-orders/executive-order.executive-order-2026-01.2026.html\nhttps://www.ilga.gov/legislation/ILCS/details?ActID=1277&ActName=Public+Utilities+Act.&ChapAct=220+ILCS+5%2F&Chapter=&ChapterID=23&MajorTopic=&SeqEnd=17600000&SeqStart=11200000"
+        ],
+        [
+          "IN",
+          "Indiana / 印第安纳",
+          "公用事业SMR设专门证据与许可要求，非强制只能煤电旧址",
+          "IURC；170IAC4-11-5；IC8-1-8.5",
+          "公共事业建设、购买、租赁、拥有或运营SMR须CPCN",
+          "需NRC/IDEM/其他机构/地方审批计划与社区沟通计划",
+          "需说明退役煤/气容量替代及旧址/近址利用；(c)允许其他位置",
+          "州SMR法定容量定义及2025/2026试点资格需另核；不能外推为所有自备厂同一路径",
+          "A2",
+          "IN|IN5|IN7",
+          "https://iar.iga.in.gov/register/20240904-IR-170240091FRA\nhttps://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-5\nhttps://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-7"
+        ],
+        [
+          "IA",
+          "Iowa / 爱荷华",
+          "州级发电设施认证；县核电专门分区已出现",
+          "Iowa Utilities Commission；Iowa Code476A；199IAC24",
+          "一处厂址单厂或组合≥25MWe；不得仅按单模块拆分",
+          "地方适用/州优先需具体判断；Linn EU2有核电条款",
+          "476A.1/.2容量定义与建设前证书已核验",
+          "Linn仅无建制地区，不是全州统一200ft；旧项目祖父条款不适用一般新建",
+          "A",
+          "IA|LINN|LINNUPDATE",
+          "https://www.legis.iowa.gov/docs/code/476A.html\nhttps://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=\nhttps://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+        ],
+        [
+          "KS",
+          "Kansas / 堪萨斯",
+          "未完成核电专项禁限建穷尽核验",
+          "KCC；KSA66-131公用事业经营证书；其他州程序",
+          "66-131不是所有新发电站通用的一张选址许可证",
+          "KDHE、水权、县市分区及线路权利",
+          "已核实66-131法条及经营/市政例外结构",
+          "法条中的3mile供区例外不得当作核电退距；厂址建设证书范围须补核",
+          "A/C",
+          "KS",
+          "https://www.kslegislature.gov/b2025_26/laws/066_000_0000_chapter/066_001_0000_article/066_001_0031_section/066_001_0031_k/"
+        ],
+        [
+          "KY",
+          "Kentucky / 肯塔基",
+          "历史核电限制2017改革需结合现行正文复核",
+          "核验入口：PSC KRS278.020；merchant siting KRS278.700系列",
+          "公用事业与非管制商用发电设施分开",
+          "州环保、水权与地方分区；地方优先/州许可权需核实",
+          "建立审查入口",
+          "未完成2026现行条文逐项核验；不能直接认定无核电门槛",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "LA",
+          "Louisiana / 路易斯安那",
+          "核电特别门槛未穷尽核验",
+          "核验入口：LPSC公用事业资源/建设程序；LDEQ/LDENR",
+          "需按受监管utility、merchant、自备等主体区分",
+          "湿地、海岸、水、地方分区、USACE",
+          "建立主管机构索引",
+          "未确认覆盖所有项目的统一电厂选址法，不应虚构一张通用证书",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "ME",
+          "Maine / 缅因",
+          "35-A4302全州公投；4373/4374公用事业证书与永久高放处置条件",
+          "PUC；35-A Ch43；DEP Site Location/NRPA",
+          "新核电站特别程序，按法定定义判断",
+          "地方分区仍需核验；Saco现行法典排除核电",
+          "公投和废物处置条件已核验",
+          "不能以小型/数据中心配套自动豁免；当地禁用是否被上位法排除需法律分析",
+          "A",
+          "ME|MEWASTE|SACO",
+          "https://legislature.maine.gov/statutes/35-a/title35-Ach43sec0.html\nhttps://legislature.maine.gov/statutes/35-A/title35-Asec4374.html\nhttps://ecode360.com/38558514"
+        ],
+        [
+          "MD",
+          "Maryland / 马里兰",
+          "CPCN审批包括发电站址与环境社会因素",
+          "PSC；Public Utilities §7-207",
+          "电站建设原则需CPCN；豁免按技术、规模、用途核验",
+          "在所在地县/市听证，考虑地方建议、总体规划与分区；非自动地方绝对否决",
+          "法条包含环境、航空、历史、废弃物等考虑",
+          "网站同时含多生效版本；必须按拟许可日期选版本；豁免未穷尽",
+          "A",
+          "MD",
+          "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=7-207"
+        ],
+        [
+          "MA",
+          "Massachusetts / 马萨诸塞",
+          "Acts1982Ch503§3：立法两院多数特别认定并全州公投",
+          "EFSB；MGL164§69G以下；MEPA；州环境及地方许可",
+          "高放处置、应急、排放、退役、最优组合等条件；旧项目有祖父条款",
+          "法律§7要求尽可能先取得其他许可再立法审议",
+          "已读官方1982原法；2026 H5151等改革仍不能据议案视为废止",
+          "本次未获得确认废止已生效的2026法案；决策前须复查最终session law",
+          "A/C",
+          "MA|MAPROPOSED",
+          "https://archives.lib.state.ma.us/server/api/core/bitstreams/83644ef4-7bd7-4246-9ead-438139f936cb/content\nhttps://malegislature.gov/Bills/194/H5151.Html"
+        ],
+        [
+          "MI",
+          "Michigan / 密歇根",
+          "未完成核电专项禁限建穷尽核验",
+          "MPSC；MCL460.6s成本/CON；460.6t IRP",
+          "460.6s为适用公用事业可申请的CON，不应写成所有电站强制选址许可",
+          "EGLE、水和地方分区；太阳能/风电选址新法不自动覆盖核电",
+          "官方MPSC框架说明已查阅",
+          "现行460.6s全文未成功读取；私人自备和地方管辖范围待核验",
+          "B/C",
+          "MI",
+          "https://www.michigan.gov/mpsc/commission/workgroups/2016-energy-legislation"
+        ],
+        [
+          "MN",
+          "Minnesota / 明尼苏达",
+          "216B.243 subd3b禁止委员会发放适用新核电需求证书",
+          "PUC；216B.243；新选址框架216I",
+          "应先核实large energy facility定义/容量门槛；不能跳过后宣称每台微反应堆必受同条禁止",
+          "地方权力与州站址证书关系依216I；环境程序另核",
+          "新核电CON限制现行条文明示",
+          "2025-07-01后不能只引用旧216E框架；小容量、特殊主体适用需具体核验",
+          "A/C",
+          "MN",
+          "https://www.revisor.mn.gov/statutes/cite/216b.243"
+        ],
+        [
+          "MS",
+          "Mississippi / 密西西比",
+          "核电特别门槛未穷尽核验",
+          "核验入口：PSC；Miss.Code77-3-11；MDEQ",
+          "适用公用事业CCN；非公用事业/自备需分开核实",
+          "地方分区、取排水及湿地",
+          "建立责任机构索引",
+          "2026法典及地方权限未完成逐项核验",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "MO",
+          "Missouri / 密苏里",
+          "电力公司建设权限需PSC许可；非核电统一禁令",
+          "PSC；RSMo393.170",
+          "适用electrical corporation；法条有≤1MW例外",
+          "地方特许/同意文件及环境许可；全部所有权类别需复核",
+          "现行法条建设及2年内开工条件已核实",
+          "不得将1MW理解成允许免NRC的小核电容量；企业资格先判断",
+          "A",
+          "MO",
+          "https://revisor.mo.gov/main/OneSection.aspx?section=393.170"
+        ],
+        [
+          "MT",
+          "Montana / 蒙大拿",
+          "历史核电公投2021变更需现行核验",
+          "核验入口：MCA75-20 MFSA；PSC；DEQ",
+          "MFSA发电及线路适用范围近年变动，不能沿用旧清单",
+          "州土地、水权和地方分区",
+          "建立核验索引",
+          "未核实2026全部核电特别条款与MFSA门槛",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "NE",
+          "Nebraska / 内布拉斯加",
+          "发电/输电审批；10英里军事设施范围触发设备来源证明",
+          "Power Review Board；Neb.Rev.Stat70-1012",
+          "法条有项目/主体例外；需先判定",
+          "军事邻近条款属供应链/认证，不是禁建缓冲",
+          "within10miles的外国对手制造组件限制及部分例外已核实",
+          "不得把军事10英里直接删除GIS候选场址；地方规则另核",
+          "A",
+          "NE",
+          "https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012"
+        ],
+        [
+          "NV",
+          "Nevada / 内华达",
+          "UEPA发电设施许可可能覆盖核电，不可用错误150MW统一门槛",
+          "PUCN；NRS704.820–.900，特别704.860/.865",
+          "发电设施定义广；某些可再生≤70MW例外不是核电例外",
+          "州证书与其他机关环境/地方许可并行；主体豁免须逐一核查",
+          "未见可适用于所有核电的150MW触发；自用不当然免UEPA",
+          "exclusive federal jurisdiction例外不等于所有NRC项目免州管辖",
+          "A",
+          "NV",
+          "https://www.leg.state.nv.us/NRS/NRS-704.html"
+        ],
+        [
+          "NH",
+          "New Hampshire / 新罕布什尔",
+          "SEC能源设施选址认证",
+          "RSA162-H",
+          "发电≥30MW；其他设施可由委员会依法纳入管辖",
+          "整合州级程序；地方影响/适用权重需个案分析",
+          "现行30MW定义和小设施catchall已核实",
+          "不能认定<30MW必然不受SEC；全部地方优先关系未穷尽",
+          "A",
+          "NH",
+          "https://www.gc.nh.gov/rsa/html/XII/162-H/162-H-mrg.htm"
+        ],
+        [
+          "NJ",
+          "New Jersey / 新泽西",
+          "2026-04-08取消CAFRA永久高放处置设施这一旧障碍，允许NRC认可储存路径",
+          "CAFRA N.J.S.A13:19；NJDEP；BPU按主体适用",
+          "改变的是海岸许可废物条件，不是废除CAFRA/全部核电许可",
+          "海岸、湿地、水、地方分区依旧；Lacey M100明确允许核电设施",
+          "官方S3870/A4528签署公告已核实",
+          "不能依据旧州禁限建表继续列为相同废物禁令；地点仍需认证",
+          "A/B",
+          "NJ|LACEY",
+          "https://www.nj.gov/governor/news/2026/20260408a.shtml\nhttps://ecode360.com/5064584"
+        ],
+        [
+          "NM",
+          "New Mexico / 新墨西哥",
+          "公用事业CCN与大型发电设施位置批准分开",
+          "PRC；NMSA62-9-1与62-9-3",
+          "位置批准常见≥300MW；具体项目及例外须核正文",
+          "州工程师水权、NMED及地方分区",
+          "官方PRC说明确认两种法律机制",
+          "不能因<300MW免某位置许可就认定无需公用事业CCN或NRC",
+          "B",
+          "NM",
+          "https://www.prc.nm.gov/rps-report-6-28-final/"
+        ],
+        [
+          "NY",
+          "New York / 纽约",
+          "PAL1020-T只限制LIPA在其服务区建造/运营核电；不是全州禁核",
+          "发电设施州选址与环境程序；PSL Article10适用需项目化核验",
+          "LIPA限制按主体+服务区；NYPA上州先进核电政策另存",
+          "地方存在全区及地块/分区核电禁用文字，须检查上位法与州许可排除关系",
+          "LIPA法条与NYPA官方政策直接排除全州禁核误读",
+          "ORES可再生许可路径不能自动套核电；地方禁用最终效力未作司法意见",
+          "A/B",
+          "NY|NYNEW|SLOATS|GREENBUSH|SOMERSET",
+          "https://www.nysenate.gov/legislation/laws/PBA/1020-T\nhttps://www.governor.ny.gov/news/governor-hochul-directs-new-york-power-authority-develop-zero-emission-advanced-nuclear-energy\nhttps://ecode360.com/45096193\nhttps://ecode360.com/10879355\nhttps://ecode360.com/10930340"
+        ],
+        [
+          "NC",
+          "North Carolina / 北卡罗来纳",
+          "适用电站CPCN；主要自用设施可能豁免该证书",
+          "NCUC；GS62-110.1(a)/(g)",
+          "主要自用/非主要向公众售电、热、蒸汽适用(g)；仍须信息报告",
+          "豁免不涉及NRC、环境、水、地方土地使用和互联",
+          "自备核电/数据中心尤其应逐案核查(g)",
+          "不得将CPCN豁免误称核电选址或建设全面免许可",
+          "A",
+          "NC",
+          "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_62/GS_62-110.1.html"
+        ],
+        [
+          "ND",
+          "North Dakota / 北达科他",
+          "PSC大型能源设施选址",
+          "NDCC49-22",
+          "非风发电超过50MW；onsite backup等排除；线路单独触发",
+          "场址/走廊证书及地方环境关系按法条核验",
+          "现行门槛是>50MW而不是100MW",
+          "多模块聚合、备用定义、非公用事业适用需逐案核验",
+          "A",
+          "ND",
+          "https://ndlegis.gov/cencode/t49c22.pdf"
+        ],
+        [
+          "OH",
+          "Ohio / 俄亥俄",
+          "OPSB major utility facility certificate",
+          "ORC4906.01及Chapter4906",
+          "发电≥50MW，按2025-08-14生效版本",
+          "地方土地/其他许可关系依州法；县风电/太阳能权不自动外推核电",
+          "50MW现行定义已核验",
+          "<50MW不等于免地方、环境或NRC许可",
+          "A",
+          "OH",
+          "https://codes.ohio.gov/ohio-revised-code/section-4906.01"
+        ],
+        [
+          "OK",
+          "Oklahoma / 俄克拉荷马",
+          "核电特别门槛未穷尽核验",
+          "核验入口：Corporation Commission；17OS；DEQ",
+          "公用事业资源/成本审批与厂址许可应分开",
+          "水资源委员会及地方分区",
+          "建立主管机构索引",
+          "未确认覆盖所有核电项目的一般站址证书，不能虚构",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "OR",
+          "Oregon / 俄勒冈",
+          "ORS469.595永久高放处置条件；469.597全州公投",
+          "EFSC场址证书；ORS469；OAR345-076",
+          "核电特别许可条件，不能以SMR身份自动避开",
+          "州选址、土地使用、生态水资源及地方参与",
+          "法条及核电专项规则已核验",
+          "县级SMR例外议案未确认生效；不能作为现行豁免",
+          "A",
+          "OR|ORRULE",
+          "https://www.oregonlegislature.gov/bills_laws/ors/ors469.html\nhttps://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=1592"
+        ],
+        [
+          "PA",
+          "Pennsylvania / 宾夕法尼亚",
+          "核电特别门槛未穷尽；州环保与地方分区可能关键",
+          "核验入口：PUC Title66适用资格；DEP；Municipalities Planning Code",
+          "不同utility/merchant/自用主体区别；不得把线路条文当电厂通用许可",
+          "SRBC/DRBC流域可能另需取水/耗水/排水批准",
+          "联邦/流域框架已核验；Luzerne找到的是草案",
+          "全州统一核电站址许可及全部县市条文未完成核验",
+          "C",
+          "SRBC|DRBC|LUZERNE",
+          "https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf\nhttps://nj.gov/drbc/programs/project/background.html\nhttps://www.luzernecounty.org/DocumentCenter/View/47756/20260308_LCPC_Zoning_Ordinance_Amendment_1_of_2026_V4"
+        ],
+        [
+          "RI",
+          "Rhode Island / 罗得岛",
+          "42-64-14.1由州议会保留核电所在地/建设最终批准权",
+          "General Assembly；EFSB Chapter42-98",
+          "州议会特别程序；一般设施许可另判断",
+          "法条notwithstanding地方；Lincoln现行法典仍有核电禁用文字",
+          "不能把州议会批准与地方法典文字二选一简单化",
+          "地方条款是否被州/联邦排除需专门法律判断",
+          "A",
+          "RI|LINCOLN",
+          "https://webserver.rilegislature.gov/Statutes/TITLE42/42-64/42-64-14.1.htm\nhttps://www.lincolnri.gov/DocumentCenter/View/2616"
+        ],
+        [
+          "SC",
+          "South Carolina / 南卡罗来纳",
+          "major utility facility建设证书",
+          "PSC；SC Code Title58 Chapter33",
+          "发电超过75MW；注意不是≥75MW",
+          "公共需求、环境、水资源及地方事项；2025修法例外需适用性分析",
+          ">75MW及法定审查结构已核验",
+          "不能把煤电再开发/repowering部分豁免外推所有核电",
+          "A",
+          "SC",
+          "https://www.scstatehouse.gov/code/t58c033.php"
+        ],
+        [
+          "SD",
+          "South Dakota / 南达科他",
+          "核电站与放射性废物设施特别规则不可混同",
+          "核验入口：PUC SDCL49-41B；ARSD20:10:22",
+          "大型能源设施许可门槛与技术定义待核验",
+          "地方分区、水、环境与土地",
+          "已标明核电/废物类别易混淆",
+          "34-21-1.1废物条款不得未经分析写成所有新核电禁令；全州现行正文待补查",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "TN",
+          "Tennessee / 田纳西",
+          "TVA联邦主体与TPUC监管企业需分开",
+          "核验入口：Tenn.Code65-4-201；TVA联邦程序；TDEC",
+          "主体不同会改变州公用事业证书适用",
+          "地方分区、环境、水、联邦土地",
+          "建立主体区分框架",
+          "未完整核验2026核电专项州法与TVA优先范围",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "TX",
+          "Texas / 得克萨斯",
+          "PUCT注册/公用事业证书不应误称全州统一核电站址许可",
+          "核验入口：PURA37.051等；16TAC25.109；TCEQ",
+          "发电公司、受监管utility、municipal/co-op、自用及ERCOT外分别判断",
+          "县与city土地利用权限不同；取排水、海岸、输电和互联另查",
+          "建立机构及法规入口；适合后续ERCOT项目逐址核验",
+          "本次现行正文与地方权限未完成穷尽；不能列为无限制州",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "UT",
+          "Utah / 犹他",
+          "2025/2026核电开发区域与支持政策需区分许可效力",
+          "核验入口：PSC、州能源办公室、DEQ、水权与地方分区",
+          "激励/指定区资格不是核安全许可",
+          "州土地、联邦土地及地方权限",
+          "识别近期改革需要单独核验",
+          "未完成HB249/HB78最终生效文本核实，不作为现行豁免依据",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "VT",
+          "Vermont / 佛蒙特",
+          "30VSA248(e)(1)新核电需州议会批准后方可发CPG",
+          "PUC；30VSA248",
+          "新建核电与既有电站延寿诉讼不是同一条款",
+          "土地、环境、社会经济因素按§248",
+          "新核电立法门槛已查得",
+          "不得把涉及既有厂延寿的联邦优先判决机械扩展为新厂门槛全无效",
+          "A",
+          "VT",
+          "https://legislature.vermont.gov/statutes/section/30/005/00248"
+        ],
+        [
+          "VA",
+          "Virginia / 弗吉尼亚",
+          "SCC发电许可+地方分区；没有因州支持SMR而自动可建",
+          "Va.Code56-580D、56-46.1；地方15.2-2280系列",
+          "utility/merchant适用先判断；投资回收激励不是场址许可",
+          "Surry ET可条件许可SMR，园区500acre最低不是每台机组用地",
+          "SCC法条与Surry已通过分区条例核验",
+          "Campbell/Goochland讨论材料不能作已通过核电退距",
+          "A",
+          "VA|SURRY|CAMPBELL|GOOCHLAND",
+          "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-580/\nhttps://www.surrycountyva.gov/DocumentCenter/View/1528\nhttps://www.campbellcountyva.gov/AgendaCenter/ViewFile/ArchivedAgenda/_07072026-672\nhttps://www.goochlandva.us/Faq.aspx?TID=63"
+        ],
+        [
+          "WA",
+          "Washington / 华盛顿",
+          "EFSEC能源设施综合选址与认证框架",
+          "RCW80.50；WAC463-60/-62等",
+          "核电设施具体适用与项目边界需核法规",
+          "土地使用一致性程序；州可依法处理不一致，非地方绝对否决",
+          "EFSEC官方一致性程序已核验",
+          "RCW/WAC核电专项全部技术条文未逐条完成核验",
+          "B/C",
+          "WA",
+          "https://efsec.wa.gov/siting-process/land-use-and-adjudication/land-use-consistency"
+        ],
+        [
+          "WV",
+          "West Virginia / 西弗吉尼亚",
+          "2022核电禁建改革需结合最新法条；不等于免州许可",
+          "核验入口：PSC WVCode24-2-11；DEP及地方",
+          "公用事业CPCN与非公用事业区别",
+          "水、环境与地方分区",
+          "建立审查索引",
+          "未完成2026现行正文与所有权例外逐项核验",
+          "C",
+          "",
+          ""
+        ],
+        [
+          "WI",
+          "Wisconsin / 威斯康星",
+          "历史废物门槛已改革；现有电厂CPCN制度仍在",
+          "PSC；Wis.Stat196.491；196.49",
+          "≥100MW一般需CPCN；较小公用事业项目可能需CA",
+          "环境与地方土地使用关系按PSC程序判断",
+          "官方申报说明核实100MW触发",
+          "不得把<100MW视为免所有建设许可或核电特殊核验",
+          "B",
+          "WI",
+          "https://psc.wi.gov/Pages/ServiceType/Energy/FilingRequirements.aspx"
+        ],
+        [
+          "WY",
+          "Wyoming / 怀俄明",
+          "不能再沿用只准退役煤电场址的旧限制",
+          "Wyo.Stat35-11-2101；Industrial Siting Act35-12",
+          "NRC核电项目仍涉及非重复州工业选址及社会经济程序",
+          "核废物遵NRC，州报告与其他环境许可按法适用",
+          "2022煤电选址限制改革及现行核电条文已核验",
+          "州30天/5天报告要求触发和已报例外需对照具体项目",
+          "A2/A",
+          "WY|WY2022",
+          "https://law.justia.com/codes/wyoming/title-35/chapter-11/article-21/section-35-11-2101/\nhttps://www.wyoleg.gov/Legislation/2022/HB0131"
+        ]
+      ]
+    },
+    "05_州级特别门槛": {
+      "headers": [
+        "事项ID",
+        "州/层级",
+        "限制类别",
+        "现行要求摘要",
+        "适用对象/门槛",
+        "是否固定距离",
+        "例外或变化",
+        "建模建议",
+        "核验等级",
+        "来源ID",
+        "原始来源URL"
+      ],
+      "rows": [
+        [
+          "S01",
+          "CA",
+          "废物处置前置",
+          "PRC25524.2永久高放废物处置设施条件；25524.1另有相关条件",
+          "新核电许可按法定范围",
+          "否",
+          "旧项目/特定法定例外须核；SMR不自动豁免",
+          "gate_pending_waste_condition",
+          "A2",
+          "CA",
+          "https://california.public.law/codes/public_resources_code_section_25524.2"
+        ],
+        [
+          "S02",
+          "CT",
+          "地方同意+废物条件",
+          "先进核电地方选择程序要求所在地及EPZ覆盖其他市镇同意；既有核电站址例外",
+          "§22a-136；PA25-173",
+          "EPZ决定参与市镇，不是统一禁建圆",
+          "既有站址时点2022-10-01；先进核电法律定义须核",
+          "municipal_consent_set depends on approved EPZ",
+          "A2/B",
+          "CT|CTDEEP",
+          "https://law.justia.com/codes/connecticut/title-22a/chapter-446/section-22a-136/\nhttps://portal.ct.gov/deep/news-releases/news-releases---2025/deep-launches-informational-process-to-explore-new-nuclear-energy-capacity-in-connecticut"
+        ],
+        [
+          "S03",
+          "HI",
+          "立法特别多数",
+          "州立法两院分别至少2/3批准",
+          "核裂变发电/规定的材料处置",
+          "否",
+          "不是不可改变的绝对禁建",
+          "legislative_supermajority_gate",
+          "A",
+          "HI",
+          "https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/05-CONST/CONST_0011-0008.htm"
+        ],
+        [
+          "S04",
+          "ME",
+          "全州公投/永久处置",
+          "全州选民批准；PUC证书及法定永久高放处置条件",
+          "35-A Ch43",
+          "否",
+          "核废物暂存许可不能自动替代永久处置条件",
+          "referendum_gate + waste_gate",
+          "A",
+          "ME|MEWASTE",
+          "https://legislature.maine.gov/statutes/35-a/title35-Ach43sec0.html\nhttps://legislature.maine.gov/statutes/35-A/title35-Asec4374.html"
+        ],
+        [
+          "S05",
+          "MA",
+          "立法认定+公投",
+          "1982Ch503§3规定立法认定及全州公投；§7其他许可顺序；§8祖父条款",
+          "新厂按法律定义/时点",
+          "否",
+          "2026改革议案未取得本次已生效确认；保留修法风险",
+          "legislature_gate + referendum_gate; law_status_uncertain_2026",
+          "A/C",
+          "MA|MAPROPOSED",
+          "https://archives.lib.state.ma.us/server/api/core/bitstreams/83644ef4-7bd7-4246-9ead-438139f936cb/content\nhttps://malegislature.gov/Bills/194/H5151.Html"
+        ],
+        [
+          "S06",
+          "MN",
+          "需求证书限制",
+          "216B.243subd3b禁止委员会发出适用新核电需求证书",
+          "先判断large energy facility法定定义",
+          "否",
+          "微反应堆不能未经容量/主体判断就一律归禁",
+          "CON_ineligibility_if_in_scope",
+          "A",
+          "MN",
+          "https://www.revisor.mn.gov/statutes/cite/216b.243"
+        ],
+        [
+          "S07",
+          "NY—LIPA",
+          "主体+服务区限制",
+          "PAL1020-T限制LIPA在其服务区建设/运营核电",
+          "LIPA，不是所有开发商与全州",
+          "否",
+          "NYPA上州核电政策不矛盾",
+          "owner_service_area_gate",
+          "A",
+          "NY|NYNEW",
+          "https://www.nysenate.gov/legislation/laws/PBA/1020-T\nhttps://www.governor.ny.gov/news/governor-hochul-directs-new-york-power-authority-develop-zero-emission-advanced-nuclear-energy"
+        ],
+        [
+          "S08",
+          "OR",
+          "永久处置+公投",
+          "469.595/.597：永久高放处置前置与全州公投",
+          "新核电EFSC证书",
+          "否",
+          "未核实县级SMR豁免法生效",
+          "waste_gate + referendum_gate",
+          "A",
+          "OR|ORRULE",
+          "https://www.oregonlegislature.gov/bills_laws/ors/ors469.html\nhttps://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=1592"
+        ],
+        [
+          "S09",
+          "RI",
+          "州议会批准",
+          "42-64-14.1核电位置与建设的最终批准权保留州议会",
+          "新核电",
+          "否",
+          "地方禁用文字与州法优先权必须并列记录",
+          "legislative_approval_gate",
+          "A",
+          "RI",
+          "https://webserver.rilegislature.gov/Statutes/TITLE42/42-64/42-64-14.1.htm"
+        ],
+        [
+          "S10",
+          "VT",
+          "州议会批准",
+          "30VSA248(e)(1)新核电获CPG前须州议会批准",
+          "新建核电",
+          "否",
+          "不等于既有核电延寿条款/判决",
+          "legislative_approval_gate",
+          "A",
+          "VT",
+          "https://legislature.vermont.gov/statutes/section/30/005/00248"
+        ],
+        [
+          "S11",
+          "AK",
+          "场址+地方/立法",
+          "DEC核设施许可；非微反应堆立法指定土地；微反应堆适用18AAC87",
+          "微反应堆≤50MWe且符合定义",
+          "是，详见距离表",
+          "小型豁免的是特定土地指定要求而非全部地方/DEC许可",
+          "land_designation + state_permit + local_approval",
+          "A2/B",
+          "AKDEC|AKRULE",
+          "https://dec.alaska.gov/commish/regulations/18-aac-87/\nhttps://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+        ],
+        [
+          "S12",
+          "IL",
+          "已撤销旧限制",
+          "2026撤销剩余新核电禁建障碍；一般许可保留",
+          "传统与小型核电",
+          "否",
+          "不能用2023年300MWe上限继续屏蔽大型机组",
+          "do_not_mask_as_moratorium_state",
+          "A/B",
+          "IL|ILACT",
+          "https://www.illinois.gov/government/executive-orders/executive-order.executive-order-2026-01.2026.html\nhttps://www.ilga.gov/legislation/ILCS/details?ActID=1277&ActName=Public+Utilities+Act.&ChapAct=220+ILCS+5%2F&Chapter=&ChapterID=23&MajorTopic=&SeqEnd=17600000&SeqStart=11200000"
+        ],
+        [
+          "S13",
+          "NJ",
+          "已改变废物门槛",
+          "2026-04-08签署CAFRA修法认可NRC批准储存路径",
+          "海岸区核电许可",
+          "否",
+          "不等于沿海随意建设，也不免湿地/水/地方条件",
+          "updated_waste_gate_not_old_ban",
+          "B",
+          "NJ",
+          "https://www.nj.gov/governor/news/2026/20260408a.shtml"
+        ],
+        [
+          "S14",
+          "AZ",
+          "被否决的豁免",
+          "SB1418提出的SMR/地方选址豁免被2026-06-19否决",
+          "拟豁免项目",
+          "否",
+          "不得作为现行排除地方管制的依据",
+          "proposed_exemption=false",
+          "B",
+          "AZVETO",
+          "https://azgovernor.gov/office-arizona-governor/news/2026/06/governor-katie-hobbs-legislative-action-update-0"
+        ],
+        [
+          "S15",
+          "DE海岸区",
+          "土地用途限制",
+          "新重工业一般禁入；14处既有工业场址特定转换许可",
+          "必须先由DNREC判定项目法定分类",
+          "非统一核电退距",
+          "不是全州核电禁令；20acre是定义特征非机械豁免",
+          "coastal_classification + conversion_permit",
+          "A",
+          "DE",
+          "https://delcode.delaware.gov/title7/c070/index.html"
+        ],
+        [
+          "S16",
+          "IN",
+          "特别许可证据",
+          "公用事业SMR CPCN须说明化石容量替代、旧址/近址资源、许可和公众教育计划",
+          "public utility拥有/运营等SMR",
+          "否",
+          "170IAC4-11-5(c)允许其他场址；不是煤电旧址硬条件",
+          "evidence_package_not_coal_only_mask",
+          "A2",
+          "IN5|IN7",
+          "https://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-5\nhttps://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-7"
+        ],
+        [
+          "S17",
+          "NE",
+          "军事设施邻近认证",
+          "10英里内项目有组件制造来源证明/相关例外",
+          "按70-1012项目范围",
+          "10mi触发认证，不是退距",
+          "NERC-CIP等例外按条文",
+          "conditional_supply_chain_review",
+          "A",
+          "NE",
+          "https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012"
+        ],
+        [
+          "S18",
+          "NC",
+          "自用证书例外",
+          "62-110.1(g)主要自用等电站可不需该CPCN，仍需信息报告",
+          "法定自用/非主要公众销售",
+          "否",
+          "NRC、环保、地方与互联不豁免",
+          "owner_use_specific_permit_exemption",
+          "A",
+          "NC",
+          "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_62/GS_62-110.1.html"
+        ],
+        [
+          "S19",
+          "WY",
+          "旧煤电限定已改革",
+          "不再一律限退役煤电场址；工业选址社会经济与报告仍可能要求",
+          "NRC许可商业核电",
+          "否",
+          "融资/激励煤电资格与法律选址资格要区分",
+          "brownfield_preference_not_universal_gate",
+          "A2/A",
+          "WY|WY2022",
+          "https://law.justia.com/codes/wyoming/title-35/chapter-11/article-21/section-35-11-2101/\nhttps://www.wyoleg.gov/Legislation/2022/HB0131"
+        ]
+      ]
+    },
+    "06_地方已核实案例": {
+      "headers": [
+        "地方ID",
+        "州",
+        "County/City/Town",
+        "地理适用范围",
+        "核电用途状态",
+        "量化要求/其他条件",
+        "法条/通过或版本信息",
+        "上位法与例外",
+        "核验等级",
+        "来源ID",
+        "原始来源URL"
+      ],
+      "rows": [
+        [
+          "L01",
+          "IA",
+          "Linn County",
+          "县无建制地区；EU2分区",
+          "核电发电/废物储存有分别申请与审批",
+          "一般各向200ft；特定相邻核电用途、旧结构、取排水/连接等允许0；site plan、host agreement、退役财保；不接收外部集中中间储存",
+          "2025-09-03通过EU2；2025-11-12删除LESA要求",
+          "不是全县市界内均适用；例外原文优先；地方与州优先需项目化判断",
+          "A",
+          "LINN|LINNUPDATE",
+          "https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=\nhttps://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+        ],
+        [
+          "L02",
+          "NJ",
+          "Lacey Township",
+          "M-100工业区；非全镇所有土地",
+          "明确允许核电及相关电力设施",
+          "当前最小5acre；前150ft；侧/后50ft；max不透水80%；Route9出入规定；NRC围栏规则例外",
+          "§335-65.1；最小面积2021-10-14修改",
+          "旧2009条例100acre已不是当前地块门槛；NRC边界要求另算",
+          "A",
+          "LACEY",
+          "https://ecode360.com/5064584"
+        ],
+        [
+          "L03",
+          "VA",
+          "Surry County",
+          "ET能源技术分区及获批masterplan地块",
+          "SMR属conditional use，不是by-right",
+          "园区最小500连续acre；一般75ft高度等；退距由masterplan确定；有条件用途/规划审批及环境影响资料",
+          "2024-01-04通过；§3-1100以下",
+          "500acre不是每台SMR用地；不能外推全州固定退距",
+          "A",
+          "SURRY",
+          "https://www.surrycountyva.gov/DocumentCenter/View/1528"
+        ],
+        [
+          "L04",
+          "RI",
+          "Town of Lincoln",
+          "现行用途表列出的各分区",
+          "法典表中核裂变/聚变电厂均标N",
+          "核电用途分类禁止，非以固定退距放行",
+          "§260-19D用途表与定义；读取现行官方整编PDF",
+          "仅证明法典在册文字；未判定其与RI州议会权限/NRC优先的最终司法效力",
+          "A",
+          "LINCOLN",
+          "https://www.lincolnri.gov/DocumentCenter/View/2616"
+        ],
+        [
+          "L05",
+          "ME",
+          "City of Saco",
+          "所有分区",
+          "§230-306E排除核电生产；G另排除核废物处置",
+          "河道500ft/100年洪泛平原最大1000ft是另一个许可地域定义，不是核电退距",
+          "现行eCode360法典",
+          "地方禁令有效性与州/联邦优先需另查；不能混同河道规则与核安全",
+          "A",
+          "SACO",
+          "https://ecode360.com/38558514"
+        ],
+        [
+          "L06",
+          "CT",
+          "Town of Somers",
+          "所有分区",
+          "§214-6.1C(8)列核电厂为禁止用途",
+          "现行禁止用途文字；非住宅缓冲距离",
+          "§214-6.1修订2026-03-31，2026-05-01生效",
+          "结合CT先进反应堆市镇选择机制；本次不对联邦优先下最终效力作结论",
+          "A",
+          "SOMERS",
+          "https://ecode360.com/8851834"
+        ],
+        [
+          "L07",
+          "NY",
+          "Village of Sloatsburg",
+          "所有分区",
+          "补充规定J(2)(a)明确列核电厂禁止",
+          "用途禁止，不是可依退距解除的条件",
+          "现行eCode360 ArticleVIII",
+          "州选址法与联邦优先、既有权利/变更程序另行判断",
+          "A",
+          "SLOATS",
+          "https://ecode360.com/45096193"
+        ],
+        [
+          "L08",
+          "NY",
+          "Town of North Greenbush",
+          "RPI特定重分区土地；不是全镇",
+          "§197-75A(1)禁止核电发电设施；(2)禁止废物再处理",
+          "地块附带用途限制；还要求登记限制性契约",
+          "Rensselaer Polytechnic Institute Rezoning条款",
+          "必须加载重分区地块图/契约；不能做全镇禁建掩膜",
+          "A",
+          "GREENBUSH",
+          "https://ecode360.com/10879355"
+        ],
+        [
+          "L09",
+          "NY",
+          "Town of Somerset",
+          "GI General Industrial分区",
+          "§205-41A明确排除核电及核设施",
+          "允许化石电厂不意味着允许核电替代；GI另有噪声等标准",
+          "现行eCode360 ArticleXII",
+          "只对GI分区作已核验判断，未穷尽其他分区或州优先权",
+          "A",
+          "SOMERSET",
+          "https://ecode360.com/10930340"
+        ]
+      ]
+    },
+    "07_待核实及易误用": {
+      "headers": [
+        "待核/误用ID",
+        "地点/主题",
+        "发现/常见错误",
+        "正确处理",
+        "当前状态",
+        "下一步需要的证据",
+        "来源ID",
+        "来源URL"
+      ],
+      "rows": [
+        [
+          "U01",
+          "全国地方覆盖",
+          "把9个已核实地方案例说成美国所有county/city条例",
+          "本次只提供核实样本；逐候选地块追加现行分区图、用途表、条例及个案许可",
+          "明确未穷尽",
+          "county与municipality边界、书记官现行整编、变更/豁免/特许",
+          "",
+          ""
+        ],
+        [
+          "U02",
+          "Part57",
+          "把微反应堆2026 proposed rule当已生效全面豁免",
+          "现阶段标提案；使用适用现行50/52/53等路径",
+          "2026-05-01提案",
+          "最终Federal Register文号、发布日期、生效日",
+          "F57",
+          "https://www.federalregister.gov/documents/2026/05/01/2026-08550/licensing-requirements-for-microreactors-and-other-reactors-with-comparable-risk-profiles"
+        ],
+        [
+          "U03",
+          "RG4.7Rev4",
+          "把500人/mi²、20mi或技术报告筛选参数写成联邦法律禁建值",
+          "RG为可接受方法非独立强制法；本次未成功下载Rev4完整PDF",
+          "官方发布已证；精确公式未复核",
+          "ML23348A082正式全文、AppendixA及具体许可采用方式",
+          "RG47|RG47PDF|RGSTATUS",
+          "https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations\nhttps://www.nrc.gov/docs/ML2334/ML23348A082.pdf\nhttps://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"
+        ],
+        [
+          "U04",
+          "Alaska",
+          "依据公开答复摘要把海岸/洪泛区均写成500ft禁建",
+          "依18AAC87.300最终法规区分stormsurge、erosion、floodplain及证明例外",
+          "已纠正摘要歧义",
+          "最终官方附件存档复核；本次使用法规转载+DEC现行说明",
+          "AKDEC|AKRULE|AKRESP",
+          "https://dec.alaska.gov/commish/regulations/18-aac-87/\nhttps://www.law.cornell.edu/regulations/alaska/18-AAC-87.300\nhttps://dec.alaska.gov/media/jpgncti3/microreactor-siting-responsiveness-summary.pdf"
+        ],
+        [
+          "U05",
+          "Lacey NJ",
+          "沿用2009最小100acre或把M100当全镇规则",
+          "现行2021修订最小5acre；仅M100，其他指标也须满足",
+          "已核实修订",
+          "地块现行分区、项目特许/许可条件",
+          "LACEY",
+          "https://ecode360.com/5064584"
+        ],
+        [
+          "U06",
+          "Linn IA",
+          "把已删除LESA评价或全部200ft写成没有例外",
+          "2025-11-12已删除LESA；200ft有0ft等适用例外",
+          "已核实后续修订",
+          "最终项目plan及地块是否unincorporated",
+          "LINN|LINNUPDATE",
+          "https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=\nhttps://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+        ],
+        [
+          "U07",
+          "Woodbury IA",
+          "把新闻、议程或风电2500ft当核电现行退距",
+          "本次只有官方核电修法材料，最终整编与通过文本仍待确认",
+          "未纳入已核实地方法",
+          "最终通过条例、公告生效日、current zoning code",
+          "WOODBURY",
+          "https://www.woodburycountyiowa.gov/files/meeting_assets/zoning_ordinance_text_amendments_for_nuclear_energy_2025-07-01_60188.pdf"
+        ],
+        [
+          "U08",
+          "Luzerne PA",
+          "把草案数据中心2000ft及accessory SMR文字当已生效核电退距",
+          "保留为草案；先确认条款对象和最终通过版本",
+          "未确认生效",
+          "最终条例、董事会表决记录、适用市镇清单",
+          "LUZERNE",
+          "https://www.luzernecounty.org/DocumentCenter/View/47756/20260308_LCPC_Zoning_Ordinance_Amendment_1_of_2026_V4"
+        ],
+        [
+          "U09",
+          "Campbell VA",
+          "把2026-07-07讨论核电by-right/conditional当现行条例",
+          "议程不等于通过；需查最终表决及代码",
+          "未确认生效",
+          "会议minutes、signed ordinance、effective date",
+          "CAMPBELL",
+          "https://www.campbellcountyva.gov/AgendaCenter/ViewFile/ArchivedAgenda/_07072026-672"
+        ],
+        [
+          "U10",
+          "Goochland VA",
+          "把高耗能设施影响研究或提议退距当授权SMR",
+          "官方FAQ说明研究要求本身不授权电厂/SMR",
+          "官方解释已查；具体核电条例未穷尽",
+          "最终用途条款、overlay map、项目特批",
+          "GOOCHLAND",
+          "https://www.goochlandva.us/Faq.aspx?TID=63"
+        ],
+        [
+          "U11",
+          "MA2026",
+          "看到H5151等废止提案就删掉1982核电门槛",
+          "未获最终已生效废止法证据，不以提案覆盖旧法；决策前再核",
+          "现行性存在待跟踪修法风险",
+          "2026session law、conference report、签署及生效日期",
+          "MA|MAPROPOSED",
+          "https://archives.lib.state.ma.us/server/api/core/bitstreams/83644ef4-7bd7-4246-9ead-438139f936cb/content\nhttps://malegislature.gov/Bills/194/H5151.Html"
+        ],
+        [
+          "U12",
+          "AZ2026",
+          "按SB1418拟议条文免除SMR地方选址",
+          "该案2026-06-19被否决，不是现行豁免",
+          "已核实否决",
+          "后续另案是否重新通过须另查",
+          "AZVETO",
+          "https://azgovernor.gov/office-arizona-governor/news/2026/06/governor-katie-hobbs-legislative-action-update-0"
+        ],
+        [
+          "U13",
+          "地方核电禁用",
+          "把法典在册条文等同法院认可、任何情形绝对有效",
+          "并列存储on-books与preemption_review；州选址综合法/联邦核安全优先另判断",
+          "本次未给司法效力意见",
+          "州法排除、判例、地方法理目的、具体许可记录",
+          "PREEMPT|RI",
+          "https://supreme.justia.com/cases/federal/us/461/190/\nhttps://webserver.rilegislature.gov/Statutes/TITLE42/42-64/42-64-14.1.htm"
+        ],
+        [
+          "U14",
+          "SD等废物条款",
+          "把放射性废物设施限制直接当所有反应堆新建禁令",
+          "按设施类别和法定定义判断",
+          "待补核",
+          "核电厂、再处理、贮存、处置各法定定义",
+          "",
+          ""
+        ],
+        [
+          "U15",
+          "州许可容量",
+          "<25/30/50/75/100/300MW便判定场址无限制",
+          "容量一般仅触发某证书；核电/环保/地方仍在；聚合规则先核",
+          "方法性提醒",
+          "MWe/MWt、gross/net、每模块/同址总量、申请主体",
+          "IA|FL|ND|OH|WI|NM",
+          "https://www.legis.iowa.gov/docs/code/476A.html\nhttps://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0403/0403.html\nhttps://ndlegis.gov/cencode/t49c22.pdf\nhttps://codes.ohio.gov/ohio-revised-code/section-4906.01\nhttps://psc.wi.gov/Pages/ServiceType/Energy/FilingRequirements.aspx\nhttps://www.prc.nm.gov/rps-report-6-28-final/"
+        ],
+        [
+          "U16",
+          "专有技术标准",
+          "将ASME/ANSI/ANS/IEEE/ACI/NFPA最新版一律视为法律",
+          "核对法规引用的具体版本、限制条件及获批许可承诺；本次未穷尽付费标准全文",
+          "未穷尽",
+          "incorporation-by-reference、NRC认可文件及项目licensing basis",
+          "F50|GDC|RGSTATUS",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50\nhttps://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050\nhttps://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"
+        ]
+      ]
+    },
+    "08_GIS与优化编码": {
+      "headers": [
+        "模型字段/规则类型",
+        "建议表示",
+        "所需空间或项目数据",
+        "何时可直接排除",
+        "不能做的简化",
+        "对应研究台账",
+        "建议优先级"
+      ],
+      "rows": [
+        [
+          "hard_exclusion",
+          "明确适用且无已知可用例外的法律用途/土地限制",
+          "现行法版本、地块、分区、开发主体、反应堆类别",
+          "核实生效+地理/主体适用+上位法关系后",
+          "把州立法/公投门槛永远等同不可改变的地理禁区",
+          "州门槛/地方案例",
+          "第一轮"
+        ],
+        [
+          "fixed_setback",
+          "d(site feature,receptor geometry) >= setback_m",
+          "反应堆/建筑边界、地块边界、住宅、ROW、法规测量点",
+          "条款明确且例外不成立时",
+          "用地块中心代替反应堆边界；把英尺当米",
+          "距离D17-D28",
+          "第一轮"
+        ],
+        [
+          "conditional_approval",
+          "许可/证明/同意二元变量及时间成本",
+          "许可机关、审批门槛、证明条件、听证与同意地理范围",
+          "已知无法取得必要权利/同意且情景中不允许改变时",
+          "把条件许可地区一律删掉",
+          "联邦/州/地方全部",
+          "第一轮至二轮"
+        ],
+        [
+          "performance_based",
+          "用站址—机型成对的可行性函数与预筛风险等级",
+          "PSHA、气象、水文、源项、释放路径、保护设计",
+          "设计包明确不满足且无合理减缓方案时",
+          "把导则筛选阈值称法定禁止；机型无关的全国单一半径",
+          "联邦F03-F14",
+          "第二轮"
+        ],
+        [
+          "planning_zone",
+          "EPZ场景多边形与地方协调/应急能力属性",
+          "NRC适用路径、源项/EPZ、人口、道路和辖区边界",
+          "不能仅因有人居住而排除",
+          "把10/50mi清空人口或直接设buffer mask",
+          "距离D05-D07、CT州门槛",
+          "第二轮"
+        ],
+        [
+          "population_center_test",
+          "d_center >= 4/3*r_LPZ (or approved Part53 alternative)",
+          "人口聚落边缘、核设施位置、最大LPZ外边界",
+          "按适用路径未能满足且无获接受替代时",
+          "用县平均密度或行政市界代替实际人口中心",
+          "距离D03-D04",
+          "第二轮"
+        ],
+        [
+          "drinking_water",
+          "保护区/井口/地表取水受体分别匹配地方规则",
+          "饮用水保护区多边形、地下水方向、井、取水口",
+          "当地明确禁止并确定无例外时",
+          "全国统一距离水源5km/10km",
+          "距离D15、D22；环境E10-E11",
+          "第一至二轮"
+        ],
+        [
+          "hydrologic_safety",
+          "洪水、风暴潮、海啸、上游坝溃与复合事件分开",
+          "水位时序、坝资料、地形、潮位、设施高程、设计防护",
+          "站址—设计不可行或法定禁区适用时",
+          "把FEMA100年洪泛平原当NRC充分安全标准",
+          "联邦F08；AK规则",
+          "第二轮"
+        ],
+        [
+          "cooling_water",
+          "可获水量/耗水/热排放/取水生态许可联合约束",
+          "多年季节低流量、水权优先级、水温、冷却技术",
+          "缺乏可合法保障水/散热方案时",
+          "仅按距河距离判断冷却可用性；干冷等于完全无水约束",
+          "环境E02-E09、联邦F12",
+          "第二轮"
+        ],
+        [
+          "nearby_industry",
+          "邻近危害登记+需要论证，不发布敏感布局",
+          "公开设施类别、合法公开hazard资料、机场/交通数据",
+          "需依经核实标准/许可判定",
+          "把油库、化工、机场均套一个无出处退距",
+          "联邦F10-F11",
+          "第二轮"
+        ],
+        [
+          "airport_notice",
+          "FAA高度/斜面触发+核安全飞机风险两条独立检查",
+          "跑道长度、机场/直升机场位置、建筑和吊机高程",
+          "法定障碍限制不可解决时",
+          "FAA20,000ft是核电机场禁建半径",
+          "距离D11-D14",
+          "第一至二轮"
+        ],
+        [
+          "grid_connection",
+          "站址接入可行性、可用年份、设计基准电源要求分开",
+          "容量、线路ROW、互联系统、核安全供电设计",
+          "无法满足所选许可基准且无替代获准时",
+          "两条场外电路等同所有先进反应堆必须卖电给电网",
+          "联邦F13",
+          "第二轮"
+        ],
+        [
+          "multi_module_capacity",
+          "按适用法律定义计算每厂址总量/每模块容量",
+          "MWe/MWt、gross/net、同址组合、未来阶段、共享系统",
+          "按聚合后许可/设计范围判定",
+          "把300MW拆成20MW模块一律免州许可证",
+          "州IA/OH/FL/ND等",
+          "第一轮"
+        ],
+        [
+          "data_center_colocation",
+          "数据中心与核电各自用途/许可+共同外部风险",
+          "两个设施边界、土地用途、柴油/电池/冷却/交通、核设施访问控制",
+          "任一独立用途不得建设且无修改路径时",
+          "数据中心允许就默认附属核电允许；或核电允许就默认数据中心允许",
+          "地方案例与待核事项",
+          "第二轮"
+        ],
+        [
+          "coal_brownfield",
+          "既有资产、污染责任、土地使用、转用许可分别建模",
+          "旧许可、契约、工业区用途、污染、输电、取排水",
+          "现行用途明确不许核电且情景无重分区可能时",
+          "煤电既有厂址=核电自动获准；Somerset GI为反例",
+          "州IN/WY；地方L09",
+          "第一至二轮"
+        ],
+        [
+          "land_ownership",
+          "所有权/租约/地役权及EAB控制权分开",
+          "地籍、租约、ROW、限制契约、联邦/部落土地",
+          "无法取得法定控制权时",
+          "只要买够亩数就满足NRC控制区",
+          "联邦F03；环境E16-E17；地方L08",
+          "第二轮"
+        ],
+        [
+          "lifecycle_land",
+          "运行、施工、扩建、乏燃料、退役范围分开",
+          "全寿命总平面和储存设施许可依据",
+          "任何阶段不可满足且无合法替代时",
+          "只计算反应堆核心小面积",
+          "联邦F18；距离D08",
+          "第二轮"
+        ],
+        [
+          "permit_schedule",
+          "许可依赖网络+最早开工/运营年份",
+          "程序顺序、同意、公投、证书、NRC许可、诉讼风险",
+          "情景目标年之前无法完成必要程序时",
+          "把所有许可时间相加；把需要前置许可的工作全并行",
+          "州MA/CT；许可台账",
+          "部署优化"
+        ],
+        [
+          "legal_version",
+          "每条记录有effective_from/to, checked_on, source, status",
+          "正式通过法案、法典、公告、法庭处理",
+          "仅应用决策年份生效规则",
+          "把草案、否决案和已撤销法混为当前约束",
+          "待核实表",
+          "全部阶段"
+        ],
+        [
+          "unknown_status",
+          "confirmed_allowed / conditional / prohibited_on_books / unknown",
+          "核验等级和缺失证据",
+          "unknown不自动删除，也不自动可建",
+          "把搜索没找到当作没有限制",
+          "50州索引C级与地方覆盖",
+          "全部阶段"
+        ]
+      ]
+    },
+    "10_单位": {
+      "headers": [
+        "原始单位",
+        "中文名",
+        "SI换算因子",
+        "说明"
+      ],
+      "rows": [
+        [
+          "m",
+          "米",
+          1,
+          "长度"
+        ],
+        [
+          "ft",
+          "英尺",
+          0.3048,
+          "长度"
+        ],
+        [
+          "mi",
+          "英里",
+          1609.344,
+          "长度"
+        ],
+        [
+          "acre",
+          "英亩",
+          4046.8564224,
+          "面积→m²"
+        ],
+        [
+          "MWe",
+          "兆瓦电",
+          null,
+          "不与MWt混用"
+        ],
+        [
+          "MWt",
+          "兆瓦热",
+          null,
+          "不与MWe混用"
+        ]
+      ]
+    },
+    "09_来源目录": {
+      "headers": [
+        "来源ID",
+        "标题/条文",
+        "原始URL",
+        "核验性质",
+        "检索截至"
+      ],
+      "rows": [
+        [
+          "408",
+          "USACE Section408 permission",
+          "https://www.usace.army.mil/Missions/Civil-Works/Section408/",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "AGREEMENT",
+          "NRC Agreement States：商用反应堆仍由NRC监管",
+          "https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/agreement-states",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "AIR",
+          "EPA Clean Air Act Resources for Data Centers",
+          "https://www.epa.gov/stationary-sources-air-pollution/clean-air-act-resources-data-centers",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "AKDEC",
+          "Alaska DEC现行18AAC87入口；2023-08-23生效",
+          "https://dec.alaska.gov/commish/regulations/18-aac-87/",
+          "B 官方现行性确认",
+          "2026-09-09"
+        ],
+        [
+          "AKFINAL",
+          "Alaska 2023最终规则官方附件：本次抓取失败",
+          "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=142837",
+          "C 官方附件未成功读取",
+          "2026-09-09"
+        ],
+        [
+          "AKRESP",
+          "Alaska DEC响应摘要；个别位置要求与最终条文不完全一致",
+          "https://dec.alaska.gov/media/jpgncti3/microreactor-siting-responsiveness-summary.pdf",
+          "B 官方说明，非条文替代",
+          "2026-09-09"
+        ],
+        [
+          "AKRULE",
+          "18 AAC87.300位置要求，法规正文转载",
+          "https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300",
+          "A2 法规正文转载",
+          "2026-09-09"
+        ],
+        [
+          "AL",
+          "Alabama PSC annual report",
+          "https://psc.alabama.gov/wp-content/uploads/2025/01/2024-APSC-Annual-Report.pdf",
+          "B 官方说明；未逐条核对2026法典",
+          "2026-09-09"
+        ],
+        [
+          "APPENDIXI",
+          "10 CFR Part50 AppendixI—Light-water reactor effluent ALARA design objectives",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20I%20to%20Part%2050",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "AR",
+          "Arkansas §23-18-510",
+          "https://law.justia.com/codes/arkansas/title-23/subtitle-1/chapter-18/subchapter-5/section-23-18-510/",
+          "A2 法条转载",
+          "2026-09-09"
+        ],
+        [
+          "AZVETO",
+          "Arizona Governor—2026-06-19 veto list",
+          "https://azgovernor.gov/office-arizona-governor/news/2026/06/governor-katie-hobbs-legislative-action-update-0",
+          "B 官方否决公告",
+          "2026-09-09"
+        ],
+        [
+          "BIAROW",
+          "BIA ROW on Indian and Tribal Lands",
+          "https://www.bia.gov/service/rights-of-way-individually-owned-indian-and-tribal-lands",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "BLM",
+          "BLM Rights-of-way",
+          "https://www.blm.gov/programs/lands-and-realty/rights-way",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "CA",
+          "California PRC §25524.2",
+          "https://california.public.law/codes/public_resources_code_section_25524.2",
+          "A2 法条转载；官方页读取失败",
+          "2026-09-09"
+        ],
+        [
+          "CAMPBELL",
+          "Campbell County VA July 7 2026 agenda",
+          "https://www.campbellcountyva.gov/AgendaCenter/ViewFile/ArchivedAgenda/_07072026-672",
+          "D 议程/讨论，未确认最终通过",
+          "2026-09-09"
+        ],
+        [
+          "COOLING",
+          "EPA Cooling Water Intakes",
+          "https://www.epa.gov/cooling-water-intakes",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "CT",
+          "Connecticut §22a-136",
+          "https://law.justia.com/codes/connecticut/title-22a/chapter-446/section-22a-136/",
+          "A2 法条转载",
+          "2026-09-09"
+        ],
+        [
+          "CTDEEP",
+          "CT DEEP—2025 advanced nuclear municipal process",
+          "https://portal.ct.gov/deep/news-releases/news-releases---2025/deep-launches-informational-process-to-explore-new-nuclear-energy-capacity-in-connecticut",
+          "B 官方实施说明",
+          "2026-09-09"
+        ],
+        [
+          "CWA401",
+          "EPA CWA401 Certification overview",
+          "https://www.epa.gov/cwa-401/overview-cwa-section-401-certification",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "CWA404",
+          "EPA CWA404 permit program",
+          "https://www.epa.gov/cwa-404/permit-program-under-cwa-section-404",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "CZMA",
+          "NOAA Coastal Zone Management Act §307",
+          "https://coast.noaa.gov/czm/act/sections/",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "DE",
+          "Delaware7DelC Chapter70 Coastal Zone Act",
+          "https://delcode.delaware.gov/title7/c070/index.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "DRBC",
+          "DRBC Project Review/Permitting Background",
+          "https://nj.gov/drbc/programs/project/background.html",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "EPZ",
+          "NRC Emergency Planning Zones",
+          "https://www.nrc.gov/about-nrc/emerg-preparedness/about-emerg-preparedness/planning-zones",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "ESA",
+          "FWS ESA Section7 consultations",
+          "https://www.fws.gov/services/consultation-and-technical-assistance/esa-section-7-consultation",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "F100",
+          "10 CFR Part100—Reactor Site Criteria",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-100",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "F50",
+          "10 CFR Part50—Domestic Licensing",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "F52",
+          "10 CFR Part52—Licenses, Certifications and Approvals",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-52",
+          "C 法规定位入口",
+          "2026-09-09"
+        ],
+        [
+          "F53",
+          "NRC Part53：已生效替代许可框架",
+          "https://www.nrc.gov/reactors/new-reactors/advanced/modernizing/rulemaking/part-53",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "F53510",
+          "10 CFR53.510—External hazards",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "F53530",
+          "10 CFR53.530—Population-related considerations",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.530",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "F53FR",
+          "Part53 final rule, 91 FR15696",
+          "https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "F57",
+          "Part57 微反应堆许可拟议规则",
+          "https://www.federalregister.gov/documents/2026/05/01/2026-08550/licensing-requirements-for-microreactors-and-other-reactors-with-comparable-risk-profiles",
+          "D 拟议规则",
+          "2026-09-09"
+        ],
+        [
+          "FAA",
+          "14 CFR Part77—Navigable Airspace",
+          "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "FAAHELP",
+          "FAA Part77 notification criteria",
+          "https://www.faa.gov/air_traffic/publications/atpubs/pham_html/chap5_section_2.html",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "FL",
+          "Florida Chapter 403 §§.503/.506",
+          "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0400-0499/0403/0403.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "GA",
+          "Georgia PSC 2026 certification order",
+          "https://services.psc.ga.gov/api/v1/External/Public/Get/Document/DownloadFile/224882/106095",
+          "B 官方具体案件；非全州规则穷尽",
+          "2026-09-09"
+        ],
+        [
+          "GDC",
+          "10 CFR Part50 AppendixA—General Design Criteria",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-50/subject-group-ECFR89aa6ca4aada73c/appendix-Appendix%20A%20to%20Part%2050",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "GOOCHLAND",
+          "Goochland VA high-energy facility FAQ",
+          "https://www.goochlandva.us/Faq.aspx?TID=63",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "GREENBUSH",
+          "North Greenbush NY §197-75",
+          "https://ecode360.com/10879355",
+          "A 地方现行法典",
+          "2026-09-09"
+        ],
+        [
+          "HI",
+          "Hawaii Constitution Article XI §8",
+          "https://data.capitol.hawaii.gov/hrscurrent/Vol01_Ch0001-0042F/05-CONST/CONST_0011-0008.htm",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "IA",
+          "Iowa Code476A Electric Power Generating Facilities",
+          "https://www.legis.iowa.gov/docs/code/476A.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "IL",
+          "Illinois Executive Order 2026-01",
+          "https://www.illinois.gov/government/executive-orders/executive-order.executive-order-2026-01.2026.html",
+          "B 官方现行政策及修法说明",
+          "2026-09-09"
+        ],
+        [
+          "ILACT",
+          "Illinois Public Utilities Act",
+          "https://www.ilga.gov/legislation/ILCS/details?ActID=1277&ActName=Public+Utilities+Act.&ChapAct=220+ILCS+5%2F&Chapter=&ChapterID=23&MajorTopic=&SeqEnd=17600000&SeqStart=11200000",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "IN",
+          "Indiana170IAC4-11：2024最终规则",
+          "https://iar.iga.in.gov/register/20240904-IR-170240091FRA",
+          "B 官方索引；正文抓取不完整",
+          "2026-09-09"
+        ],
+        [
+          "IN5",
+          "Indiana170IAC4-11-5 CPCN及附加证明材料",
+          "https://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-5",
+          "A2 法规正文转载；已阅读含(c)例外",
+          "2026-09-09"
+        ],
+        [
+          "IN7",
+          "Indiana170IAC4-11-7现场乏燃料/HLW须满足NRC要求",
+          "https://www.law.cornell.edu/regulations/indiana/170-IAC-4-11-7",
+          "A2 法规正文转载",
+          "2026-09-09"
+        ],
+        [
+          "INTAKE",
+          "40 CFR125 SubpartI新建冷却水取水设施",
+          "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-125/subpart-I",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "KS",
+          "Kansas §66-131",
+          "https://www.kslegislature.gov/b2025_26/laws/066_000_0000_chapter/066_001_0000_article/066_001_0031_section/066_001_0031_k/",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "LACEY",
+          "Lacey Township NJ §335-65.1 M-100现行法典",
+          "https://ecode360.com/5064584",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "LINCOLN",
+          "Lincoln RI现行分区条例；2025-11-18更新",
+          "https://www.lincolnri.gov/DocumentCenter/View/2616",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "LINN",
+          "Linn County EU-2核能条例，2025-09-03",
+          "https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "LINNUPDATE",
+          "Linn后续审查报告：2025-11-12移除LESA",
+          "https://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf",
+          "B 官方审查报告",
+          "2026-09-09"
+        ],
+        [
+          "LUZERNE",
+          "Luzerne County PA proposed zoning amendment",
+          "https://www.luzernecounty.org/DocumentCenter/View/47756/20260308_LCPC_Zoning_Ordinance_Amendment_1_of_2026_V4",
+          "D 草案",
+          "2026-09-09"
+        ],
+        [
+          "MA",
+          "Massachusetts Acts 1982 Chapter 503",
+          "https://archives.lib.state.ma.us/server/api/core/bitstreams/83644ef4-7bd7-4246-9ead-438139f936cb/content",
+          "A 官方历史原法；2026修法需持续监测",
+          "2026-09-09"
+        ],
+        [
+          "MAPROPOSED",
+          "Massachusetts H5151",
+          "https://malegislature.gov/Bills/194/H5151.Html",
+          "D 提案；非已生效法律",
+          "2026-09-09"
+        ],
+        [
+          "MD",
+          "Maryland Public Utilities §7-207",
+          "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gpu&section=7-207",
+          "A 官方正文；须选择项目时点生效版本",
+          "2026-09-09"
+        ],
+        [
+          "ME",
+          "Maine 35-A Chapter 43",
+          "https://legislature.maine.gov/statutes/35-a/title35-Ach43sec0.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "MEWASTE",
+          "Maine 35-A §4374",
+          "https://legislature.maine.gov/statutes/35-A/title35-Asec4374.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "MI",
+          "Michigan MPSC：460.6s CON和460.6t IRP说明",
+          "https://www.michigan.gov/mpsc/commission/workgroups/2016-energy-legislation",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "MN",
+          "Minnesota §216B.243",
+          "https://www.revisor.mn.gov/statutes/cite/216b.243",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "MO",
+          "Missouri §393.170",
+          "https://revisor.mo.gov/main/OneSection.aspx?section=393.170",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "NC",
+          "North Carolina §62-110.1",
+          "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_62/GS_62-110.1.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "ND",
+          "North Dakota Chapter 49-22",
+          "https://ndlegis.gov/cencode/t49c22.pdf",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "NE",
+          "Nebraska70-1012：建设批准与军事基地10英里设备认证",
+          "https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "NH",
+          "New Hampshire RSA162-H Energy Facility Siting",
+          "https://www.gc.nh.gov/rsa/html/XII/162-H/162-H-mrg.htm",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "NHPA",
+          "ACHP Section106 Applicant Toolkit",
+          "https://www.achp.gov/digital-library-section-106-landing/section-106-applicant-toolkit",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "NJ",
+          "New Jersey Governor—S3870/A4528 signed 2026-04-08",
+          "https://www.nj.gov/governor/news/2026/20260408a.shtml",
+          "B 官方签署公告",
+          "2026-09-09"
+        ],
+        [
+          "NM",
+          "New Mexico PRC permitting/statutory report",
+          "https://www.prc.nm.gov/rps-report-6-28-final/",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "NV",
+          "Nevada NRS704—UEPA",
+          "https://www.leg.state.nv.us/NRS/NRS-704.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "NY",
+          "New York Public Authorities Law §1020-T",
+          "https://www.nysenate.gov/legislation/laws/PBA/1020-T",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "NYNEW",
+          "New York Governor—NYPA advanced nuclear directive",
+          "https://www.governor.ny.gov/news/governor-hochul-directs-new-york-power-authority-develop-zero-emission-advanced-nuclear-energy",
+          "B 官方政策说明",
+          "2026-09-09"
+        ],
+        [
+          "OH",
+          "Ohio §4906.01",
+          "https://codes.ohio.gov/ohio-revised-code/section-4906.01",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "OR",
+          "Oregon Chapter 469",
+          "https://www.oregonlegislature.gov/bills_laws/ors/ors469.html",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "ORRULE",
+          "Oregon OAR 345 Division 76",
+          "https://secure.sos.state.or.us/oard/displayDivisionRules.action?selectedDivision=1592",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "P190",
+          "40 CFR Part190—Environmental Radiation Protection Standards for Nuclear Power Operations",
+          "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-F/part-190",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "P20",
+          "10 CFR20.1301公众剂量限值",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-20/subpart-D/section-20.1301",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "P51",
+          "10 CFR51.20环境影响报告要求",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-51/subpart-A/subject-group-ECFR7b7bc185a88ae9a/section-51.20",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "P72",
+          "10 CFR Part72 SubpartE，含72.106",
+          "https://www.ecfr.gov/current/title-10/chapter-I/part-72/subpart-E",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "PREEMPT",
+          "PG&E v. State Energy Resources, 461 U.S.190 (1983)，判决全文转载",
+          "https://supreme.justia.com/cases/federal/us/461/190/",
+          "A2 判决正文转载",
+          "2026-09-09"
+        ],
+        [
+          "RG47",
+          "RG4.7 Rev.4发布公告，2024-02-29",
+          "https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "RG47PDF",
+          "RG4.7 Rev.4 PDF：本次正文下载失败",
+          "https://www.nrc.gov/docs/ML2334/ML23348A082.pdf",
+          "C PDF未成功读取",
+          "2026-09-09"
+        ],
+        [
+          "RGSTATUS",
+          "NRC指南法律效力说明",
+          "https://www.nrc.gov/reading-rm/doc-collections/reg-guides/index",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "RHA10",
+          "USACE Rivers and Harbors Act Section10",
+          "https://www.spl.usace.army.mil/Missions/Regulatory/Jurisdictional-Determination/Section-10-of-the-Rivers-Harbors-Act/",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "RI",
+          "Rhode Island §42-64-14.1",
+          "https://webserver.rilegislature.gov/Statutes/TITLE42/42-64/42-64-14.1.htm",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "SACO",
+          "Saco ME §230-306禁止用途及§230-305河流走廊",
+          "https://ecode360.com/38558514",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "SC",
+          "South Carolina Title 58 Chapter 33",
+          "https://www.scstatehouse.gov/code/t58c033.php",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "SLOATS",
+          "Sloatsburg NY supplementary zoning regulations",
+          "https://ecode360.com/45096193",
+          "A 地方现行法典",
+          "2026-09-09"
+        ],
+        [
+          "SMREP",
+          "2023 SMR及其他新技术应急规划最终规则",
+          "https://www.federalregister.gov/documents/2023/11/16/2023-25163/emergency-preparedness-for-small-modular-reactors-and-other-new-technologies",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "SOMERS",
+          "Somers CT §214-6.1",
+          "https://ecode360.com/8851834",
+          "A 地方现行法典",
+          "2026-09-09"
+        ],
+        [
+          "SOMERSET",
+          "Somerset NY §205-41",
+          "https://ecode360.com/10930340",
+          "A 地方现行法典",
+          "2026-09-09"
+        ],
+        [
+          "SRBC",
+          "SRBC 2026说明：水量与土地/排放管辖区分",
+          "https://www.srbc.gov/about/news/docs/2025-159-final-public-comment-responses-20260128.pdf",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "SRBCRULE",
+          "SRBC 18 CFR806 Project Review Rules",
+          "https://www.srbc.gov/regulatory/regulations/docs/susquehanna-river-basin-commission-regulation-projects-cfr.pdf",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "SSA",
+          "EPA Sole Source Aquifer Project Review",
+          "https://www.epa.gov/dwssa/sole-source-aquifer-project-review",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "STORM",
+          "EPA Construction Stormwater Activities",
+          "https://www.epa.gov/npdes/stormwater-discharges-construction-activities",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "SURRY",
+          "Surry County Emerging Technologies District，2024-01-04",
+          "https://www.surrycountyva.gov/DocumentCenter/View/1528",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "TITLEV",
+          "EPA Who Has to Obtain a TitleV Permit",
+          "https://www.epa.gov/title-v-operating-permits/who-has-obtain-title-v-permit",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "TRIBAL106",
+          "ACHP Section106 tribal consultation",
+          "https://www.achp.gov/training-guidance/106-resources-Indian-tribes",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "TRIBALROW",
+          "25 CFR169 Rights-of-Way over Indian Land",
+          "https://www.ecfr.gov/current/title-25/chapter-I/subchapter-H/part-169",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "VA",
+          "Virginia §56-580",
+          "https://law.lis.virginia.gov/vacode/title56/chapter23/section56-580/",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "VT",
+          "Vermont 30 VSA §248",
+          "https://legislature.vermont.gov/statutes/section/30/005/00248",
+          "A 官方正文",
+          "2026-09-09"
+        ],
+        [
+          "WA",
+          "Washington EFSEC land use consistency",
+          "https://efsec.wa.gov/siting-process/land-use-and-adjudication/land-use-consistency",
+          "B 官方许可说明",
+          "2026-09-09"
+        ],
+        [
+          "WI",
+          "Wisconsin PSC filing requirements",
+          "https://psc.wi.gov/Pages/ServiceType/Energy/FilingRequirements.aspx",
+          "B 官方许可说明",
+          "2026-09-09"
+        ],
+        [
+          "WOODBURY",
+          "Woodbury County IA July 2025 nuclear zoning amendment material",
+          "https://www.woodburycountyiowa.gov/files/meeting_assets/zoning_ordinance_text_amendments_for_nuclear_energy_2025-07-01_60188.pdf",
+          "D 已找到立法材料；本次未核验最终法典",
+          "2026-09-09"
+        ],
+        [
+          "WSR",
+          "FWS Wild and Scenic Rivers Project Review",
+          "https://www.fws.gov/rivers/project-review",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "WSRTYPES",
+          "联邦河流管理机构：Section7覆盖项目类型",
+          "https://rivers.gov/question/what-types-projects-may-fall-under-purview-section-7-wild-scenic-rivers-act",
+          "B 官方说明",
+          "2026-09-09"
+        ],
+        [
+          "WY",
+          "Wyoming §35-11-2101",
+          "https://law.justia.com/codes/wyoming/title-35/chapter-11/article-21/section-35-11-2101/",
+          "A2 法条转载",
+          "2026-09-09"
+        ],
+        [
+          "WY2022",
+          "Wyoming 2022 HB0131",
+          "https://www.wyoleg.gov/Legislation/2022/HB0131",
+          "A 官方立法记录",
+          "2026-09-09"
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+policy,plants,ordered_gw,public_support_pv_billion,status,mip_gap,support_pv_per_gw_billion
+Reference ITC,13,6.006,10.22,optimal,0,1.70163
+Extended ITC,136,62.832,59.5555,optimal,0.000999791,0.947853
+Carbon price,170,78.54,0,time_limit,0.00778702,0
+No support,0,0,0,optimal,0,

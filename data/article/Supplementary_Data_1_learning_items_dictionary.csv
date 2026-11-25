@@ -1,0 +1,14 @@
+Column,Unit,Definition
+INL account number,Unitless,Account identifier in the Idaho National Laboratory advanced-reactor cost assessment.
+INL account name,Text,Full name of the parent cost account.
+Cost item,Text,Activity or expenditure subdivision within the parent account.
+Learning location,Text,"Factory, site or project: where the expenditure arises. Items in any location may hold constant costs, so this column differs from the learning groups of Supplementary Note 1."
+Experience measure,Text,Cumulative modules or complete plants that drive the item's learning; No learning denotes a constant cost.
+Learning rate (%),%,Reference-case reduction in item cost for each doubling of its experience measure. Zero denotes no learning.
+High-end learning rate (%),%,"Cost-item reduction for a doubling of its experience measure in the high-end component-rate variant, which assigns each item a high-end rate. In this variant site materials learn with plants ordered nationally. Zero denotes no experience response. The advanced fuel manufacturing item has no cost and is listed with zero."
+Cost allocation (2024 USD per kW),2024 USD per kW,Item allocation before within-first-plant learning normalization.
+Calibrated first-plant contribution (2024 USD per kW),2024 USD per kW,Mean item cost over the six modules of the first plant after learning normalization.
+Calibrated first-plant share (%),%,"Calibrated item contribution divided by the common first-plant cost, multiplied by 100."
+Evidence grade,Text,"Analog transfer or cost-formation classification. Analog transfer covers grades A and A* in Supplementary Table 1, and cost-formation classification covers grade C, the items that do not learn."
+Evidence and application,Text,How we interpreted the evidence and allocated the cost or transferred the rate for this item.
+Sources,Text,Published evidence or the authors' classification supporting the item treatment; several sources are separated by semicolons.

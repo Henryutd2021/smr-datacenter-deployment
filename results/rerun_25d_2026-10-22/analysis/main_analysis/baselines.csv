@@ -1,0 +1,3 @@
+run_id,family,lens,policy,outcome,status,required_uplift,uplift_below,bracket_proven,undecided_at,n_undecided,time_limit_hit,cost.tier,cost.learning.form,vs_baseline_run_id,vs_baseline_upper_estimate_change,vs_baseline_change_lower_bound,vs_baseline_change_upper_bound,vs_baseline_both_brackets_proven,model_fingerprint,evidence
+frontier_oat-0000,B1,platform,P0_48e,frontier_bracket_proven,"cutoff,solution_limit",85.546875,84.375,True,,0.0,False,mid,component,,,,,,1a4190e6776fdf04,results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0000/probes.csv
+frontier_oat-0037,B2,platform,P0_48e,frontier_bracket_proven,"cutoff,solution_limit",30.46875,29.296875,True,,0.0,False,low,system_lr,,,,,,4553d39e767d57f8,results/rerun_25d_2026-10-22/stage1_main/frontier_oat-0037/probes.csv

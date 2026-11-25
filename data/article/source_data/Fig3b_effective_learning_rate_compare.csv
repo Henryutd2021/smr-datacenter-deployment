@@ -1,0 +1,27 @@
+learning,plant,actual_cumulative_gwe,forward_doubling_lr,plant_cost_usd_per_kw
+"Component learning, reference",1,0.462,0.0324534,10627.4
+"Component learning, reference",2,0.924,0.0239318,10282.5
+"Component learning, reference",4,1.848,0.0213536,10036.4
+"Component learning, reference",8,3.696,0.0199263,9822.13
+"Component learning, reference",16,7.392,0.0189144,9626.41
+"Component learning, reference",22,10.164,0.0185185,9541.24
+"Component learning, reference",32,14.784,0.0180866,9444.33
+"Component learning, reference",64,29.568,0.0173522,9273.52
+"Component learning, reference",109,50.358,0.0168257,9149.08
+"Component learning, reference",128,59.136,0.0166715,9112.6
+"Component learning, reference",217,100.254,0.0161777,8996.13
+"Component learning, reference",256,118.272,0.0160266,8960.68
+"Component learning, reference",512,236.544,0.0154089,8817.07
+System learning 10%,1,0.462,0.129721,10627.4
+System learning 10%,2,0.924,0.0915275,9248.82
+System learning 10%,4,1.848,0.0807422,8402.3
+System learning 10%,8,3.696,0.0752247,7723.88
+System learning 10%,16,7.392,0.071532,7142.85
+System learning 10%,22,10.164,0.0701136,6900.42
+System learning 10%,32,14.784,0.0685648,6631.91
+System learning 10%,64,29.568,0.0658857,6177.19
+System learning 10%,109,50.358,0.0639003,5860.64
+System learning 10%,128,59.136,0.0633057,5770.2
+System learning 10%,217,100.254,0.0613545,5488.5
+System learning 10%,256,118.272,0.0607427,5404.92
+System learning 10%,512,236.544,0.0581642,5076.61

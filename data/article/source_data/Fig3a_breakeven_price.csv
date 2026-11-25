@@ -1,0 +1,297 @@
+learning,condition,plant,cum_gwe,plant_cost_usd_per_kw,price_usd_per_mwh
+Component learning,No investment credit,1,0.462,10627.4,181.708
+Component learning,No investment credit,2,0.924,10282.5,176.791
+Component learning,No investment credit,3,1.386,10133.3,174.663
+Component learning,No investment credit,4,1.848,10036.4,173.282
+Component learning,No investment credit,5,2.31,9964.91,172.262
+Component learning,No investment credit,6,2.772,9908.37,171.455
+Component learning,No investment credit,7,3.234,9861.74,170.791
+Component learning,No investment credit,8,3.696,9822.13,170.226
+Component learning,No investment credit,10,4.62,9757.41,169.303
+Component learning,No investment credit,12,5.544,9705.79,168.567
+Component learning,No investment credit,15,6.93,9644.01,167.686
+Component learning,No investment credit,18,8.316,9594.59,166.981
+Component learning,No investment credit,22,10.164,9541.24,166.221
+Component learning,No investment credit,26,12.012,9497.61,165.598
+Component learning,No investment credit,32,14.784,9444.33,164.839
+Component learning,No investment credit,38,17.556,9401,164.221
+Component learning,No investment credit,47,21.714,9348.31,163.47
+Component learning,No investment credit,56,25.872,9305.62,162.861
+Component learning,No investment credit,68,31.416,9259.06,162.197
+Component learning,No investment credit,83,38.346,9212.06,161.527
+Component learning,No investment credit,100,46.2,9168.84,160.91
+Component learning,No investment credit,122,56.364,9123.45,160.263
+Component learning,No investment credit,147,67.914,9081.57,159.666
+Component learning,No investment credit,178,82.236,9039.25,159.063
+Component learning,No investment credit,216,99.792,8997.13,158.462
+Component learning,No investment credit,262,121.044,8955.75,157.872
+Component learning,No investment credit,317,146.454,8915.54,157.299
+Component learning,No investment credit,385,177.87,8875.17,156.723
+Component learning,No investment credit,466,215.292,8836.11,156.166
+Component learning,No investment credit,565,261.03,8797.31,155.613
+Component learning,No investment credit,684,316.008,8759.39,155.072
+Component learning,No investment credit,829,382.998,8721.83,154.536
+Component learning,No investment credit,1004,463.848,8684.97,154.011
+Component learning,No investment credit,1217,562.254,8648.51,153.491
+Component learning,No investment credit,1475,681.45,8612.62,152.979
+Component learning,No investment credit,1787,825.594,8577.35,152.476
+Component learning,No investment credit,2165,1000.23,8542.6,151.981
+Component learning,30% investment credit,1,0.462,10627.4,144.768
+Component learning,30% investment credit,2,0.924,10282.5,141.049
+Component learning,30% investment credit,3,1.386,10133.3,139.44
+Component learning,30% investment credit,4,1.848,10036.4,138.395
+Component learning,30% investment credit,5,2.31,9964.91,137.624
+Component learning,30% investment credit,6,2.772,9908.37,137.014
+Component learning,30% investment credit,7,3.234,9861.74,136.512
+Component learning,30% investment credit,8,3.696,9822.13,136.085
+Component learning,30% investment credit,10,4.62,9757.41,135.387
+Component learning,30% investment credit,12,5.544,9705.79,134.83
+Component learning,30% investment credit,15,6.93,9644.01,134.164
+Component learning,30% investment credit,18,8.316,9594.59,133.631
+Component learning,30% investment credit,22,10.164,9541.24,133.056
+Component learning,30% investment credit,26,12.012,9497.61,132.585
+Component learning,30% investment credit,32,14.784,9444.33,132.011
+Component learning,30% investment credit,38,17.556,9401,131.543
+Component learning,30% investment credit,47,21.714,9348.31,130.975
+Component learning,30% investment credit,56,25.872,9305.62,130.515
+Component learning,30% investment credit,68,31.416,9259.06,130.013
+Component learning,30% investment credit,83,38.346,9212.06,129.506
+Component learning,30% investment credit,100,46.2,9168.84,129.04
+Component learning,30% investment credit,122,56.364,9123.45,128.551
+Component learning,30% investment credit,147,67.914,9081.57,128.099
+Component learning,30% investment credit,178,82.236,9039.25,127.643
+Component learning,30% investment credit,216,99.792,8997.13,127.188
+Component learning,30% investment credit,262,121.044,8955.75,126.742
+Component learning,30% investment credit,317,146.454,8915.54,126.309
+Component learning,30% investment credit,385,177.87,8875.17,125.873
+Component learning,30% investment credit,466,215.292,8836.11,125.452
+Component learning,30% investment credit,565,261.03,8797.31,125.034
+Component learning,30% investment credit,684,316.008,8759.39,124.625
+Component learning,30% investment credit,829,382.998,8721.83,124.22
+Component learning,30% investment credit,1004,463.848,8684.97,123.822
+Component learning,30% investment credit,1217,562.254,8648.51,123.429
+Component learning,30% investment credit,1475,681.45,8612.62,123.042
+Component learning,30% investment credit,1787,825.594,8577.35,122.662
+Component learning,30% investment credit,2165,1000.23,8542.6,122.287
+Component learning,"5% capital cost, 30-year contract",1,0.462,10627.4,130.663
+Component learning,"5% capital cost, 30-year contract",2,0.924,10282.5,127.468
+Component learning,"5% capital cost, 30-year contract",3,1.386,10133.3,126.085
+Component learning,"5% capital cost, 30-year contract",4,1.848,10036.4,125.187
+Component learning,"5% capital cost, 30-year contract",5,2.31,9964.91,124.525
+Component learning,"5% capital cost, 30-year contract",6,2.772,9908.37,124.001
+Component learning,"5% capital cost, 30-year contract",7,3.234,9861.74,123.569
+Component learning,"5% capital cost, 30-year contract",8,3.696,9822.13,123.202
+Component learning,"5% capital cost, 30-year contract",10,4.62,9757.41,122.602
+Component learning,"5% capital cost, 30-year contract",12,5.544,9705.79,122.124
+Component learning,"5% capital cost, 30-year contract",15,6.93,9644.01,121.551
+Component learning,"5% capital cost, 30-year contract",18,8.316,9594.59,121.094
+Component learning,"5% capital cost, 30-year contract",22,10.164,9541.24,120.599
+Component learning,"5% capital cost, 30-year contract",26,12.012,9497.61,120.195
+Component learning,"5% capital cost, 30-year contract",32,14.784,9444.33,119.701
+Component learning,"5% capital cost, 30-year contract",38,17.556,9401,119.3
+Component learning,"5% capital cost, 30-year contract",47,21.714,9348.31,118.812
+Component learning,"5% capital cost, 30-year contract",56,25.872,9305.62,118.416
+Component learning,"5% capital cost, 30-year contract",68,31.416,9259.06,117.985
+Component learning,"5% capital cost, 30-year contract",83,38.346,9212.06,117.549
+Component learning,"5% capital cost, 30-year contract",100,46.2,9168.84,117.149
+Component learning,"5% capital cost, 30-year contract",122,56.364,9123.45,116.728
+Component learning,"5% capital cost, 30-year contract",147,67.914,9081.57,116.34
+Component learning,"5% capital cost, 30-year contract",178,82.236,9039.25,115.948
+Component learning,"5% capital cost, 30-year contract",216,99.792,8997.13,115.558
+Component learning,"5% capital cost, 30-year contract",262,121.044,8955.75,115.174
+Component learning,"5% capital cost, 30-year contract",317,146.454,8915.54,114.802
+Component learning,"5% capital cost, 30-year contract",385,177.87,8875.17,114.428
+Component learning,"5% capital cost, 30-year contract",466,215.292,8836.11,114.066
+Component learning,"5% capital cost, 30-year contract",565,261.03,8797.31,113.706
+Component learning,"5% capital cost, 30-year contract",684,316.008,8759.39,113.355
+Component learning,"5% capital cost, 30-year contract",829,382.998,8721.83,113.007
+Component learning,"5% capital cost, 30-year contract",1004,463.848,8684.97,112.665
+Component learning,"5% capital cost, 30-year contract",1217,562.254,8648.51,112.328
+Component learning,"5% capital cost, 30-year contract",1475,681.45,8612.62,111.995
+Component learning,"5% capital cost, 30-year contract",1787,825.594,8577.35,111.668
+Component learning,"5% capital cost, 30-year contract",2165,1000.23,8542.6,111.346
+Component learning,"Credit, 5% capital cost, 30-year contract",1,0.462,10627.4,105.206
+Component learning,"Credit, 5% capital cost, 30-year contract",2,0.924,10282.5,102.836
+Component learning,"Credit, 5% capital cost, 30-year contract",3,1.386,10133.3,101.811
+Component learning,"Credit, 5% capital cost, 30-year contract",4,1.848,10036.4,101.145
+Component learning,"Credit, 5% capital cost, 30-year contract",5,2.31,9964.91,100.654
+Component learning,"Credit, 5% capital cost, 30-year contract",6,2.772,9908.37,100.266
+Component learning,"Credit, 5% capital cost, 30-year contract",7,3.234,9861.74,99.9452
+Component learning,"Credit, 5% capital cost, 30-year contract",8,3.696,9822.13,99.6731
+Component learning,"Credit, 5% capital cost, 30-year contract",10,4.62,9757.41,99.2285
+Component learning,"Credit, 5% capital cost, 30-year contract",12,5.544,9705.79,98.8739
+Component learning,"Credit, 5% capital cost, 30-year contract",15,6.93,9644.01,98.4494
+Component learning,"Credit, 5% capital cost, 30-year contract",18,8.316,9594.59,98.1099
+Component learning,"Credit, 5% capital cost, 30-year contract",22,10.164,9541.24,97.7434
+Component learning,"Credit, 5% capital cost, 30-year contract",26,12.012,9497.61,97.4437
+Component learning,"Credit, 5% capital cost, 30-year contract",32,14.784,9444.33,97.0776
+Component learning,"Credit, 5% capital cost, 30-year contract",38,17.556,9401,96.7799
+Component learning,"Credit, 5% capital cost, 30-year contract",47,21.714,9348.31,96.418
+Component learning,"Credit, 5% capital cost, 30-year contract",56,25.872,9305.62,96.1247
+Component learning,"Credit, 5% capital cost, 30-year contract",68,31.416,9259.06,95.8048
+Component learning,"Credit, 5% capital cost, 30-year contract",83,38.346,9212.06,95.4819
+Component learning,"Credit, 5% capital cost, 30-year contract",100,46.2,9168.84,95.185
+Component learning,"Credit, 5% capital cost, 30-year contract",122,56.364,9123.45,94.8731
+Component learning,"Credit, 5% capital cost, 30-year contract",147,67.914,9081.57,94.5854
+Component learning,"Credit, 5% capital cost, 30-year contract",178,82.236,9039.25,94.2947
+Component learning,"Credit, 5% capital cost, 30-year contract",216,99.792,8997.13,94.0053
+Component learning,"Credit, 5% capital cost, 30-year contract",262,121.044,8955.75,93.721
+Component learning,"Credit, 5% capital cost, 30-year contract",317,146.454,8915.54,93.4448
+Component learning,"Credit, 5% capital cost, 30-year contract",385,177.87,8875.17,93.1674
+Component learning,"Credit, 5% capital cost, 30-year contract",466,215.292,8836.11,92.8991
+Component learning,"Credit, 5% capital cost, 30-year contract",565,261.03,8797.31,92.6325
+Component learning,"Credit, 5% capital cost, 30-year contract",684,316.008,8759.39,92.372
+Component learning,"Credit, 5% capital cost, 30-year contract",829,382.998,8721.83,92.114
+Component learning,"Credit, 5% capital cost, 30-year contract",1004,463.848,8684.97,91.8608
+Component learning,"Credit, 5% capital cost, 30-year contract",1217,562.254,8648.51,91.6103
+Component learning,"Credit, 5% capital cost, 30-year contract",1475,681.45,8612.62,91.3637
+Component learning,"Credit, 5% capital cost, 30-year contract",1787,825.594,8577.35,91.1214
+Component learning,"Credit, 5% capital cost, 30-year contract",2165,1000.23,8542.6,90.8826
+System learning 10%,No investment credit,1,0.462,10627.4,181.708
+System learning 10%,No investment credit,2,0.924,9248.82,162.051
+System learning 10%,No investment credit,3,1.386,8725.81,154.593
+System learning 10%,No investment credit,4,1.848,8402.3,149.98
+System learning 10%,No investment credit,5,2.31,8170.49,146.675
+System learning 10%,No investment credit,6,2.772,7991.19,144.118
+System learning 10%,No investment credit,7,3.234,7845.75,142.044
+System learning 10%,No investment credit,8,3.696,7723.88,140.307
+System learning 10%,No investment credit,10,4.62,7527.94,137.513
+System learning 10%,No investment credit,12,5.544,7374.38,135.323
+System learning 10%,No investment credit,15,6.93,7193.71,132.747
+System learning 10%,No investment credit,18,8.316,7051.57,130.72
+System learning 10%,No investment credit,22,10.164,6900.42,128.565
+System learning 10%,No investment credit,26,12.012,6778.58,126.828
+System learning 10%,No investment credit,32,14.784,6631.91,124.736
+System learning 10%,No investment credit,38,17.556,6514.32,123.06
+System learning 10%,No investment credit,47,21.714,6373.41,121.05
+System learning 10%,No investment credit,56,25.872,6260.86,119.446
+System learning 10%,No investment credit,68,31.416,6139.79,117.719
+System learning 10%,No investment credit,83,38.346,6019.32,116.001
+System learning 10%,No investment credit,100,46.2,5910.09,114.444
+System learning 10%,No investment credit,122,56.364,5796.99,112.831
+System learning 10%,No investment credit,147,67.914,5694.1,111.364
+System learning 10%,No investment credit,178,82.236,5591.54,109.902
+System learning 10%,No investment credit,216,99.792,5490.87,108.466
+System learning 10%,No investment credit,262,121.044,5393.37,107.076
+System learning 10%,No investment credit,317,146.454,5299.94,105.744
+System learning 10%,No investment credit,385,177.87,5207.43,104.425
+System learning 10%,No investment credit,466,215.292,5119.18,103.166
+System learning 10%,No investment credit,565,261.03,5032.72,101.933
+System learning 10%,No investment credit,684,316.008,4949.42,100.746
+System learning 10%,No investment credit,829,382.998,4868.04,99.5852
+System learning 10%,No investment credit,1004,463.848,4789.31,98.4626
+System learning 10%,No investment credit,1217,562.254,4712.51,97.3675
+System learning 10%,No investment credit,1475,681.45,4637.97,96.3047
+System learning 10%,No investment credit,1787,825.594,4565.73,95.2746
+System learning 10%,No investment credit,2165,1000.23,4495.57,94.2742
+System learning 10%,30% investment credit,1,0.462,10627.4,144.768
+System learning 10%,30% investment credit,2,0.924,9248.82,129.902
+System learning 10%,30% investment credit,3,1.386,8725.81,124.263
+System learning 10%,30% investment credit,4,1.848,8402.3,120.774
+System learning 10%,30% investment credit,5,2.31,8170.49,118.275
+System learning 10%,30% investment credit,6,2.772,7991.19,116.341
+System learning 10%,30% investment credit,7,3.234,7845.75,114.773
+System learning 10%,30% investment credit,8,3.696,7723.88,113.459
+System learning 10%,30% investment credit,10,4.62,7527.94,111.346
+System learning 10%,30% investment credit,12,5.544,7374.38,109.69
+System learning 10%,30% investment credit,15,6.93,7193.71,107.742
+System learning 10%,30% investment credit,18,8.316,7051.57,106.209
+System learning 10%,30% investment credit,22,10.164,6900.42,104.58
+System learning 10%,30% investment credit,26,12.012,6778.58,103.266
+System learning 10%,30% investment credit,32,14.784,6631.91,101.684
+System learning 10%,30% investment credit,38,17.556,6514.32,100.416
+System learning 10%,30% investment credit,47,21.714,6373.41,98.8966
+System learning 10%,30% investment credit,56,25.872,6260.86,97.6831
+System learning 10%,30% investment credit,68,31.416,6139.79,96.3776
+System learning 10%,30% investment credit,83,38.346,6019.32,95.0786
+System learning 10%,30% investment credit,100,46.2,5910.09,93.9007
+System learning 10%,30% investment credit,122,56.364,5796.99,92.6811
+System learning 10%,30% investment credit,147,67.914,5694.1,91.5716
+System learning 10%,30% investment credit,178,82.236,5591.54,90.4657
+System learning 10%,30% investment credit,216,99.792,5490.87,89.3802
+System learning 10%,30% investment credit,262,121.044,5393.37,88.3289
+System learning 10%,30% investment credit,317,146.454,5299.94,87.3214
+System learning 10%,30% investment credit,385,177.87,5207.43,86.3238
+System learning 10%,30% investment credit,466,215.292,5119.18,85.3722
+System learning 10%,30% investment credit,565,261.03,5032.72,84.4399
+System learning 10%,30% investment credit,684,316.008,4949.42,83.5417
+System learning 10%,30% investment credit,829,382.998,4868.04,82.6642
+System learning 10%,30% investment credit,1004,463.848,4789.31,81.8152
+System learning 10%,30% investment credit,1217,562.254,4712.51,80.987
+System learning 10%,30% investment credit,1475,681.45,4637.97,80.1833
+System learning 10%,30% investment credit,1787,825.594,4565.73,79.4044
+System learning 10%,30% investment credit,2165,1000.23,4495.57,78.6478
+System learning 10%,"5% capital cost, 30-year contract",1,0.462,10627.4,130.663
+System learning 10%,"5% capital cost, 30-year contract",2,0.924,9248.82,117.89
+System learning 10%,"5% capital cost, 30-year contract",3,1.386,8725.81,113.044
+System learning 10%,"5% capital cost, 30-year contract",4,1.848,8402.3,110.046
+System learning 10%,"5% capital cost, 30-year contract",5,2.31,8170.49,107.898
+System learning 10%,"5% capital cost, 30-year contract",6,2.772,7991.19,106.237
+System learning 10%,"5% capital cost, 30-year contract",7,3.234,7845.75,104.89
+System learning 10%,"5% capital cost, 30-year contract",8,3.696,7723.88,103.76
+System learning 10%,"5% capital cost, 30-year contract",10,4.62,7527.94,101.945
+System learning 10%,"5% capital cost, 30-year contract",12,5.544,7374.38,100.522
+System learning 10%,"5% capital cost, 30-year contract",15,6.93,7193.71,98.848
+System learning 10%,"5% capital cost, 30-year contract",18,8.316,7051.57,97.531
+System learning 10%,"5% capital cost, 30-year contract",22,10.164,6900.42,96.1305
+System learning 10%,"5% capital cost, 30-year contract",26,12.012,6778.58,95.0016
+System learning 10%,"5% capital cost, 30-year contract",32,14.784,6631.91,93.6426
+System learning 10%,"5% capital cost, 30-year contract",38,17.556,6514.32,92.5531
+System learning 10%,"5% capital cost, 30-year contract",47,21.714,6373.41,91.2474
+System learning 10%,"5% capital cost, 30-year contract",56,25.872,6260.86,90.2047
+System learning 10%,"5% capital cost, 30-year contract",68,31.416,6139.79,89.0829
+System learning 10%,"5% capital cost, 30-year contract",83,38.346,6019.32,87.9667
+System learning 10%,"5% capital cost, 30-year contract",100,46.2,5910.09,86.9546
+System learning 10%,"5% capital cost, 30-year contract",122,56.364,5796.99,85.9066
+System learning 10%,"5% capital cost, 30-year contract",147,67.914,5694.1,84.9533
+System learning 10%,"5% capital cost, 30-year contract",178,82.236,5591.54,84.003
+System learning 10%,"5% capital cost, 30-year contract",216,99.792,5490.87,83.0702
+System learning 10%,"5% capital cost, 30-year contract",262,121.044,5393.37,82.1669
+System learning 10%,"5% capital cost, 30-year contract",317,146.454,5299.94,81.3012
+System learning 10%,"5% capital cost, 30-year contract",385,177.87,5207.43,80.444
+System learning 10%,"5% capital cost, 30-year contract",466,215.292,5119.18,79.6263
+System learning 10%,"5% capital cost, 30-year contract",565,261.03,5032.72,78.8252
+System learning 10%,"5% capital cost, 30-year contract",684,316.008,4949.42,78.0534
+System learning 10%,"5% capital cost, 30-year contract",829,382.998,4868.04,77.2994
+System learning 10%,"5% capital cost, 30-year contract",1004,463.848,4789.31,76.5699
+System learning 10%,"5% capital cost, 30-year contract",1217,562.254,4712.51,75.8583
+System learning 10%,"5% capital cost, 30-year contract",1475,681.45,4637.97,75.1677
+System learning 10%,"5% capital cost, 30-year contract",1787,825.594,4565.73,74.4983
+System learning 10%,"5% capital cost, 30-year contract",2165,1000.23,4495.57,73.8483
+System learning 10%,"Credit, 5% capital cost, 30-year contract",1,0.462,10627.4,105.206
+System learning 10%,"Credit, 5% capital cost, 30-year contract",2,0.924,9248.82,95.7344
+System learning 10%,"Credit, 5% capital cost, 30-year contract",3,1.386,8725.81,92.1413
+System learning 10%,"Credit, 5% capital cost, 30-year contract",4,1.848,8402.3,89.9188
+System learning 10%,"Credit, 5% capital cost, 30-year contract",5,2.31,8170.49,88.3262
+System learning 10%,"Credit, 5% capital cost, 30-year contract",6,2.772,7991.19,87.0944
+System learning 10%,"Credit, 5% capital cost, 30-year contract",7,3.234,7845.75,86.0952
+System learning 10%,"Credit, 5% capital cost, 30-year contract",8,3.696,7723.88,85.258
+System learning 10%,"Credit, 5% capital cost, 30-year contract",10,4.62,7527.94,83.9119
+System learning 10%,"Credit, 5% capital cost, 30-year contract",12,5.544,7374.38,82.8569
+System learning 10%,"Credit, 5% capital cost, 30-year contract",15,6.93,7193.71,81.6157
+System learning 10%,"Credit, 5% capital cost, 30-year contract",18,8.316,7051.57,80.6392
+System learning 10%,"Credit, 5% capital cost, 30-year contract",22,10.164,6900.42,79.6008
+System learning 10%,"Credit, 5% capital cost, 30-year contract",26,12.012,6778.58,78.7637
+System learning 10%,"Credit, 5% capital cost, 30-year contract",32,14.784,6631.91,77.7561
+System learning 10%,"Credit, 5% capital cost, 30-year contract",38,17.556,6514.32,76.9482
+System learning 10%,"Credit, 5% capital cost, 30-year contract",47,21.714,6373.41,75.9801
+System learning 10%,"Credit, 5% capital cost, 30-year contract",56,25.872,6260.86,75.2069
+System learning 10%,"Credit, 5% capital cost, 30-year contract",68,31.416,6139.79,74.3752
+System learning 10%,"Credit, 5% capital cost, 30-year contract",83,38.346,6019.32,73.5476
+System learning 10%,"Credit, 5% capital cost, 30-year contract",100,46.2,5910.09,72.7971
+System learning 10%,"Credit, 5% capital cost, 30-year contract",122,56.364,5796.99,72.0201
+System learning 10%,"Credit, 5% capital cost, 30-year contract",147,67.914,5694.1,71.3132
+System learning 10%,"Credit, 5% capital cost, 30-year contract",178,82.236,5591.54,70.6086
+System learning 10%,"Credit, 5% capital cost, 30-year contract",216,99.792,5490.87,69.917
+System learning 10%,"Credit, 5% capital cost, 30-year contract",262,121.044,5393.37,69.2472
+System learning 10%,"Credit, 5% capital cost, 30-year contract",317,146.454,5299.94,68.6053
+System learning 10%,"Credit, 5% capital cost, 30-year contract",385,177.87,5207.43,67.9698
+System learning 10%,"Credit, 5% capital cost, 30-year contract",466,215.292,5119.18,67.3635
+System learning 10%,"Credit, 5% capital cost, 30-year contract",565,261.03,5032.72,66.7695
+System learning 10%,"Credit, 5% capital cost, 30-year contract",684,316.008,4949.42,66.1972
+System learning 10%,"Credit, 5% capital cost, 30-year contract",829,382.998,4868.04,65.6381
+System learning 10%,"Credit, 5% capital cost, 30-year contract",1004,463.848,4789.31,65.0973
+System learning 10%,"Credit, 5% capital cost, 30-year contract",1217,562.254,4712.51,64.5696
+System learning 10%,"Credit, 5% capital cost, 30-year contract",1475,681.45,4637.97,64.0576
+System learning 10%,"Credit, 5% capital cost, 30-year contract",1787,825.594,4565.73,63.5613
+System learning 10%,"Credit, 5% capital cost, 30-year contract",2165,1000.23,4495.57,63.0793

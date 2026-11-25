@@ -1,0 +1,10 @@
+# Explicit structural pressure test; not an empirically calibrated weight or a new default.
+# The national annual build budgets, costs, timing, physical limits and solver settings are inherited unchanged.
+extends: national_demand.yaml
+model:
+  supply_paths:
+    capacity_allocation: national_level_growth_blend
+    # alpha * normalized reference-year level shares + (1-alpha) * normalized positive-growth shares.
+    # 1 = existing level method; 0 = existing growth method (all-zero growth falls back to level).
+    # 0.5 is an evenly weighted pressure test, not an estimated optimum or a physical transfer assumption.
+    capacity_allocation_level_weight: 0.5

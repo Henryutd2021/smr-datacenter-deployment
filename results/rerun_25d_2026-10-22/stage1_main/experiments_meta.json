@@ -1,0 +1,196 @@
+{
+ "status": "done",
+ "experiments": [
+  "null_table",
+  "basis_mid",
+  "value",
+  "value_substitute",
+  "carbon",
+  "value_carbon",
+  "frontier_platform_deploy",
+  "frontier_market_deploy",
+  "frontier_market_basis",
+  "frontier_policy",
+  "frontier_oat",
+  "frontier_oat_learning",
+  "frontier_components",
+  "frontier_manufacturing",
+  "frontier_windows",
+  "frontier_substitute_timing",
+  "anchor_platform",
+  "anchor_market",
+  "floor_absolute_platform"
+ ],
+ "n_runs": 298,
+ "n_resumed": 0,
+ "workers_requested": 22,
+ "workers": 22,
+ "solves_per_worker": 1,
+ "threads_per_worker": 1,
+ "physical_cores": 64,
+ "memory_gb_per_worker": 2.0,
+ "scenarios_path": "results/rerun_25d_2026-10-22/scenarios_stage1.yaml",
+ "scenarios_sha256": "65295d7fce0e6f1e7f5c905c60f2e3f413ebca4f0c46ead341f09d3e66882a6c",
+ "plan_sha256": "3a8f5b626fbbbe2410391d17051b151860ddbee192d95a3912d0d520e95d8785",
+ "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+ "git_dirty": false,
+ "git_dirty_paths": [],
+ "execution_identity_sha256": "33ddfe28ab4356cba8a79c7805431425869115286eab98fd7e899a5c5ac57136",
+ "resumed_from": null,
+ "wall_s": 1333.372525641229,
+ "n_done": 298,
+ "execution_identity_end_sha256": "33ddfe28ab4356cba8a79c7805431425869115286eab98fd7e899a5c5ac57136",
+ "execution_identity_unchanged": true,
+ "n_error": 0,
+ "n_worker_died": 0,
+ "worker_died": [],
+ "git_commit_end": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+ "n_distinct_models": {
+  "anchor_market": 1,
+  "anchor_platform": 2,
+  "basis_mid": 12,
+  "carbon": 4,
+  "floor_absolute_platform": 3,
+  "frontier_components": 11,
+  "frontier_manufacturing": 12,
+  "frontier_market_basis": 6,
+  "frontier_market_deploy": 6,
+  "frontier_oat": 74,
+  "frontier_oat_learning": 3,
+  "frontier_platform_deploy": 36,
+  "frontier_policy": 28,
+  "frontier_substitute_timing": 8,
+  "frontier_windows": 6,
+  "null_table": 48,
+  "value": 12,
+  "value_carbon": 6,
+  "value_substitute": 3
+ },
+ "duplicate_models": {
+  "09515be5da2aff0f": [
+   "frontier_policy-0012",
+   "frontier_substitute_timing-0009"
+  ],
+  "0ad748a4e57636b3": [
+   "null_table-0009",
+   "basis_mid-0006"
+  ],
+  "1a4190e6776fdf04": [
+   "frontier_platform_deploy-0003",
+   "frontier_policy-0001",
+   "frontier_oat-0000",
+   "frontier_oat_learning-0000",
+   "frontier_components-0000",
+   "frontier_manufacturing-0000",
+   "frontier_windows-0000",
+   "frontier_substitute_timing-0000",
+   "frontier_substitute_timing-0001",
+   "frontier_substitute_timing-0002"
+  ],
+  "1e3027ed21196e21": [
+   "value-0022",
+   "value_substitute-0003"
+  ],
+  "287381b7b2e9e470": [
+   "value-0012",
+   "value-0014",
+   "value_substitute-0001"
+  ],
+  "302e931cb2145612": [
+   "null_table-0033",
+   "basis_mid-0000",
+   "value-0010",
+   "value-0018",
+   "value_substitute-0000",
+   "value_substitute-0002"
+  ],
+  "3a773d9e216b40c9": [
+   "frontier_policy-0005",
+   "frontier_substitute_timing-0003"
+  ],
+  "3cf8fe4b7211877b": [
+   "frontier_market_deploy-0002",
+   "frontier_policy-0014",
+   "anchor_market-0000"
+  ],
+  "4541063317bfcd1d": [
+   "frontier_market_deploy-0003",
+   "frontier_market_basis-0003",
+   "frontier_policy-0015"
+  ],
+  "4553d39e767d57f8": [
+   "frontier_platform_deploy-0031",
+   "frontier_policy-0008",
+   "frontier_oat-0037",
+   "frontier_manufacturing-0006",
+   "frontier_windows-0003",
+   "frontier_substitute_timing-0006",
+   "frontier_substitute_timing-0007",
+   "frontier_substitute_timing-0008"
+  ],
+  "76a0a90215db0c5e": [
+   "null_table-0037",
+   "basis_mid-0001",
+   "carbon-0002",
+   "value_carbon-0002"
+  ],
+  "7db0b6188133d55e": [
+   "frontier_platform_deploy-0015",
+   "frontier_components-0009"
+  ],
+  "94777f933d3fc439": [
+   "frontier_platform_deploy-0002",
+   "frontier_policy-0000",
+   "anchor_platform-0000"
+  ],
+  "962fec5d44eaafaf": [
+   "null_table-0013",
+   "basis_mid-0007"
+  ],
+  "a0909e5de6cd884b": [
+   "value-0013",
+   "value-0015"
+  ],
+  "ab54ef4798ada373": [
+   "value-0002",
+   "value-0004",
+   "value-0006"
+  ],
+  "b05c97ac2121e83b": [
+   "frontier_platform_deploy-0030",
+   "frontier_policy-0007",
+   "anchor_platform-0001"
+  ],
+  "b770e6ef3cb919b1": [
+   "value-0001",
+   "value-0009",
+   "value-0017"
+  ],
+  "c38edbc4bc23bc09": [
+   "value-0003",
+   "value-0005",
+   "value-0007"
+  ],
+  "d0686df0068660e4": [
+   "value-0011",
+   "value-0019"
+  ],
+  "d4e910746f84395f": [
+   "frontier_oat_learning-0002",
+   "frontier_components-0010"
+  ],
+  "dfc137a9c7a4c444": [
+   "frontier_market_deploy-0001",
+   "frontier_market_basis-0000"
+  ],
+  "e60d349269d5b074": [
+   "value-0000",
+   "value-0008",
+   "value-0016"
+  ],
+  "f54006d85a0ed890": [
+   "null_table-0029",
+   "carbon-0000"
+  ]
+ }
+}

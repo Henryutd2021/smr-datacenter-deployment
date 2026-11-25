@@ -1,0 +1,1566 @@
+{
+  "batches": [
+    "results/rerun_25d_2026-10-22/views/main",
+    "results/rerun_25d_2026-10-22/views/fixed_manufacturing"
+  ],
+  "scanned": 162,
+  "completed": 162,
+  "errors": [],
+  "invalid_inputs": [],
+  "criterion_disagreements": [],
+  "interpretation": {
+    "purpose": "Conditional descriptive postprocessing of saved deployment plans; no optimization or new constraints.",
+    "whole_plan": "Only optimal or time_limit with finite objective, no top-level/solver failed_year, no unresolved flag, complete unique cohort years, valid integer plant rows, and reconciled module totals. Otherwise derived metrics are null and annual rows are absent. Empty plants with complete zero cohorts is a legitimate zero-deployment plan.",
+    "time_limits": "A whole incumbent can be evaluated; time_limit does not certify optimality. Original time_limit_hit is retained because auxiliary stages can time out even when main status is optimal.",
+    "criterion": "After the saved support sunset, every year in a consecutive configured-length window must have ordered modules >= configured line minus 1e-9 and cohort NPV >= -1 USD with a separate 0.00001 USD absolute floating-point comparison allowance. Scan every possible window. Five-year total NPV is not a substitute for every year's viability. The configured length is usually five, not hard-coded.",
+    "cohort_aggregation": "Cohort NPV is the full-lifetime NPV of all plants ordered within the same year, in the saved model PV convention and base year; it includes tail/merchant value and permits cross-subsidy within that annual cohort. It is not calendar-year operating profit or proof of each plant's viability.",
+    "finite_observation": "Passing one full window does not prove indefinite commercialization. Report the remaining observed order years after its end, subsequent failing years and first failure. Continued-through-horizon is null if no remaining years exist. Fewer than another full window provides only that shorter follow-up, and nothing is extrapolated beyond the order horizon.",
+    "support_sunset": "Use summary.sunset_year: the last scheduled supported order year within the modeled horizon, not the last actual supported order or aid payment. Null means no supported order years in that horizon. configured_public_support_sunset_year is retained separately and governs L3, not every lens.",
+    "general_policy_delta": "Keep saved carbon/mandated-premium flags and the config WTP uplift Delta. These conditions are retained by this diagnostic; passing is not evidence of viability after removing them. Saved policy uplift is demand-volume weighted, not weighted by signed contracts. No L0 handoff counterfactual is computed.",
+    "funding": "Original peak_deficit_usd is a nonpositive minimum of cumulative full-lifetime undiscounted annual cash in 2024 USD. Positive peak_funding_need_usd is its negation. Tail and merchant cash remain at their payment years; future cash is not moved forward. Operating-year y cash is paid in y+1. This is not discounted support or a financing constraint.",
+    "l3_funding": "For public_min_support, flexible L3 support PV has no explicit payment schedule/injection in the cash ledger. The reported funding need is before those flexible support payments; ordinary ITC/grant/PTC cash, where applicable, is already in the ledger. Guarantees affect discounting, not a debt cash-flow schedule.",
+    "shortfall": "post_sunset_negative_cohort_years counts NPV < -1 USD minus the 0.00001 USD comparison allowance; raw NPV values are never rounded or changed. post_sunset_cohort_shortfall_usd sums max(0,-NPV) across all post-sunset years, retaining sub-dollar amounts. These are descriptive cohort PVs, not timed financing payments.",
+    "comparison": "Recomputed order-only criterion, first passing window, and longest streak are compared individually with original summary fields. Missing original comparison fields yield null, disagreements remain visible and do not erase an otherwise valid plan.",
+    "missing_values": "CSV empty cells mean unavailable/not applicable, never inferred zero. Invalid complete-plan claims are labeled invalid_input; non-run aggregate summaries are labeled not_run_summary.",
+    "frontier": "These are outcomes of individual saved paths. No monotonicity in Delta, binary frontier, threshold minimality, or post-handoff survival is inferred."
+  },
+  "sources": [
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0000",
+      "input_sha256": {
+        "summary.json": "6c0ea5b11640b854e860fd05b2667a0f9d9007c8185754c56aa73360ee5ce243",
+        "config.yaml": "523d001582869c038b01e5df29d1940b4f744144b03f767ac6a5a1c2fbec12ae",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0001",
+      "input_sha256": {
+        "summary.json": "02a42d2e8c943b4571c0e09a3a5fdedf8763493754769c059ac69861243430a1",
+        "config.yaml": "f57da31cbef72e561ed0a1850ed9f615ba394e098e9c7d8c3c23279d7b057917",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0002",
+      "input_sha256": {
+        "summary.json": "b5632d9124228bf3c0c136ec7004657beafcf2a643fd1a66026fe43031156729",
+        "config.yaml": "d0200f305ef6e7646cb64cda36bf968a3d8c95f4c84be82cbad3a9169e432d4a",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0003",
+      "input_sha256": {
+        "summary.json": "76e3f9fd949395d3079ff4951223be81598a4dbfaf51231a20451115ee458b6e",
+        "config.yaml": "06c334ab523f7c3708ed2553018b4b6877d0cd369c106dd674354b8c12a7d6de",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0004",
+      "input_sha256": {
+        "summary.json": "bb643838e7f280f96be3f95cce78e6ca4570b70c8b02970c9e2b4eac8c2da7a0",
+        "config.yaml": "b919a905fb5251ae18382d40aff6c7a6dd855820d643f10b491e954efb1af876",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0005",
+      "input_sha256": {
+        "summary.json": "02454474e73a6bf9779b28a620b52424141a1030ad380c3619e22c2bc7e9f11b",
+        "config.yaml": "16fd24a6abba7a24540f7e6d3730f378f5e8681f3c348a9f4e1af25bda58f892",
+        "plants.csv": "76665dab664beafd98b3d02e3ded0a6f940db90b14ffed03e7dabf0f6027e957",
+        "cohorts.csv": "fd3b36bd998b3cdf68820c222b17ecedb3d9fbc1024db083e816063f9c47c7e6"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0006",
+      "input_sha256": {
+        "summary.json": "1775e4b97804bc6e8b333091a39e6b050d0611ad2710ccff5be2676a2d9b2755",
+        "config.yaml": "6c95c9d0143ae130052846827f479b37197cbf1fe69366689210a5e6bbb8d767",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0007",
+      "input_sha256": {
+        "summary.json": "19ecf40d8e0ddc7cb08e89f2ef9890b5a89b9f26dc9d48acfce360d0e40ab413",
+        "config.yaml": "5e00963781c8932f7fd99c42f924bedc71c99e46d3722ff9ad9d6c469be9054b",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0008",
+      "input_sha256": {
+        "summary.json": "89dea88e9b1eaed40116276bd44ba7ad9ec37ef71b1f23a716fe1e8633adf77f",
+        "config.yaml": "6c945426481637ee3be77b2b1bb2143719eaea47e6e599d0614382640f8e495b",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0009",
+      "input_sha256": {
+        "summary.json": "9e88a4ab304443d966415c7cf427001eed8312861d67c2f5a4639ebebf70bbbc",
+        "config.yaml": "dfd84f0931250ce4e8d21c8c80da22b1a01a2cb067391e63f2031ea8bf11849b",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0010",
+      "input_sha256": {
+        "summary.json": "ad84ddbd7ae3a5ea38b0cceb4cf8f75a04226966046e032a27aa53f1045b2f13",
+        "config.yaml": "998046ce2d598856509c26b0b85ee03018ab7a47e44068bd2988c88e1ed14b41",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/basis_mid-0011",
+      "input_sha256": {
+        "summary.json": "b37b69231859bbba06246401021b120628e5bae1c70a790accb28c8ad128f4f3",
+        "config.yaml": "3e671eef4b26c8a7f18858743107444eae388c08f28e34ded43d1a6d7c0c5c12",
+        "plants.csv": "913a8a9fe5d3b2b5afa0a5174537832018dcae5afbb7c7d96d48d5d8d8f0d99b",
+        "cohorts.csv": "774792ed082168fec4a39df6bfa0aeb90da4b58dd3afc8a586d20ae63853ebfa"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/carbon-0000",
+      "input_sha256": {
+        "summary.json": "40178f6e563982b1d315dd9a436b6bbca7f7d260267373a1b21b19e1ba2374f3",
+        "config.yaml": "9cc61a8b909394d53a93fe124b703e9b6ee2d63284b292ccdc6d41c35d130a53",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/carbon-0001",
+      "input_sha256": {
+        "summary.json": "9bfd347c30ca1d36329aadac07d012aa913f56779b16dfa65d87ce2d106388b9",
+        "config.yaml": "5fcc66fe64b34559f4f876a7a1c844908782992d2c537f5be905911d5d11dbfe",
+        "plants.csv": "16afc8f7bfac95531f53a70d8e4e10e03e99ae68041800f62abe0372e7533e09",
+        "cohorts.csv": "208f87baf3bc6f52822b381d63a56416d858fbae6e7f7a2326312a408be74c7f"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/carbon-0002",
+      "input_sha256": {
+        "summary.json": "5f44fa048d4b0798cf34b47b6498e454d1e760fe24874fe7645cd46a8e813a36",
+        "config.yaml": "f57da31cbef72e561ed0a1850ed9f615ba394e098e9c7d8c3c23279d7b057917",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/carbon-0003",
+      "input_sha256": {
+        "summary.json": "c3679bf18ebe14ce9823c9ba4dc7ca2480d2bbafa68a14ce6b8830d41aa663ab",
+        "config.yaml": "1d5c518658f52467361eeb89e52d38682d69aa0721a032ad9e212b1696ae2906",
+        "plants.csv": "298c435dc53db0289fe0621dc6286b9d8c3ff99cfee4413e32a025a84b34c6e0",
+        "cohorts.csv": "8f1011265f48628d7f3f19e1cafe589731097eecd35f9262c804cdc242b9b8ef"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0000/threshold_plan",
+      "input_sha256": {
+        "summary.json": "1c83794fb4bb149d92278c6ad03c95debdbed03e928344c0f1ca58d3dcd74804",
+        "config.yaml": "b47a8f029dda51e733e71a5a40329ee8429164f0c2e2e6f1912dd0f03ccc9b84",
+        "plants.csv": "65c1b55227ca0866adbb232a7890c3850c662aaf8dd339920863668672409848",
+        "cohorts.csv": "593f886ddb0ce9668082c993f7b0fa3b90c536064f862a63197467f767d370ca"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0001/threshold_plan",
+      "input_sha256": {
+        "summary.json": "c7c47663fc4d41e2d35565ffeb3703ca8f1e04329ee3f950d5d9d368fe57d300",
+        "config.yaml": "99c424d3aa42421a1be10fe36715921ff0ab0a27e1988dd2d2c110962eda53a4",
+        "plants.csv": "2ba5232d16077b60e45f0507b63d0d465daea308960c44ca50e08d4f4c729a65",
+        "cohorts.csv": "593f886ddb0ce9668082c993f7b0fa3b90c536064f862a63197467f767d370ca"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0002/threshold_plan",
+      "input_sha256": {
+        "summary.json": "d1ea199aae1bb5bb4042c29d088e03f612ecb0c3abd6ddc7e458985e1f373514",
+        "config.yaml": "e1859ef761c77e38bc4faa0e05ab0f58b242782f2e74aed32b7c8d61e89b28fc",
+        "plants.csv": "f082ef1580c73cb24804e374f9974f3dcea6c9a16dad845495176072d83f166f",
+        "cohorts.csv": "3b75ae8d206e70b87e26a52244ace91238a1fd271ae5db4807a256120ada80b6"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0003/threshold_plan",
+      "input_sha256": {
+        "summary.json": "aa304169352e0a30350f8edc9c4be761c910bb466f586b7ca181f8ac9bcdb303",
+        "config.yaml": "184f83e3a83053df69f48fd27ad865359bffbad7694781da9d4c1e8584267ed8",
+        "plants.csv": "ec7b4b9c6d2a35b4d315e1162e037fd2e927eeae720da8ab6313e7f95610dbf6",
+        "cohorts.csv": "cc88cd4000529ec3424e90ccf21ffa9770456dc5c8ff4a2675e4afcfbab1c33e"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0004/threshold_plan",
+      "input_sha256": {
+        "summary.json": "f07f8871534553af3f8ada988d800b5d8da4decfadf4a327acf53845a95c3513",
+        "config.yaml": "431aa5ec0933f06b4d58c6576d915b2c4c3dfc900d9f345a2614c23f309d9ac3",
+        "plants.csv": "f082ef1580c73cb24804e374f9974f3dcea6c9a16dad845495176072d83f166f",
+        "cohorts.csv": "3b75ae8d206e70b87e26a52244ace91238a1fd271ae5db4807a256120ada80b6"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0005/threshold_plan",
+      "input_sha256": {
+        "summary.json": "4246acf8aa6757c08282ac89366d06533e937ef3fd6ba2e8d7461c104db9a10e",
+        "config.yaml": "bea2c405137921aa1b9733f4d403d2ae71e5cea4e370a2a24b789db8d281b6bd",
+        "plants.csv": "f082ef1580c73cb24804e374f9974f3dcea6c9a16dad845495176072d83f166f",
+        "cohorts.csv": "19f54184c14ea5425dfea769b5344936d94cee3db04d3c556be526dbedbd011d"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0006/threshold_plan",
+      "input_sha256": {
+        "summary.json": "8d2ac0bf584884bd161a296d5567649ea739bb36ad33bbb32af7a6c4da075ecf",
+        "config.yaml": "604ffbd8c8969dc16406014605017401c47b55b9c5d1531abb7a98bc560e7132",
+        "plants.csv": "5f6553cede0a3d43578b8fb5b850f5b28ca8fd6d7bc4bab32898d55291189379",
+        "cohorts.csv": "866cdbbf28714e68be673a83dc22364706991644ecfadb8f55cdcfd374e21527"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0007/threshold_plan",
+      "input_sha256": {
+        "summary.json": "9de48bde8492180c12b8b71ff57b5aee443aaf06e707009098a687a925831b40",
+        "config.yaml": "438e4c799f669c3d8d3b827b3b8245cc9a3fd6baf902449064687b10a3f01650",
+        "plants.csv": "54448fbcb17a193b8ce4104c1c6a2ccc772fe0eff68b58fd424cb26692529b8f",
+        "cohorts.csv": "8aea4fb825d218ce1e714c4492ea0f47c8d9f8a114df7fd5b8d14bed79d258f8"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0008/threshold_plan",
+      "input_sha256": {
+        "summary.json": "bd8d6b1e989769e2c1544cd8e202a0ee43f3406500af41ab6e41f77f9279b0cd",
+        "config.yaml": "061cffc2335539490651523e24aa8279345b6257c0ea3ef35dd83efbe95943c5",
+        "plants.csv": "89e323973b60f096805f0c2101823aa76430534177de39e33d0aa5df1ba7d7f8",
+        "cohorts.csv": "8ac844591c6068ff979a6704b915b93b7a800729ecd36d250fa74c27a97699df"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0009/threshold_plan",
+      "input_sha256": {
+        "summary.json": "f2fbda1316e6b60aab7efc61263ccc3e0becd167355528e8190baad5f403e82f",
+        "config.yaml": "e9cf8ee56a2b256cca48ed300c19e0e5e95c3c0b56e166e482d434baa5c56267",
+        "plants.csv": "0356c40e3555062f11687a7ec2a251380e8c1b84d801d7a40ba03800178799b7",
+        "cohorts.csv": "f054cac00b56fff66aec08f6eca851e8fb32818449f73bbd1a931965c29ea67a"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0010/threshold_plan",
+      "input_sha256": {
+        "summary.json": "ece1adfc439b473ac2da0242da141e34d36cab1498a01a62be4a1931a8eb6b7b",
+        "config.yaml": "9389fea8c879cd62bdd67a151199c649c5c8ca3637a829ccac5a89c888f6199f",
+        "plants.csv": "ffb21ebd619446631a5c70a1bc21df953da19e57662b9bdaeeb5630676e1e35b",
+        "cohorts.csv": "8176ef9cbdb69a32fbf2ba244462738733e0f2890502850915c0553991d0a6e6"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_manufacturing-0011/threshold_plan",
+      "input_sha256": {
+        "summary.json": "350e61124718b884eb8797447280a28369027c19d5f7b09ecd1b2c0e49cc9723",
+        "config.yaml": "f8e9fd6fbba0e981dad9c5b656abddc5dc0a38b2e739e7cb5ea32798b3c934cc",
+        "plants.csv": "b4bdfe4cd336a970d489cdd6f461f0b59d195c5f267ae1259ddbdfe7560eba52",
+        "cohorts.csv": "2f5f21fa6a3c17b364eac45e01a5845fe96c5af1df5a253a691f47a28de022f4"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0000/threshold_plan",
+      "input_sha256": {
+        "summary.json": "f8b6d4f1b3c983076ac39eae5948f889a471a2679dbd10c041ae14dc81f99578",
+        "config.yaml": "45d394aa2379099abe9c72995fc3594ffe13c0bb365a0e080fe79ff996da86c4",
+        "plants.csv": "32fdb5d47306931f888c6653e6dc08f39d905e0f33710008489a7b25386e6a11",
+        "cohorts.csv": "b5988d798cff999191117dd07b1145191f7589ab876f7015d5c38fc02a2fc40a"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0001/threshold_plan",
+      "input_sha256": {
+        "summary.json": "2d7851b9ae7bb858dfb39bd4eca4e5b376c457029bdb54d4f32cffd1a3430718",
+        "config.yaml": "b47a8f029dda51e733e71a5a40329ee8429164f0c2e2e6f1912dd0f03ccc9b84",
+        "plants.csv": "65c1b55227ca0866adbb232a7890c3850c662aaf8dd339920863668672409848",
+        "cohorts.csv": "593f886ddb0ce9668082c993f7b0fa3b90c536064f862a63197467f767d370ca"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0002/threshold_plan",
+      "input_sha256": {
+        "summary.json": "1435d905b4f50591a71328c678789f2f9b161fa1acefc79974a1e4e828c3a62d",
+        "config.yaml": "41ae783d339ef0a4703c6e98e71020abc71764a3cdc891be38398ee5c84b9e94",
+        "plants.csv": "d82f31d05979968b006254b8c2a839bfc6ca4291f1eedaf9124084daf41e5ec4",
+        "cohorts.csv": "6f53f49add8ebea105d7e651ada609aa796a742106874082eee4a25f69842bfa"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0003/threshold_plan",
+      "input_sha256": {
+        "summary.json": "daf80a4d36ca12cd134fbfcdb415a7e221208d009d158f4547983ec86a27e3c1",
+        "config.yaml": "5ebf96f3c5a118711ac96d56e4a892579862fea74a2ace6630189f7ecd492fcd",
+        "plants.csv": "f082ef1580c73cb24804e374f9974f3dcea6c9a16dad845495176072d83f166f",
+        "cohorts.csv": "8e1fec4bb9c7a7f6857558df3a3de2817f384a9315c404603e1559d618eac4bc"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0004/threshold_plan",
+      "input_sha256": {
+        "summary.json": "aeeb84a471a71c0a46e839f135150114ef77c338fdfa67f5f7cb5ca3c8c08e58",
+        "config.yaml": "c50b577ab58c53a7f782e2a39c1f4c9f0fd11fc60e1b6c09f23e8eca6a706224",
+        "plants.csv": "7b0a02dde52c6fe7772c0f3e9be2f44ac616e45e54a9501c990d0bb34843b6fc",
+        "cohorts.csv": "bac869eeacbb631206b17da6d531c1b93f05a315410bf250e399cf19dfa6a5ae"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0005/threshold_plan",
+      "input_sha256": {
+        "summary.json": "fd518f2bdeba2c350d0cf324dede68a4c20163468bdad76ed38c03deb33b21c1",
+        "config.yaml": "7c5d2e510c1e74a770841e73a3a13e9ae2f0eaa7c07223c74f126fe4823ff7b8",
+        "plants.csv": "c2923c735115c5de3ec6c3b2afac19c1b09f015ac61d5a02b9aad740cec784cd",
+        "cohorts.csv": "40484142c7fd444fd695261258aad6b9c39bbd33c1e557123546145a9eee2fc6"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0006/threshold_plan",
+      "input_sha256": {
+        "summary.json": "4d0f749706238d709ea18b15129e669664c1f8b2caeadfc1cf31c4fb570e0c44",
+        "config.yaml": "f57468ace7104176ce741070ca5ab0837438074dd83e4c6be0ced1a758ab8930",
+        "plants.csv": "f082ef1580c73cb24804e374f9974f3dcea6c9a16dad845495176072d83f166f",
+        "cohorts.csv": "e9cce7d7dc365f0ec914d81e7e0a3753439241559f9d83817eeb5a8024936865"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0007/threshold_plan",
+      "input_sha256": {
+        "summary.json": "5865a1b21a4ba174dd8b9fe70a0c046490a1a474e8a9ab9a763dcfb23855dddc",
+        "config.yaml": "17a3c8bb1744e2916566ae6470c8f1f4c6d71418dc1af0a436e3f2b72b52cba1",
+        "plants.csv": "bee4a3d082f4d32c69e18404596dc72da514109675a4f49598e3b85ee9ab8751",
+        "cohorts.csv": "ec64594710b0cd9716c6f6c4863be4446bea9f41d09ba9ebc809cb4c50242bab"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0008/threshold_plan",
+      "input_sha256": {
+        "summary.json": "165cd96c61a4c8fc9aee41572e5270a5190baab506a50d8ad4ddfd27c0e138d4",
+        "config.yaml": "604ffbd8c8969dc16406014605017401c47b55b9c5d1531abb7a98bc560e7132",
+        "plants.csv": "5f6553cede0a3d43578b8fb5b850f5b28ca8fd6d7bc4bab32898d55291189379",
+        "cohorts.csv": "866cdbbf28714e68be673a83dc22364706991644ecfadb8f55cdcfd374e21527"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0009/threshold_plan",
+      "input_sha256": {
+        "summary.json": "653cb96b6afa1f12ed85ed748811a48ed61b93c8fde89425aea696d039772461",
+        "config.yaml": "42dc1c4cb5477f73ec1f51d72cd305b1da255c18d2e3a1341d5add0164929e77",
+        "plants.csv": "0343de83d5b9e0a07b8a5192d7490a08cdff2098637f4f70e689ef33bb28ded4",
+        "cohorts.csv": "ea49983a030445691e0e61b0f017856c597a9d542d578c19a51d743eb36f532b"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0010/threshold_plan",
+      "input_sha256": {
+        "summary.json": "fd719be0a953b97c9688a7249bf3aace83e529d8dc2eba2e40554dbf5ccbfbd2",
+        "config.yaml": "5954a45348b56edf363995de9fef5bd4725bd7b808de9ed70c96c4c1a2a7bce7",
+        "plants.csv": "bfe5ba6fcccc5383bcaa4fb66b443d7a32cef0a60c959a676a69ad4a68045658",
+        "cohorts.csv": "0a7707fc05984dacee4c12431155d90faf665334e12c9cf56cb35483a53b961d"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0011/threshold_plan",
+      "input_sha256": {
+        "summary.json": "b7a946723ed6caa56deb79f22b53d9145ad7c8f08d891b61902b4c2c3a9ee079",
+        "config.yaml": "a8f34170f14a27f059ede62e7922f2048f9138c910f10723870aa1fdc15e624f",
+        "plants.csv": "fd9919feb289ee84a77510cba39385f7599102b1fcd019c0f91a4f0638b9053a",
+        "cohorts.csv": "85f844282defe115ec8572e81ccd52d32d78455b4f900412b420e446e273cd65"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0012/threshold_plan",
+      "input_sha256": {
+        "summary.json": "068e8b216b99607eb4fbd1e9a649936a7fa403c0f1cf4abb957ed6a7607321ad",
+        "config.yaml": "47a3c816c6824297001c28cfd76599b7f026d2c3cf3384a716a1bb309a9219ba",
+        "plants.csv": "8a188790a2ed677558a668fbc632cd227b2dea1a07cb94ccb38eee104301b144",
+        "cohorts.csv": "74f7d9cdca705def75ac68ccc71485792341de79fcbdee7b0f20e0af6aecb71e"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0013/threshold_plan",
+      "input_sha256": {
+        "summary.json": "ea5ddf26c32f512477b8557d4beb4495fdbeb09298394a8eea1fcc3132f48b2c",
+        "config.yaml": "36b45d4dabd44282e81494ae22c73f1c27a7c5a29b83a0e3bbc05cdf4b2f40f8",
+        "plants.csv": "124159f4432fb9f5eb277b3b1ba8f45b9551d4f5e51e5aecea7909177050b2af",
+        "cohorts.csv": "72bf098e5177fa8ead09ecea0d83310e81ca2b067d927cd59be5e3f8dd7d6715"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0014/threshold_plan",
+      "input_sha256": {
+        "summary.json": "a6af60ec8ee47886c24dd6fb150de7d9842d211b2b7511e9433458b51f77145e",
+        "config.yaml": "486c104b6578c71e656d8670150e60679452fd3dc55732c074a1e4cbc5c01047",
+        "plants.csv": "b1cfaf6ee91069921409a18ce3bda5bb40d797785ea46c6127ead60754ca65dc",
+        "cohorts.csv": "72a36f97c91d79c9d3f1222dcde2fc568f343514d7e80e96f01c8681a105792f"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0015/threshold_plan",
+      "input_sha256": {
+        "summary.json": "bc4835a61ac382065c0a85f65a2b30870ef519651fff28ae540eea8f726525ac",
+        "config.yaml": "97f602b29479a137ebdf89fb6cbbbd5c72d97a81bb844eaaf484ce2a75383718",
+        "plants.csv": "df99d4767aa8736eb011eedfdec5597fae92da677e93abaa1ae3ecfcaddc2a1f",
+        "cohorts.csv": "4859dfcadc1d7d06ef64e700d9c23910591808b5315fcd5ea55778df6e01538e"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0016/threshold_plan",
+      "input_sha256": {
+        "summary.json": "4c7c383a2d9a74aa9312d3aa9408f6d17911bf865045c8722dea2c96097c7761",
+        "config.yaml": "ed4015be524e3b35757d4425c4051831c5f756b38b432ab41a13ab4269042182",
+        "plants.csv": "1ef0dd67244c42218f0e2a7efee60fee67716a0735650537ccaf55cf81162685",
+        "cohorts.csv": "98f0c773f32eedeb4692675bf1933fef937b8d87b8468be1b37289e3a7471201"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0017/threshold_plan",
+      "input_sha256": {
+        "summary.json": "91dcded40f48c1154225774e59a9895c94689ab5d569b4e1990acedb3c166a3d",
+        "config.yaml": "ccdcb81e23533b43ff980b58bdbdd603543c1c701d625768db77399fead2fb43",
+        "plants.csv": "7ac65892ffe1077a7940ded829938bc80e3fbcf968e7601e0847c271b6599305",
+        "cohorts.csv": "3ae682b020eb8c6f0809f3e5422bdfcc4f567d6c578d85104defb29fd7849442"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0018/threshold_plan",
+      "input_sha256": {
+        "summary.json": "9681b45b957589d420e091ed5456dd5ad4b59f6cedfd10f5f316c740b6561d9a",
+        "config.yaml": "e67296d2b1e3996d31407af1ca8a19983321571843ead264da514cbeca4b7d5e",
+        "plants.csv": "d6e58064ff27a29fe21a180d88c6f59c5aaf018e9746f1ce48dc6389c9cb4897",
+        "cohorts.csv": "585fc58a8e7de590b82780482398aaea3b51db7911d729d8ea22355e8599f45b"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0019/threshold_plan",
+      "input_sha256": {
+        "summary.json": "c7df912b24b4b755080981260b6d830c36cb5098e948f7e410dd993458da5b72",
+        "config.yaml": "39465fc82f41e57bcdf255817bd3afef28d19f5000d076c4ff43eec8963e0ca3",
+        "plants.csv": "ad52c2c31fd9c818f0a4d13d8e635416eda70fcf38044919b7410d6a6797c1e3",
+        "cohorts.csv": "9986f0c687afd053911cd28fe82188da783219ffd5e958b78644281b6d0991ff"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0020/threshold_plan",
+      "input_sha256": {
+        "summary.json": "40d56ac29582d750f01483396cc55dd2dbba1b60689a5daf87781625d270ca12",
+        "config.yaml": "1613584998e043bb5bd8515aa78b8fb3fe4974dc9318a2bac2f94405ba20d7af",
+        "plants.csv": "13f0fe0161d1439d12a206e68bdc7dd7d55a36d8461f72f5b6e5cc6d057c7a13",
+        "cohorts.csv": "1a3452776642a7389da3d3543e22aea2531c10ecfc21e359b880888dfb6c3a68"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0021/threshold_plan",
+      "input_sha256": {
+        "summary.json": "ce67a862b4903ec1ae54bcbccd3d87abeaabd1cf52b645c30c88678c6a9d7db0",
+        "config.yaml": "612ae2787e888c255c138b943f5c1905c785e12a8eeef94f0eabda9c14b173fe",
+        "plants.csv": "a9f23c0e32f2d8cdfadae5dec3e6150a0ee8443434c06aac06766adf7437fc5b",
+        "cohorts.csv": "f68daa93f0f814f9f3400e161a77b1f798558a107b84b7527c02aa4195b3ac31"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0022/threshold_plan",
+      "input_sha256": {
+        "summary.json": "840980c9064dc8b23642f7efbdface37c890e972896239e3ffd34a59a71a7c80",
+        "config.yaml": "7931f618be4e1f781b8f1235bb9eb957f2961121c3ea7f42b3e4c4366727d0cd",
+        "plants.csv": "8482666690da0b09b83a2373a9dd8eaec76cb54b5935283369271389275c9758",
+        "cohorts.csv": "efbd6fc31559e70b34f585e9f4c8e33dbbdd550b2812638c166921300de7866d"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0023/threshold_plan",
+      "input_sha256": {
+        "summary.json": "d88bbb9382ce92ebea04538416487e45c93561d9fc9c8a7dd3ea82c68bee979c",
+        "config.yaml": "dd37ff8a7a83c25e552ad5d1176d6783c325939dd8bd678ea499d8a1831e8bbf",
+        "plants.csv": "dbbfe04b94470e3c63591aa738e8aa7d78c467f79c62356c68e9e0c1c9032781",
+        "cohorts.csv": "75d501b7b3c21233face17525dfa4367aa11ca0c5e8d3520ed90096cc38fa893"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0024/threshold_plan",
+      "input_sha256": {
+        "summary.json": "5226b81ef178534c4f0e0f0486388b3cd00bef85513ca2c8dd4b487920feff22",
+        "config.yaml": "4fdcb8a42c4994d8d74ba4edc47e5a7602ba43b53aab77786a8550a5bd604e8e",
+        "plants.csv": "c358d167dbee8ba2c139f8150b23b83da7d50a131b6d373e26e4f2a8a8266bb9",
+        "cohorts.csv": "ae4356728a82806d8f74b26661a754906ac24b05be24276f94129273e96269f1"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0025/threshold_plan",
+      "input_sha256": {
+        "summary.json": "e1b92ad08f5cb06cd8e7b03b0f144e08309e16eb4ead6b47150c9dbb2660f39c",
+        "config.yaml": "b3c8c801317b25a2b9e849990f6b8e0a568e4eadc0fc085c0574ce5e60c7e36b",
+        "plants.csv": "95234bab0c98e4c85e5f5caabb39f9888ac4baf6ef77cf23474adb55a8b6db3e",
+        "cohorts.csv": "00f6a70d7808e00c94aa86547b1624957249482da2c706a81e9d71a408b66b46"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0026/threshold_plan",
+      "input_sha256": {
+        "summary.json": "ff9f468d3ce7afd01a97e51f0a0b659d8fbe5fc16bd780202b5410998c97e710",
+        "config.yaml": "c77cb69d2c3983958da3f80c08491b1b3af581b2668118d550658babeb5c2427",
+        "plants.csv": "b94989c29c52dac9a24e7ad5bcc673c53d5f05c800050b5627d175c1bc81f904",
+        "cohorts.csv": "2fa7d98d525f0b738b7807cc9b703e5d7e994de673835936f51e6697c67fbf88"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/frontier_policy-0027/threshold_plan",
+      "input_sha256": {
+        "summary.json": "a7710e59295d5d67f5ccdaed7e630b74b75ae37ec00b02dc98bc27687d82865d",
+        "config.yaml": "b3f73a75def9c323510ca7b0915d6f24251bb72df574a960551f32fa262f63f6",
+        "plants.csv": "b5460602970298a3be3ab63ace7e11f143fe5e490f106fcfe004f4cc3720f651",
+        "cohorts.csv": "9a460822b1585cd87e99e81e69650738cd1ee575add0470d805092eedc46d0b5"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0000",
+      "input_sha256": {
+        "summary.json": "d8fb7724b9af0e8a976998269541f06eb7f78cf4f7af160332dc078a4b20334f",
+        "config.yaml": "290fd227a6af7db0eadcc4dc44049301d5c66893cbc8c0fb10522f6e8f2192e3",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0001",
+      "input_sha256": {
+        "summary.json": "c0c7cf702dd0b089c7171b5c500215297346b040bdb74db35b1b422c7d238f6d",
+        "config.yaml": "42611cf7793aeffa930717e894828781b4694363b5c12c1d05a80d4c41e74736",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0002",
+      "input_sha256": {
+        "summary.json": "c2b437a27494042c71833d46fbc10b1552e0a18375757176b2b41ae1f878a8d2",
+        "config.yaml": "5967c1dd1fa07edf3336c8a5c6642e34bfe8e9e3ea076c201559c05440e075bd",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0003",
+      "input_sha256": {
+        "summary.json": "8098f3982b5f65c3cb22a644b5916568e423ea8bdc181c38a7fad38689296f36",
+        "config.yaml": "b917c84f25b76ac323264baa3da442e65fef01203fbadd620df9726edd2fe557",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0004",
+      "input_sha256": {
+        "summary.json": "76faada7dda909507d246312aa589847ea4c73a9c48ffd81ca27791cdfd4abef",
+        "config.yaml": "fedb6ff82149088b7bb1a713391c88cdd0f99571acbf728628e2f79434b35137",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0005",
+      "input_sha256": {
+        "summary.json": "f700e6da3bc2d1ac4487774cb10d625dfc693590da057f973cfd10dd8663cd4d",
+        "config.yaml": "ea169b8b2f240a17828173b5424b9c9f0f79268b425e76522fd533c35c1fcb26",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0006",
+      "input_sha256": {
+        "summary.json": "c9d131d4708f4e878b12d297262c9e0c0a4e887109613a4b41203a2c26c54143",
+        "config.yaml": "d188ab11526a59fb903f934ea47d96264f4eddc6fe5bf51538b24f55024c68e6",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0007",
+      "input_sha256": {
+        "summary.json": "ab00c3ea14cb37cab57fbde7ec3b60ffcfaafc8e5c688918f1248ba1842ff877",
+        "config.yaml": "a8db96c3f6c4ec2f6e3d89724afd2cc2453c5632b8b54e73f04d9c925d97af2e",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0008",
+      "input_sha256": {
+        "summary.json": "8860503161e250ed4854cf395961f9df3599a83445c034e7236748418f7d9609",
+        "config.yaml": "cb13b42ce46618422caa21bd5158f13c620a1071c5142b010a6395031c654f3d",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0009",
+      "input_sha256": {
+        "summary.json": "2cbd4d0dbfdde174c49c550c9a15e7ec58de2e8a9e7b38fac9ba3fb300044e03",
+        "config.yaml": "6c95c9d0143ae130052846827f479b37197cbf1fe69366689210a5e6bbb8d767",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0010",
+      "input_sha256": {
+        "summary.json": "1066a65044c752745d9b162c962c010247ff9d792a3e0d33e628521946d255e6",
+        "config.yaml": "c6deac306a383cf7cb485fa1237d507e33e35ee60607addc702006363ac625d5",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0011",
+      "input_sha256": {
+        "summary.json": "fc7fc112abc3673805644b840f93aab7b171dfbd7d31ab01eb8e54e6b5b220c2",
+        "config.yaml": "1fda9dcaa0eb1d139c5112d46a4f4cc4ff05aa4287f5001a26bfd3b70b6c81ed",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0012",
+      "input_sha256": {
+        "summary.json": "3d19a67f44574d8315935e6b67d9f1050d1c7a351b156318747db42cda3a5e0f",
+        "config.yaml": "a9af7d0d40293f58359473600f39cb56b6bbc28fbdf356f9a6ebf9e36b4d59d8",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0013",
+      "input_sha256": {
+        "summary.json": "07be7b58f8328e4bbf196b29baf21470b9099c05a595791cb6e02870e9f34e83",
+        "config.yaml": "5e00963781c8932f7fd99c42f924bedc71c99e46d3722ff9ad9d6c469be9054b",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0014",
+      "input_sha256": {
+        "summary.json": "fbad1fe9d5e81f9d784896ef8bda32565348242418ff95b0bcce2b22ac82d906",
+        "config.yaml": "c47a09b79ba4cdff680b9041dba01e4ff5d560bd0babfe1e0d1c67919c4a3d9d",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0015",
+      "input_sha256": {
+        "summary.json": "0f0e21879c5d0cac503e546bc9442fa22e69bb79b907ddd998d0d2c37e402026",
+        "config.yaml": "751d804233984c75c0f5e3dd838b94761acab9be6f8a9a2b8fbe27a316e7fba4",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0016",
+      "input_sha256": {
+        "summary.json": "7ab8b6ac7f584691e2e7a502bef4e2122acc78843496c16ce9db7c6b5e43cc65",
+        "config.yaml": "16695c188b49bc4c9ef3d11ce4342c4ec48e0da9f55abf3ac7d995f40706683b",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0017",
+      "input_sha256": {
+        "summary.json": "5de4c9458bdc1462403d3ee39256042edffcb807b3c98f3efa4e9cf6abd1fa40",
+        "config.yaml": "ad932245281d472b12a91c7186e23fd5f7657e930f92e08b9c3d102845af2d81",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0018",
+      "input_sha256": {
+        "summary.json": "807caddac30b31db725525dbc38f4fa89dc2eecc1fe045efb41e665c3984e719",
+        "config.yaml": "0f3917a14a2fc77a987808f9b9e36b0797f7a2ef9ef5030af433f7e7a9fe270c",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0019",
+      "input_sha256": {
+        "summary.json": "587e196153a262ee13ff57feffb9dde35283807072c0637d8bc1313f64a28fa4",
+        "config.yaml": "cbf8e83338a84ce44fa63e2522b92f49bf8ff3909ce9aee6ef65b187e6572853",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0020",
+      "input_sha256": {
+        "summary.json": "5160bc72517fa2f17fd56464a96c6902063a0ef077d2ad82a81e44b59fc1eb95",
+        "config.yaml": "d44eca75430326dafa7e62f9de9f8ad07f1f1c31d86cde5d007b9f0d895d7388",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0021",
+      "input_sha256": {
+        "summary.json": "43cf944922d5e4483c7bfb3f8b737c339c94ec705f6c34c2269f7a7edb4a8b01",
+        "config.yaml": "a22200dbf4da213fe6b6e22625e993b741c0494092ccd4c6f2fb0269c09c5cae",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0022",
+      "input_sha256": {
+        "summary.json": "b5d523f10288677e3f72e9d59efe3bd6705045adf82c64a85b1765f55d6f3563",
+        "config.yaml": "bd258777bbe872919ffc814a15c5fc289aa6873c455ef2c094343afd1da083c0",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0023",
+      "input_sha256": {
+        "summary.json": "c149bd17d4ace50b57ab7b99bd9420b0af2bfda7d054209a3111ae723866ac84",
+        "config.yaml": "88a9e41529086bdf8a6406bcfebba1b5352047afb4b5773059fbb517d9a9ff77",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0024",
+      "input_sha256": {
+        "summary.json": "4adc89d5097730da235798956e731f7fcd489ff1b98751bcd7f97dd720ae8e71",
+        "config.yaml": "3aba6215b5d16b126b418f4307df7d790629747526c412c89f8e6175251865b5",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0025",
+      "input_sha256": {
+        "summary.json": "bd1c1e04dc28492d1714747f6b2f7febd6c32d1e4ee21fd72ad8338779da52c4",
+        "config.yaml": "569ded68f5b47d41257f76f24e94d6f46886b4c7912be4e887f0e39452f2eba2",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0026",
+      "input_sha256": {
+        "summary.json": "96415c9263e5780727dadd386767649f3d83d02bd4082a985ef1227d33914824",
+        "config.yaml": "54001c4103b09a9143c2ba8b952773a234105d67ed9b3a70d80a8849bf5f8aea",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0027",
+      "input_sha256": {
+        "summary.json": "65fe20839e817ca456cb8345e3dfba193ad585e1265bcaf2cad4f8ceb3b24204",
+        "config.yaml": "7d431b581e30797512b530be232417d44591958a3ddf994c447502a1a7e2a949",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0028",
+      "input_sha256": {
+        "summary.json": "8e411ca84a824e041bd7c9992817da8a8023710d90031ed4dfd7f6084ee7780f",
+        "config.yaml": "675b334e9e5e7b4c8e8cd201b3d40cdf6468e992aee61ca78cfd2a162a660bab",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0029",
+      "input_sha256": {
+        "summary.json": "f075d8ecca51bf9db9d37ca8a23c1f7405001603f018fb468e4f3887b3e64c26",
+        "config.yaml": "9cc61a8b909394d53a93fe124b703e9b6ee2d63284b292ccdc6d41c35d130a53",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0030",
+      "input_sha256": {
+        "summary.json": "a10258a51429671c0b9cf6da0bda7de4953ac0522691b4e6eac58df1d1dc287a",
+        "config.yaml": "747b26a656a97d9814624f29c9f62f8f6d32d6f7d11c9bfde4f0e0d2754f4eb3",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0031",
+      "input_sha256": {
+        "summary.json": "a979e256df1d693abdd60aa2ffddfa2109067f4f656cb4110d3889ef4670242f",
+        "config.yaml": "f49b3d3a930d8ac8c13860e03be7beb0ebb2a0681583ae033c5bd0a408b6586e",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0032",
+      "input_sha256": {
+        "summary.json": "875018eb099471ae8fd4089a815c122f3ec1734f4711a31008d20ce43f0c5534",
+        "config.yaml": "6fa74bc0c5cee7aba1cb157fbd67e6633d3eadc3b7dd2a7b2ba03ebfdd93ca63",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0033",
+      "input_sha256": {
+        "summary.json": "70ad40f6bdf04764976602580ed6c069d172f4c2b906bc42ca790a67ea18756a",
+        "config.yaml": "523d001582869c038b01e5df29d1940b4f744144b03f767ac6a5a1c2fbec12ae",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0034",
+      "input_sha256": {
+        "summary.json": "8f97e73674f628f05b75aff80340cc44ef0501a81b154d9c9344a74aa13e466c",
+        "config.yaml": "8078e8feeef7a5d6a7007d6bb816dc27d33cabc258717013aadcfaf44d6655c2",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0035",
+      "input_sha256": {
+        "summary.json": "25900884efa5835aeb4de5a8199b7c9cc9f99fac3e69da40064c69e98cf2da95",
+        "config.yaml": "83b08c9a566b94e17932bb13a5404992f2352c60450133d9f8d28c07830c8652",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0036",
+      "input_sha256": {
+        "summary.json": "50697c024aa8db7b713ddf0ac878ca3076e9d0a60499e1bb760c6925a2a00c5c",
+        "config.yaml": "18db8d13de2c114bbc7b6ffe9298f53b4acfcbce690e610852965ff993307f28",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0037",
+      "input_sha256": {
+        "summary.json": "324b210deecd03e0358444ab95d9856e44a2548ecb056597d639f1edba5e0667",
+        "config.yaml": "f57da31cbef72e561ed0a1850ed9f615ba394e098e9c7d8c3c23279d7b057917",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0038",
+      "input_sha256": {
+        "summary.json": "2880eeac54a6dbab1bc382c6f97f0aa06cc7fb73eb3dafffe30042ae5b6aeabe",
+        "config.yaml": "835501f8a5b7ea5ea10da755d5890cd31bb516489a0a8f076df9d54457b9e04f",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0039",
+      "input_sha256": {
+        "summary.json": "c485aa8446692261b4b3696e7c1d01b57ef029e23e756b0b81933a7631ec087c",
+        "config.yaml": "a337b153577ae5d0e3907c516a8af04ae6893efdc25daf3185cfec1ca730903c",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0040",
+      "input_sha256": {
+        "summary.json": "f17b3a201a30f7d8527002d28d8d22b6b669dab5c6acd86bd3f87b17c5ff12f8",
+        "config.yaml": "4fb1cb090e899f2425178ff77d0afa250e6430867cd4b8c8307814bf65690f5c",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0041",
+      "input_sha256": {
+        "summary.json": "8e8d72da22ce2ec03479c4b3967c849a4aa7c0e318f55d16d0431762fa6f5bc3",
+        "config.yaml": "2234418bb198673bb094855858298e61c6703a4ea3ef4fe175aac9bde3d0344f",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0042",
+      "input_sha256": {
+        "summary.json": "2012ec94a485ce8c62faada9ace9d07d8e397f4e4ce4697f9f31ae1ade89b8e7",
+        "config.yaml": "18b15adf828c50dd648fa2faa7689409bd5e07e82798370e7c55c56287fae64b",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0043",
+      "input_sha256": {
+        "summary.json": "f1d8cbd0bc09b3eb1ee141eb6f69bba18d326c188f558e7b5e87b7ec891c2c1d",
+        "config.yaml": "ca7dd26ddb729bcb2147e2518cdb4fd8ac40cfc030c3149cdbda43d4b109bae1",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0044",
+      "input_sha256": {
+        "summary.json": "6bafccd5ca41557f92d87c92cb85e7a68f6c79bc752dd474317dba6715afc570",
+        "config.yaml": "90d46dff4bbd8b38e125c59a947b364ebc62c0db2dae7e069ea3047b713c6295",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0045",
+      "input_sha256": {
+        "summary.json": "12ec380ae6f05fca83542707dcaec3bc31916ca7042ea83572653c961aa35ba5",
+        "config.yaml": "7b435aeae022e00cb73a35952bb1103c8ab25e8d10467f6e54c6b61731cdd171",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0046",
+      "input_sha256": {
+        "summary.json": "659f12050c45bd64c206089b28ea56bb705cafab22c5987f3102c0aaee0cf7f5",
+        "config.yaml": "e7d35e9dd39aa41f4f2cad24d5b4f4d3829bbe54d3823d7363be2a733de2ca2a",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0047",
+      "input_sha256": {
+        "summary.json": "c87ba2e959c3bd26239217b2eb12c179824a1d2a4ecaea74005bcf3e46c11bd5",
+        "config.yaml": "70c29652e01180640bbffc5e6f8647bed32ff186a70a473c8d316b1054c313d4",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0000",
+      "input_sha256": {
+        "summary.json": "e00e7cd27a310a79c91eb66a1437246e9783266d88fb8a533476c334f8e91e5f",
+        "config.yaml": "8bd8814ecaad1dab8bc489e3210a7bf66c6a9d18046429294f2bf73d5ff2df7c",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0001",
+      "input_sha256": {
+        "summary.json": "b5ceda68848302621e4fcc3c75c536090127b3cb4c927c293eab577b41960f56",
+        "config.yaml": "f12f814a5567d5b159494bea6ae03ebbdb353b0574eb47b98f843c8eafc63f4b",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0002",
+      "input_sha256": {
+        "summary.json": "88d7e203c3791ff263afad57f5a2083be7a0f2f70fa396a5b709761c96e346a1",
+        "config.yaml": "dd70fe64e5ee726f1a3f687ec9dbd95c7519c96bf9f13146f5f5c36a1db34780",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0003",
+      "input_sha256": {
+        "summary.json": "5a6f0f57f38e58c9077517758e4f0c4b7324388cd2da23d86282c5622d7f9e45",
+        "config.yaml": "c479b89bd78682da9b3955a2e8c5ffbe86c675b3e1c6681c10336a5f683bf3d4",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0004",
+      "input_sha256": {
+        "summary.json": "2abd4750493cdd13f59f63701c21338657749cebd60512e2736551422df3b80e",
+        "config.yaml": "6a3a4454e96a59fc114f2f4fc141d1aaa21b5e7a977a4dab57a8caf6479264fc",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0005",
+      "input_sha256": {
+        "summary.json": "9d808d202c47113d56ca076fea823c86bc44b9e9122deb45659282ff15180e80",
+        "config.yaml": "0fa3658f961a5334ee3033af00f88fe161cc1ec6a7797f16f98ffba9bd15ba8c",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0006",
+      "input_sha256": {
+        "summary.json": "e1c6c01d52a1c1a51507004c788944cd3c1267945770f8dbc79bbf354f2b10df",
+        "config.yaml": "567e91f8b7cf1c20113efcaef685dc155c6c0ee5354e4c9e9351d4da5e5729e6",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0007",
+      "input_sha256": {
+        "summary.json": "590c9afb6632b1390e334bd224cd8fc4be5d81fb7396f13d9aa6448e04c54f78",
+        "config.yaml": "6ebe55d70b93753b227773916f76c2a136fde7c39cf928a5065a2235bae791cc",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0008",
+      "input_sha256": {
+        "summary.json": "b44b76660ec667728e00438df36a06e507fcec76973b0e1158aef3e2bdb5c695",
+        "config.yaml": "2a6ccf4b6022b6d6f7b51eced0c848d8e52960a22fc858e45ba5cda99ae179d9",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0009",
+      "input_sha256": {
+        "summary.json": "d1187a042e0c2962f53bd7479b8916fd3427626797d18c04aa153c2465b85df0",
+        "config.yaml": "6c31bd3cc93ce873abe48ab53c455fc9beeb55cef24a1ecb505a3f017d04f11a",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0010",
+      "input_sha256": {
+        "summary.json": "3f06777c0f4bf630405e373faa84792ffdc4989b9592278655a7c123653ab9ea",
+        "config.yaml": "523d001582869c038b01e5df29d1940b4f744144b03f767ac6a5a1c2fbec12ae",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0011",
+      "input_sha256": {
+        "summary.json": "dae2bce29d544ec504b7c0c7365ac9dc3b3dccaddbd3f099b9bd9f0b1697e775",
+        "config.yaml": "8f4d733a3a3a535bd6ec8de8247170c0b768f77d061b8fbf6e23560ac47170dc",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0012",
+      "input_sha256": {
+        "summary.json": "aabe93d5d79eb647ac473f93b218df561fa7530e8fc4157999a4e822f0fe6888",
+        "config.yaml": "7c85a850ca77bfceb09c0d88ae0225bcc60974c4c50d6f6a8e6b5ae14fb09069",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0013",
+      "input_sha256": {
+        "summary.json": "0483f1ed461a75552a4d1976637d0920672d326273958eb368c7a4a8100986f1",
+        "config.yaml": "e476fb73c4fd65dad73e5651418ad19505a48f5297f87929ef0116df9b7f09a2",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0014",
+      "input_sha256": {
+        "summary.json": "0cec0d188b9fb42a4fca981447414d8a04291c3063e5889b2daee4495f38e342",
+        "config.yaml": "5451dce99a9262c028cfe5327ffe12c483c7fa9838ab81f6257e0994441d1ede",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0015",
+      "input_sha256": {
+        "summary.json": "152d933f7443395a9fed4756c4e211dbc74a9043c3dfe937fd593b09c70c7824",
+        "config.yaml": "fa49757ca6d1d22f103bb04aa12e37bd1da18f974690ff5f1dbb8f1bc12474a0",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0016",
+      "input_sha256": {
+        "summary.json": "3ee60231d6ae22e1d6862abc063a06344914d8caa2b125f83a6008853f5dd78d",
+        "config.yaml": "6de9f9da6233a2fe3fa74d1c8b52b5afd2534de3024a1428a7cadfe6dd0c9715",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0017",
+      "input_sha256": {
+        "summary.json": "151628201699fcc92112ba16b91ee13d291063357b432de468e21d836b2db146",
+        "config.yaml": "da2fa7339e4abcac12f3e4c2c540f8590a488de0c0705d5131387b9c7f8aa1ba",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0018",
+      "input_sha256": {
+        "summary.json": "4dd319b1e04edc7e876b4ea9ae1e27fa8ff4c3e32b0489b8438b7db3a60dcbb0",
+        "config.yaml": "f8ab6ba06cf5c539f0368e4374e4daed1c2686e9fa2bc465155be5c9cf69f7e2",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0019",
+      "input_sha256": {
+        "summary.json": "5418c41d4b78c39535f9b5615e2c4d9a910f025cbe9be5d1c94defe286e8d820",
+        "config.yaml": "d2106378f7fc3ed5c4761cdfe5f43750e88c08aa9bc40d42eb8a178623b32bc3",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0020",
+      "input_sha256": {
+        "summary.json": "4820e853f87ee24e4d164094b551df8f971dfc3d15ccc2b258a4563870ccb34a",
+        "config.yaml": "8d93d5d4a3fed4bdc7ca5fd1f197bf080d8675fe6f9155b0ef1e5aa1a8d295f6",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0021",
+      "input_sha256": {
+        "summary.json": "e1077b97515faefb4bc5e305177086b16c6128e1552df347a4b24016bf2dfc48",
+        "config.yaml": "60db9dea4b5e0b29c39d8af4f23fb38fad7a918f8402235af3a4741b7236462a",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0022",
+      "input_sha256": {
+        "summary.json": "19df773c533a1891ec11aed898b277d1cf8e91adba69047afd3f8368b80d426f",
+        "config.yaml": "a0cce679f8c7e66ba082ac52d54a4c942191d2bb3781c8b76d63fc7237556f0c",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value-0023",
+      "input_sha256": {
+        "summary.json": "de7ad3c7af2cde68f72a9da3cb768dca5a648a82d8f74dfe178c1796d598bc4f",
+        "config.yaml": "d789d78be65217628526093c04a5f6dd15b514f9089762f80a9362cea46f6cc1",
+        "plants.csv": "a7cf031771225869df51ddd0a4c3d6c0de9781855cab0195856df7a45017273d",
+        "cohorts.csv": "1f4fc18ce0a85766d623700213dc90be2894a2554ebe27a13567a7e80d00a279"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_carbon-0000",
+      "input_sha256": {
+        "summary.json": "74429fbea011e82b8052171d147021e2dce11ba483621234348e6fdd71640a1f",
+        "config.yaml": "98a621abbf132a9521d66f1e0141d3111d0c17421e7ff2b601b200e33cfd02b6",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_carbon-0001",
+      "input_sha256": {
+        "summary.json": "81832326708ddf0c70dd42ebacf639358b568e1e0c993aa7a2043436a4c6a905",
+        "config.yaml": "a0370633d382f4195254d3ebec878b147af4325b44e791060752a0e8147e0ced",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_carbon-0002",
+      "input_sha256": {
+        "summary.json": "5203d5ca4040cdf0f018a4cea616d2783331cf3999e951ec6870c49982edd601",
+        "config.yaml": "f57da31cbef72e561ed0a1850ed9f615ba394e098e9c7d8c3c23279d7b057917",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_carbon-0003",
+      "input_sha256": {
+        "summary.json": "201505939db9dbf1feb4c5f1a0caf4838d126cfeb08aab301d3eaf762d086302",
+        "config.yaml": "9f53125d68ba4bef154877ec753022d9e6fcf4bc8290bf689cd9c53a1e52e590",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_carbon-0004",
+      "input_sha256": {
+        "summary.json": "1b719ef988249ff8f29f52f92be67f4e9a5c83e6121d5ec25a9178f955da13f2",
+        "config.yaml": "ba5ad3329c430c7522d27cebbb79f2b4847766bbefa4c809a7efcd7359afc5fc",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_carbon-0005",
+      "input_sha256": {
+        "summary.json": "ba02b23e35a04c3cc545fdb50f7bd8c576560200352cd8b362525db0508bfc33",
+        "config.yaml": "540c93427e1f482ca15cfcb1b292de46c362fef1b1e8f2ab10f85803f9105f00",
+        "plants.csv": "8a63241b0626004cedb6f34bcaf825927ee20a349cd0ab10069b17e85ea4a274",
+        "cohorts.csv": "13eea6d2987a5d4f9a71c8b7669b662d8cc5d0735189ca80480cd2fad1acf22a"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_substitute-0000",
+      "input_sha256": {
+        "summary.json": "61142160cdf55bf677f47cfd8ad1c2cd184a5f31e842b7a39c26ebecd616d1ac",
+        "config.yaml": "523d001582869c038b01e5df29d1940b4f744144b03f767ac6a5a1c2fbec12ae",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_substitute-0001",
+      "input_sha256": {
+        "summary.json": "e945e4417af7bc7ddffed9b64dedad42fe4d430bb110a15a28df04a783180b56",
+        "config.yaml": "5451dce99a9262c028cfe5327ffe12c483c7fa9838ab81f6257e0994441d1ede",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_substitute-0002",
+      "input_sha256": {
+        "summary.json": "1d84d109a859d9d36e55b5f98539f0b02bda5f051d509b19b5102f836453b737",
+        "config.yaml": "36c9cc200a372f4528de2de4da98ad386d932ae055c855568719ef70b5cd8939",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage1_main/value_substitute-0003",
+      "input_sha256": {
+        "summary.json": "08a03ebd4d53ea5cd41cf738055b7bfcdebdec93c9c2a1470ecce01a62bccca9",
+        "config.yaml": "1d1f945a91148187d5be490e936616f6506e7d3818bea804982ddb08951680d8",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0000",
+      "input_sha256": {
+        "summary.json": "8cf2a1258ca64321eb93069dfe188d3210c50b109528ead53bc81a66486d479e",
+        "config.yaml": "8d1794c9d1294c4af298a8d78b0ac071304699fd630c9748552ccf6e2a767768",
+        "plants.csv": "bfdb506a105143a6a44078f3e26dfdd08f995c1c3edc90229318d05a71b16046",
+        "cohorts.csv": "043c45860019f1abc66a43ad7c7ac5e92adf0febde6e586b250c5ccc0043f196"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0001",
+      "input_sha256": {
+        "summary.json": "a744daea444a844b4d8c0057338b12a8b9e36d85e9246ea5e1f225bd156d1b1e",
+        "config.yaml": "ebcbf4502dbf4dbab8afb1c53a6c5c2b81581fa26a6f5142ae2310d012f18c8b",
+        "plants.csv": "d8facbe3b01f31b0ab24856cf8f343a746ca5566458a65385e9597d89cb73b85",
+        "cohorts.csv": "2ec2bead31255a5c7c630a59a8dee217d43ff8c7a5cab1525b1c2337cc15459e"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0002",
+      "input_sha256": {
+        "summary.json": "b15606a8f482cd539177867dc2aa618ca5c6547ca6715d02164c71b24a899b99",
+        "config.yaml": "df265b6075a2ce85d7ca3f764f832ce250bd44049abf4818654f435749291ac1",
+        "plants.csv": "4b247f0bc734af43b9e8da6fe7dd50ab2a964789150ecd9735244eebc951e8a1",
+        "cohorts.csv": "7f290733034bd22a5c15b1d34256e91ac6312bf1383d81220f65ff8dda42c6b7"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0003",
+      "input_sha256": {
+        "summary.json": "ce284766326b47c5612556af682d89e45fe55f567f41c646c8eeb759459c31f3",
+        "config.yaml": "f8b83f71df8f773e925313d8912d480f25dd362b443402a1f1b9d7378bb1b2a5",
+        "plants.csv": "b2076da76b2ce0cbf469e54a920b7ac5e8f3bc23f913309a5a2b7baec06046da",
+        "cohorts.csv": "d911f032fa83b9b81793c786affa3bd9778c159b42efcc580dcd9428e220be0d"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0004",
+      "input_sha256": {
+        "summary.json": "4c2405b1b4a96c84aa2d95517d0cf2e307f8b5e2219e8a4d51a276d387984d83",
+        "config.yaml": "1fda261418484a1d2b7a8706e9f8a52dbb7a236bd7fbb43a0ef604a3276d3959",
+        "plants.csv": "7c6494c0c0a19f7e4ac9560d79e902ce2a4d31acb6aa0b89efa5245b4d12abac",
+        "cohorts.csv": "85dff139d8281ad5445d930a300f669d02271104c8001807c34cb9361e183229"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0005",
+      "input_sha256": {
+        "summary.json": "e03071533afb01012c5e96da9b9114ce8a6d11a5c3963d84fdcf1131fb455bdc",
+        "config.yaml": "7fa9b933893c3406dc7d66eaac379c7cd1b8b75744d42ba5b9b4e0d28e33d82f",
+        "plants.csv": "776963d13640b8f93cf71671f75589f80d6553ffb2f907903a63a62e2635a2b5",
+        "cohorts.csv": "ec57735db1d3f4a54d9a28e45b7a1423b12b2bb42ce63b1173b2ac0db021fdb1"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0000",
+      "input_sha256": {
+        "summary.json": "8572d56018ae5148dfc1503c776e9a5c420c482c4b3772bd7261af3280d27fab",
+        "config.yaml": "9a4d9a9679d3169505afad5b7da47b1216c94f7a69904dd940492f00172cd4ed",
+        "plants.csv": "d984cbd3ddcb16ad0344031bb90b0eafc11a06370eec3e76dce8f619763850cd",
+        "cohorts.csv": "c49c88ec0d2b7f9c8dae92f60f1ccf19e7876d6d18d9c518e8cc20d95986188c"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0001",
+      "input_sha256": {
+        "summary.json": "b26c8308621be8262573182e671d2bb0b58206ac8ce5abf4587e7ccdcda6e218",
+        "config.yaml": "bd8228243007ea8bd7e68bc5a3df913547049b04b0533119691c449cd9fa917f",
+        "plants.csv": "36c79e6f13804ed8f3d38e6bf850b5e0f083169a2d0a31e64e42e619ef29e475",
+        "cohorts.csv": "14a8810d556ed7a381ed548f9b2394fe5211d3637e1de78658bfd9f2fade2364"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0002",
+      "input_sha256": {
+        "summary.json": "3b24d370cd5d716dfd141e44492102e498a897e5e3d910e68669d6fec7920572",
+        "config.yaml": "0ebef1d08743b57db8a99c7baa85952d35d3d6a8738362748d31272a9f1f45f2",
+        "plants.csv": "8515f305d2960511efa6016be971b75d6ad3659a8413ec8ac14e051625011c16",
+        "cohorts.csv": "c9f476d62e892b3d44215e299de658bf3d56d163ffeb4cfd17951385dcff3475"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0003",
+      "input_sha256": {
+        "summary.json": "349e55e1ae33ed4e00f0d371fd0c2b2268bdf6363215ca99a563e23062ababd8",
+        "config.yaml": "15055cdcd586ad9eebe0865ff0492fb83a488a1f3d1d60bbd5efdc53690a150d",
+        "plants.csv": "23dd2f692d60c1a673190b4c9152bdbd949427ea8b943752d697c0945a4d495d",
+        "cohorts.csv": "8918993b60438336cb91d85ee1f7572216bb47d48df46b568f03e07be6f9b529"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0004",
+      "input_sha256": {
+        "summary.json": "ce958d814917c702d47973140e1e8df12ca66f5b6123b18475148effe569a1dd",
+        "config.yaml": "392abfe5259aee697aca0236573bc5847fcd2482efd54ed80bbfeec178dbaf42",
+        "plants.csv": "7ad971be69bec488402e78b12046be7a606b50266d8d0082fb7c9dcde9ebc227",
+        "cohorts.csv": "695d997783fba2f601262022f98736800e60f9bb2b7c7b68ca1fae6cad15570d"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_threshold_plus20-0005",
+      "input_sha256": {
+        "summary.json": "aed37f59ef8bb9ff2167741b042815330e7069622c2e6d364324e58e3ed3686f",
+        "config.yaml": "0a80f4a48992bc367bb85400f2caa9fdadc0f51296d821f95485cf390afa82e2",
+        "plants.csv": "fcc73e328a16886055d16c14c1fd670dfc7b350c9e6083271fe0ecaa34a0fd4e",
+        "cohorts.csv": "b85736c9ab9f7bf2c02a669eea3383f563e3f48dcc80a646b32ba4052afb7a3f"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0000",
+      "input_sha256": {
+        "summary.json": "391e4a0ccff13f49bcacbe486c7fa8984fdcc124d1a72273ca045c12e1b8348e",
+        "config.yaml": "6e394d1b4b9aefa05ea6f5f79f259969508242e044318b78ed782c0f4fc36227",
+        "plants.csv": "8cf948c62f6de320642dcff0fa9879fd14514f92d23b0f5cb03875a6a3c31590",
+        "cohorts.csv": "f7bfcae8e855f04f0934f219ab63484088acf97c78fe29731f6e7b9f477b48e0"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0001",
+      "input_sha256": {
+        "summary.json": "8b9c07ea1d32ec292f4e3071527514ff192ee92bf9f38f761c3aa741fbf77e9a",
+        "config.yaml": "1de428792d33c06f75091204f1d5841081b9c1e22a4a33dd63fa4610fab21a02",
+        "plants.csv": "7d2e3d13cf5cb7e4879c3921a62e9fd2c7d97cc09c193a7137977e3c24ddcff8",
+        "cohorts.csv": "4000d1bcbbe3df280f8767ba5092d38a97746baa3298abfac4d98f28be338559"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0002",
+      "input_sha256": {
+        "summary.json": "93c50deebf7f1d16de3e93ceb83f03cc68580f66391cfe1de2d88849faa2b0f2",
+        "config.yaml": "0c740c04270c160ea9261b8574cc47e136e4e38da0527df7410ad6ba0eca25d5",
+        "plants.csv": "49480cad20e56b818f6f32be34e99563ca1ad2d7f590b534752d7ceb51db89a8",
+        "cohorts.csv": "0f7c1dad0e81ab636b46078b1cce3281b33870eec6315b8afdc4e9e3571a018e"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0003",
+      "input_sha256": {
+        "summary.json": "edc40d70654798623d6aabc60bd0f25c493b51399339e7808e4af384e32bc723",
+        "config.yaml": "738480f18d0c4c5b679d2e66d5281aa86a25663d0711bb7c5e1ee3b23842ad64",
+        "plants.csv": "dfab82c2a7e189610c28374158317f8249cae58e8c3efbca8f5a788a587e970e",
+        "cohorts.csv": "52fb11102a5db2dfae3fd3a167c020c01b71deb3ba278f3777bd4b02b2eebf3d"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0004",
+      "input_sha256": {
+        "summary.json": "dfc29f892094fdee8fedf54e8c7c4a40778efdbde432ab21af19dd577a528534",
+        "config.yaml": "b6eee9db69831a74ccd02bcaf2c873865f4449cbcbc3ad70982c782dbd711710",
+        "plants.csv": "b4f0d919f608fb636ba4e76d9a7dbce09dfa6646bd1b2f23ec5378b3e645ffe4",
+        "cohorts.csv": "695b3e40a838e0087ab38c8cbda6c1b64db210abc9e81744d5a6a2271a74e9f5"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_delta150-0005",
+      "input_sha256": {
+        "summary.json": "2d17b352350336ec35078076f59daaf960862ea7f03be018e0592b06b1776f35",
+        "config.yaml": "1a691819c6afeeb9ec4fb5e66924a148c08f035a580b91596407abfe446eda4b",
+        "plants.csv": "6732f593c06e632c1a29d99df3e09fb90b6248a94c169f688e345c3dc6e1e0df",
+        "cohorts.csv": "b71b0042df2914b6872181353939f925275ec98812bd79aee12ff225e8d64441"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0000",
+      "input_sha256": {
+        "summary.json": "4c070954f33321f9ad6c6fb84e66b6dc6f08cad5b3a61ec4ac547ed4ad2b9cfa",
+        "config.yaml": "8399183222b6e7a4a07dd97a93b4fb650283876dac52f58c13e848c8d87b9daa",
+        "plants.csv": "7e1038b07fc27564669811ed502f21b504ffd96da0e4aa2c85afed4b0f2c213d",
+        "cohorts.csv": "f3d2bdd698b5d3ad5ba57fe847d3e447bc03d20965313df60bef49e5d7897051"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0001",
+      "input_sha256": {
+        "summary.json": "fc0aaca78a4a2e416181afa62a83123943fc909df6a8265a7058063026d1ce20",
+        "config.yaml": "f6629f0e713af2b5212168991e303eac0274d71800e31bfc5d03fb43baf546c2",
+        "plants.csv": "4e9b31f38db7e1706fcdecac565aa46afc4279434d9d792e11c2fd1d48fa32af",
+        "cohorts.csv": "03a43f6b1ea84c4f467608172bf993a2bb22936c21170119a2520a1f31e95f7d"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0002",
+      "input_sha256": {
+        "summary.json": "513365669a4e8c906e03a15c531490eb636d15e12bf57e831170657d5992554d",
+        "config.yaml": "0338ae99736176c1cfa6b42cab5a2ee0e102e144b113506e17144a77fbe0afb3",
+        "plants.csv": "8eb5d05c1823b0592dd3e2ad8df238d055855a759b1450b317a1ef7542677a58",
+        "cohorts.csv": "b6d42d4ce05cd907f940946e0667202d3b1e0a44387329636a1ec05daf83be26"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0003",
+      "input_sha256": {
+        "summary.json": "786eef594702f84998527614ba6bdcd01d387e2401d378e622a66ec4baf4ae51",
+        "config.yaml": "8012e7743d91b4bcccaaa89bc63b9abaaffa22cad2058269902c1f26c30d9da0",
+        "plants.csv": "d1bc79f55ba670247f3af8cd8631cbecce5c076d2ec9d3727ee7ba303a27b049",
+        "cohorts.csv": "69c7bdec0bda430b7a7a3f6ca350c06f0117b63f9260dc5c39f0850f4900e211"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0004",
+      "input_sha256": {
+        "summary.json": "0d3c9efed617c282ee9ca68609b62acb1a0c6d4191b109bb5ae92db9c951a239",
+        "config.yaml": "789178e0bb50172a3db17ce9fd18b577426ab18869d773f2a94997138ec83c17",
+        "plants.csv": "d92472aa6863e60d22e6d2c383cd0c09603c6041989612e2424a7616972cae19",
+        "cohorts.csv": "2d5a305356c0fe5d355a63c948defd6a54d4b456c6735d97d72668e99d89418c"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/fixed_b2_threshold_plus20-0005",
+      "input_sha256": {
+        "summary.json": "e8066d4360fda21d37f19316b4c9a8fe154473b936f130407845934fb8dc6e71",
+        "config.yaml": "9d28a02e45f92e9f491d4cea425cc8309fdb2781fc93b40bfd5c51123194517a",
+        "plants.csv": "0fb9f71e2e8decd5e4b97a0783f49b0ae3df450f428858e3e50c5c349e3853b8",
+        "cohorts.csv": "de24c160c80f53b932d8977f0e46d871c5649766b62c04e27cea29f9ba3324a4"
+      }
+    }
+  ],
+  "analysis_source_root": ".",
+  "analysis_execution_identity_sha256": "1b50ecc7ca240a0dd510b0c2f0c98e5b1e37159fe1f17eb4a389f8622c562b63",
+  "analysis_execution_identity_end_sha256": "1b50ecc7ca240a0dd510b0c2f0c98e5b1e37159fe1f17eb4a389f8622c562b63",
+  "analysis_source_unchanged": true,
+  "diagnostic_module_sha256": "e7a6df4c6035df4cf1dbe6df7f177348a800804236ff7759b49de36e3ae8bbc0",
+  "script_sha256": "ad9f568a7857f05ff7bc7fe5d81f8fe6945d06da182aae884345d6380ebc1365",
+  "posthoc_script_sha256": "2f2a7ec259f657bfcf5e3b452bca74fc5f708faf5017b0ef423960b46980e915",
+  "set": "complete_plans",
+  "base": "results/rerun_25d_2026-10-22/views",
+  "only": null,
+  "code_identity": {
+    "batches": {
+      "main": {
+        "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+        "git_dirty": false,
+        "code_snapshot": null
+      },
+      "fixed_manufacturing": {
+        "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+        "git_dirty": false,
+        "code_snapshot": null
+      }
+    },
+    "batches_ran_from_clean_commits": true,
+    "fingerprint_evidence": {
+      "evidence": "studies/rerun_25d_2026-10-22/postprocess/model_fingerprints.json",
+      "accepted": true,
+      "code_sha256": "0b7d67b8efdfa3bcfb036ca7203e267a2a0b4cc22dc82bcaa6561289cadeff23",
+      "live_code_sha256": "0b7d67b8efdfa3bcfb036ca7203e267a2a0b4cc22dc82bcaa6561289cadeff23",
+      "n_runs": 497,
+      "n_match": 497,
+      "all_match": true,
+      "changed_files": []
+    },
+    "live_code_is_batch_code": true
+  },
+  "accepted_input_replacements": {
+    "config/integrated/base.yaml": {
+      "recorded": [
+        "a25454f336809de121c2519f364d264766213d15f208d49e68536e20f44a55b0"
+      ],
+      "published": "a3a5daf2c20fb1e433b71a94b76be69626e8562820b46e3823aec69830d155ef"
+    },
+    "config/integrated/policy_cases.yaml": {
+      "recorded": [
+        "101f1b21f077832fdba057ed9e8206252fe11e5d296977767063ae7c79dc5702"
+      ],
+      "published": "b94c46512a4d8fd8c6b3c68628a447575d925cb6b980ab82a134518cc3e38647"
+    },
+    "data/inputs/components/INL-RPT-24-77048-R1.xlsx": {
+      "recorded": [
+        "47ad9efdb450507c025760f6ac645c5bfe302dc6f140fdf74ba8de5d40c5089e"
+      ],
+      "published": "84f8f462bfa30045d1bd3e50472ce7694cf6616b261b580c4a56ef47f412b856"
+    },
+    "data/inputs/components/SMR-component-learning-rates-integrated-v1.0.xlsx": {
+      "recorded": [
+        "8c24519bd7da9fac86b0df43708dae77aa7f666b979af4d4464a9b5e9eef92a6"
+      ],
+      "published": "5f7da98a466ff1cebdc1aa1a0ad39834691c527df9351095339540edd66ec46d"
+    },
+    "data/processed/integrated_grouped_2026-09-25d/anchor_demand.parquet": {
+      "recorded": [
+        "099c37895e774a62553fde91c06eb8b044bcb379098cbbffe321981c3b66f6bc"
+      ],
+      "published": "200f21172abbc257e697f70b1c3affa5c3bfbb09ab66c96cf3c01c02ab8ce70a"
+    }
+  },
+  "analysis_data_roots": {
+    "main": ".",
+    "fixed_manufacturing": "."
+  },
+  "batch_execution_identity_sha256": {
+    "main": "33ddfe28ab4356cba8a79c7805431425869115286eab98fd7e899a5c5ac57136",
+    "fixed_manufacturing": "e4a9cc4602d8ac4b1507b69f4e766a7d36acb9b0b781776aac7f5acf0ecab08b"
+  },
+  "workers": 16,
+  "wall_s": 22.3,
+  "no_solver_called": true
+}

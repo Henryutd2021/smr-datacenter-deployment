@@ -1,0 +1,2 @@
+uplift,window_start,time_limit_s,started_utc,met,status,wall_s,npv_usd,bound_usd,gap,solver_kw,fingerprint,finished_utc,late
+38.671875,2055,1200.0,2026-10-23T01:00:32.294400+00:00,False,infeasible,585.5123717267998,,,,"{""threads"": 1, ""mip_gap"": 0.001, ""time_limit"": 1200.0}",a5d30a05c34c872c,2026-10-23T01:10:20.891581+00:00,False

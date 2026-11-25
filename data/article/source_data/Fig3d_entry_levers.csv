@@ -1,0 +1,79 @@
+background,category,change,entry_lower_usd_per_mwh,entry_upper_usd_per_mwh,change_lower_usd_per_mwh,change_upper_usd_per_mwh,bracket_closed
+Mid-cost component learning,Procurement timing,Lock-in 5 years,82.0312,83.2031,-3.51562,-1.17188,True
+Mid-cost component learning,Procurement timing,Lock-in 10 years,83.2031,84.375,-2.34375,0,True
+Mid-cost component learning,Procurement timing,Lock-in 20 years,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Procurement timing,No renewal,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Procurement timing,Renewal always open,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Demand volume,Existing load turnover 5% a year,82.0312,83.2031,-3.51562,-1.17188,True
+Mid-cost component learning,Demand volume,Half of unannounced load,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Demand volume,All unannounced load,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Site access,Sites ready 3 years earlier,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Site access,Sites ready 3 years later,91.4062,92.5781,5.85938,8.20312,True
+Mid-cost component learning,Finance,Cost of capital 5%,59.7656,60.9375,-25.7812,-23.4375,True
+Mid-cost component learning,Finance,Cost of capital 9%,112.5,113.672,26.9531,29.2969,True
+Mid-cost component learning,Contract term,10-year contract,142.969,144.141,57.4219,59.7656,True
+Mid-cost component learning,Contract term,30-year contract,66.7969,67.9688,-18.75,-16.4062,True
+Mid-cost component learning,Finance,No merchant sales,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Finance,Merchant sales up to 50%,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Cost and learning,Very low first-plant cost (×0.6),39.8438,41.0156,-45.7031,-43.3594,True
+Mid-cost component learning,Buyer value,Retail prices outside markets,66.7969,67.9688,-18.75,-16.4062,True
+Mid-cost component learning,Buyer value,Retail baseline price,14.0625,15.2344,-71.4844,-69.1406,True
+Mid-cost component learning,Demand volume,Strict eligibility,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Demand volume,Loads without a balancing authority excluded,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Buyer value,Uniform capacity value,90.2344,91.4062,4.6875,7.03125,True
+Mid-cost component learning,Delivery,Non-ISO regions pooled,83.2031,84.375,-2.34375,0,True
+Mid-cost component learning,Delivery,Grid delivery adder 12 USD per MWh,89.0625,90.2344,3.51562,5.85938,True
+Mid-cost component learning,Delivery,Grid revenue haircut 15%,112.5,113.672,26.9531,29.2969,True
+Mid-cost component learning,Delivery,Connection cost 150 USD per kW,82.0312,83.2031,-3.51562,-1.17188,True
+Mid-cost component learning,Delivery,Connection cost 450 USD per kW,85.5469,86.7188,0,2.34375,True
+Mid-cost component learning,Delivery,Private-wire pools by region,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Delivery,Private-wire bypass value 20 USD per MWh,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Plant,No minimum sales requirement,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Buyer value,No clean-power value,97.2656,98.4375,11.7188,14.0625,True
+Mid-cost component learning,Buyer value,Clean value doubled,73.8281,75,-11.7188,-9.375,True
+Mid-cost component learning,Buyer value,Speed-to-power value 50 USD per MWh,33.9844,35.1562,-51.5625,-49.2188,True
+Mid-cost component learning,Buyer value,Clean substitute premium 10 USD per MWh,89.0625,90.2344,3.51562,5.85938,True
+Mid-cost component learning,Cost and learning,Background learning ×1,82.0312,83.2031,-3.51562,-1.17188,True
+Mid-cost component learning,Cost and learning,Background learning ×3,79.6875,80.8594,-5.85938,-3.51562,True
+Low-cost 20% system learning,Procurement timing,Lock-in 5 years,24.6094,25.7812,-5.85938,-3.51562,True
+Low-cost 20% system learning,Procurement timing,Lock-in 10 years,25.7812,26.9531,-4.6875,-2.34375,True
+Low-cost 20% system learning,Procurement timing,Lock-in 20 years,29.2969,30.4688,-1.17188,1.17188,True
+Low-cost 20% system learning,Procurement timing,No renewal,32.8125,33.9844,2.34375,4.6875,True
+Low-cost 20% system learning,Procurement timing,Renewal always open,28.125,29.2969,-2.34375,0,True
+Low-cost 20% system learning,Demand volume,Existing load turnover 5% a year,23.4375,24.6094,-7.03125,-4.6875,True
+Low-cost 20% system learning,Demand volume,Half of unannounced load,28.125,29.2969,-2.34375,0,True
+Low-cost 20% system learning,Demand volume,All unannounced load,28.125,29.2969,-2.34375,0,True
+Low-cost 20% system learning,Site access,Sites ready 3 years earlier,28.125,29.2969,-2.34375,0,True
+Low-cost 20% system learning,Site access,Sites ready 3 years later,31.6406,32.8125,1.17188,3.51562,True
+Low-cost 20% system learning,Finance,Cost of capital 5%,16.4062,17.5781,-14.0625,-11.7188,True
+Low-cost 20% system learning,Finance,Cost of capital 9%,42.1875,43.3594,11.7188,14.0625,True
+Low-cost 20% system learning,Contract term,10-year contract,56.25,57.4219,25.7812,28.125,True
+Low-cost 20% system learning,Contract term,30-year contract,19.9219,21.0938,-10.5469,-8.20312,True
+Low-cost 20% system learning,Finance,No merchant sales,29.2969,30.4688,-1.17188,1.17188,True
+Low-cost 20% system learning,Finance,Merchant sales up to 50%,29.2969,30.4688,-1.17188,1.17188,True
+Low-cost 20% system learning,Cost and learning,Very low first-plant cost (×0.6),18.75,19.9219,-11.7188,-9.375,True
+Low-cost 20% system learning,Buyer value,Retail prices outside markets,12.8906,14.0625,-17.5781,-15.2344,True
+Low-cost 20% system learning,Buyer value,Retail baseline price,0,0,-30.4688,-29.2969,True
+Low-cost 20% system learning,Demand volume,Strict eligibility,29.2969,30.4688,-1.17188,1.17188,True
+Low-cost 20% system learning,Demand volume,Loads without a balancing authority excluded,29.2969,30.4688,-1.17188,1.17188,True
+Low-cost 20% system learning,Buyer value,Uniform capacity value,32.8125,33.9844,2.34375,4.6875,True
+Low-cost 20% system learning,Delivery,Non-ISO regions pooled,28.125,29.2969,-2.34375,0,True
+Low-cost 20% system learning,Delivery,Grid delivery adder 12 USD per MWh,32.8125,33.9844,2.34375,4.6875,True
+Low-cost 20% system learning,Delivery,Grid revenue haircut 15%,44.5312,45.7031,14.0625,16.4062,True
+Low-cost 20% system learning,Delivery,Connection cost 150 USD per kW,26.9531,28.125,-3.51562,-1.17188,True
+Low-cost 20% system learning,Delivery,Connection cost 450 USD per kW,30.4688,31.6406,0,2.34375,True
+Low-cost 20% system learning,Delivery,Private-wire pools by region,28.125,29.2969,-2.34375,0,True
+Low-cost 20% system learning,Delivery,Private-wire bypass value 20 USD per MWh,28.125,29.2969,-2.34375,0,True
+Low-cost 20% system learning,Plant,No minimum sales requirement,29.2969,30.4688,-1.17188,1.17188,True
+Low-cost 20% system learning,Buyer value,No clean-power value,36.3281,37.5,5.85938,8.20312,True
+Low-cost 20% system learning,Buyer value,Clean value doubled,19.9219,21.0938,-10.5469,-8.20312,True
+Low-cost 20% system learning,Buyer value,Speed-to-power value 50 USD per MWh,0,0,-30.4688,-29.2969,True
+Low-cost 20% system learning,Buyer value,Clean substitute premium 10 USD per MWh,31.6406,32.8125,1.17188,3.51562,True
+Low-cost 20% system learning,Cost and learning,Background learning ×1,22.2656,23.4375,-8.20312,-5.85938,True
+Low-cost 20% system learning,Cost and learning,Background learning ×3,17.5781,18.75,-12.8906,-10.5469,True
+Mid-cost component learning,Cost and learning,Site experience not shared,84.375,85.5469,-1.17188,1.17188,True
+Mid-cost component learning,Cost and learning,Contingency scales with cost,83.2031,84.375,-2.34375,0,True
+Mid-cost component learning,Procurement timing,Buyer waits up to 2 years,83.2031,84.375,-2.34375,0,True
+Mid-cost component learning,Procurement timing,Buyer waits up to 3 years,82.0312,83.2031,-3.51562,-1.17188,True
+Low-cost 20% system learning,Procurement timing,Buyer waits up to 2 years,26.9531,28.125,-3.51562,-1.17188,True
+Low-cost 20% system learning,Procurement timing,Buyer waits up to 3 years,25.7812,26.9531,-4.6875,-2.34375,True

@@ -1,0 +1,263 @@
+# Integrated data-center-anchored SMR model: base configuration.
+# Every parameter below that is not sourced from a project table is an explicit modelling assumption; the
+# uncertainty priors in priors.yaml carry the distributions, this file carries the central (deterministic) values.
+name: integrated_base
+release_date: "2026-09-25"
+
+inputs:
+  capacity_dir: data/processed/datacenter_capacity_2026-09-25d
+  national_dir: data/processed/datacenter_national_2026-09-25d
+  siting_dir: data/processed/siting_conus_2026-09-09
+  production_sites: data/processed/site_inputs_2026-09-25d/sites.parquet
+  price_contract: data/processed/site_inputs_2026-09-25d/price_series_hourly.parquet
+  geo_dir: data/raw/geo                                              # HIFLD retail service territories (utility, BA)
+  lbnl_queue_workbook: data/raw/grid/lbnl_queued_up/2026/LBNL_Ix_Queue_Data_File_thru2025.xlsx
+  lr_workbook: data/inputs/components/SMR-component-learning-rates-integrated-v1.0.xlsx
+  inl_workbook: data/inputs/components/INL-RPT-24-77048-R1.xlsx
+  scenario_base: config/data_layer.yaml                               # price year and contract-price stack (outside-option price)
+
+output:
+  processed_dir: data/processed/integrated_grouped_2026-09-25d   # the one current input build; national_demand.yaml sets the same path
+
+# Dollar basis: the model works in model.cost_basis_year (2024) real USD. A money input either is stated in 2024 USD or
+# carries its own dollar year (foak_dollar_year / om_dollar_year in learning/designs.py, firmness.standby_dollar_year,
+# policy dollar_year / public_budget_dollar_year, price_stack dollar_year and the capacity-auction delivery years in
+# config/data_layer.yaml) and is converted once with this index. Index: BEA GDP implicit price deflator (NIPA Table 1.1.9
+# line 1, A191RD; 2017 = 100; annual averages, vintage retrieved 2026-09-24 from FRED A191RD3A086NBEA / GDPDEF).
+# 2026 is provisional (published Q1 131.783 and Q2 133.855 plus Q3-Q4 projected at 2.3 %/yr); 2027-2029 are projected at
+# 2.3 %/yr and only deflate forward capacity-auction prices. Refresh the values after each annual BEA revision.
+price_index: {2020: 105.377, 2021: 110.186, 2022: 118.023, 2023: 122.390, 2024: 125.428, 2025: 128.979, 2026: 133.910,
+              2027: 136.990, 2028: 140.141, 2029: 143.364}
+
+# ---------------------------------------------------------------------------------------------------------------
+# National demand inputs: operating stock, announced projects and macro-residual future demand.
+# ---------------------------------------------------------------------------------------------------------------
+demand:
+  years: [2026, 2070]
+  data_vintage_year: 2026                 # the national table was cleaned in 2026-09; "year_expected" is relative to it
+  pipeline_statuses: [under_construction, planned]
+  service_year_lag_years:                 # minimum clamps reported dates; central applies when year_expected is missing
+    under_construction: {minimum: 1, central: 2}
+    planned: {minimum: 2, central: 4}
+  realization_probability:                # scenario project priors (kept as configured; the national run retimes projects to fit the macro path); not empirical completion rates
+    under_construction: 0.9
+    planned: 0.5
+    gw_scale_announcement: 0.25           # rows flagged >= gw_scale_threshold_mw (report separately)
+  gw_scale_threshold_mw: 2000
+  pipeline_calibration_factor: 1.0        # project load multiplier; separate from macro calibration of operating stock
+  unknown_capacity_imputation: none       # none (count only, load 0 = known lower bound) | class_median (scenario imputation by operator class)
+  clean_firm_willingness:                 # proxy score in [0, 1] (no public contract data)
+    operator_class_weight: {hyperscale: 0.9, ai_campus: 0.8, wholesale: 0.5, retail_colo: 0.4, enterprise: 0.3, public: 0.3, unknown: 0.3, crypto: 0.0}
+    known_cfe_operators: [Google, Microsoft, Amazon Web Services, Meta, Oracle, Switch]   # public 24/7 CFE or nuclear procurement statements
+    known_cfe_bonus: 0.1
+    requirement_mode: proxy_preferred_only # proxy_preferred_only (proxies never make a requirement) | proxy_thresholds | evidence
+    clean_firm_required_threshold: 0.7    # used only in proxy_thresholds mode
+    clean_firm_preferred_threshold: 0.45
+    evidence_required_operators: []       # operators with verifiable 24/7 CFE / nuclear procurement commitments (evidence mode); empty = none required
+  latency_class_by_operator_class: {ai_campus: ai_training, hyperscale: mixed, wholesale: mixed, retail_colo: latency_sensitive,
+                                    enterprise: latency_sensitive, public: latency_sensitive, unknown: unknown, crypto: flexible}
+
+# ---------------------------------------------------------------------------------------------------------------
+# SMR candidate sites: existing nuclear, retired coal, retiring coal (EIA-860 2024) and siting patches.
+# ---------------------------------------------------------------------------------------------------------------
+candidates:
+  plants:
+    existing_nuclear: {min_op_mw_nuclear: 1.0}
+    retired_coal: {min_retired_mw_coal: 50.0}
+    operating_coal_retiring: {min_op_mw_coal: 50.0, requires_planned_retirement: true}
+  patches:
+    scenario: S2_screen_strict                                   # central scenario (strict siting patches)
+    union_scenarios: [S0_baseline_open, S1_screen_moderate, S2_screen_strict, S3_state_gates, S8_all_constraints]   # candidate universe = union; availability flags per scenario
+    availability_scenarios: [S0_baseline_open, S1_screen_moderate, S2_screen_strict, S3_state_gates, S7_brownfield_redevelopment, S8_all_constraints]
+    max_distance_to_cluster_km: 150
+    max_dist_tx_ge230kv_km: 25
+    min_feasible_archetypes: [IPWR77_6pack]                    # conservative footprint qualification; dispatch/build decisions use individual modules
+    micro_feasible_archetypes: []                             # no alternate reactor designs
+    micro_top_k_per_cluster: 5
+    top_k_per_cluster: 15
+    near_distance_km: 25                                         # second pass: behind-the-meter candidates around every hub
+    near_k_per_cluster: 5
+    lattice_km: 10                                               # at most one patch per lattice cell (spatial diversity)
+    rank_weights: {distance_km: 1.0, dist_tx_km: 2.0, dist_substation_km: 1.0, log_area_ha: -5.0, dist_water_km: 0.5}
+  archetype_map: {ipwr77: IPWR77_6pack}                          # one footprint-qualified slot accommodates six 77 MWe modules
+  footprint_scenario: central
+  max_modules_per_site: {ipwr77: 24}                            # at most four six-module footprint slots per site
+  earliest_licensing_start_year: {existing_nuclear: 2028, retired_coal: 2029, operating_coal_retiring: 2030, siting_patch: 2031}
+  licensing_to_order_years: 2                                    # licensing start -> earliest firm order / build start
+  state_gate_delay_years: {1: 6, 2: 2, 3: 0}                     # siting/config/state_gates.yaml classes
+  state_gate_class1_blocked: false                               # true: class-1 gate states are removed (experiment F)
+  # Plant sites (existing nuclear, retired / retiring coal) use the run scenario's own land record. When a plant's cell
+  # is excluded in that scenario only by the built-land rules this brownfield scenario removes (developed cover, building
+  # cell, residence setback, dam rule), it takes this scenario's patch area as its own land unit; every other rule of the
+  # run scenario still applies at the plant's own cell (the patch area itself is measured under this scenario's rules).
+  # null = plants use the run scenario's record only.
+  plant_land_scenario: S7_brownfield_redevelopment
+  # A plant cell also lies on the plant's own switchyard transmission right-of-way and next to its own helipad; those
+  # exclusions describe the plant itself, not a siting risk, so they are waived together with the built-land rules
+  # (on integrated_grouped_2026-09-24b S2 admits 25 plants, 14 of them nuclear). Every other rule still applies.
+  plant_self_infrastructure_rules: [X_TX_ROW, X_HELIPORT_1524]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Delivery edges (site x cluster). Capacity fields are proxies / modelled limits, never observed hosting capacity.
+# ---------------------------------------------------------------------------------------------------------------
+edges:
+  tiers:
+    # delivery_asset: new_private_wire = no existing capacity, a private line must be built (lead, cost);
+    # grid_access = existing utility grid access proxy (voltage class / plant intertie) plus network upgrades at the site's grid node;
+    # financial = contract matching only (T4), no physical delivery
+    # lead times are not per-tier constants: interconnection_lead_years (LBNL median x tier_factor) below
+    T1: {label: behind_the_meter_private_wire, delivery_asset: new_private_wire, max_distance_km: 15,  requires: [],                      adder_usd_per_mwh: 2.0,  upgrade_cap_mw_max: 2000, network_upgrade_cost_usd_per_kw: 150, deliverability_haircut: 1.0,  eligible_main_case: true}
+    T2: {label: same_utility_or_zone,           delivery_asset: grid_access,      max_distance_km: 100, requires: [same_utility_or_same_ba], adder_usd_per_mwh: 8.0,  upgrade_cap_mw_max: 1500, network_upgrade_cost_usd_per_kw: 300, deliverability_haircut: 1.0,  eligible_main_case: true}
+    T3: {label: same_iso_sleeved_ppa,           delivery_asset: grid_access,      max_distance_km: 400, requires: [same_iso],              adder_usd_per_mwh: 12.0, upgrade_cap_mw_max: 1000, network_upgrade_cost_usd_per_kw: 500, deliverability_haircut: 0.85, eligible_main_case: true}
+    T4: {label: national_vppa_comparison,       delivery_asset: financial,        max_distance_km: 1500, requires: [],                     adder_usd_per_mwh: 0.0,  upgrade_cap_mw_max: 0,    network_upgrade_cost_usd_per_kw: 0,   deliverability_haircut: 1.0,  eligible_main_case: false}
+  distance_adder_usd_per_mwh_per_100km: 1.0
+  proxy_capacity:                       # existing_tx_cap_mw_proxy = f(voltage class, line count, plant MW, same BA/utility) x headroom
+    kv_class_mw_per_line: {69: 40, 115: 100, 138: 150, 161: 200, 230: 300, 345: 600, 500: 1200, 765: 2000}
+    substation_search_km: 25
+    headroom_factor: {constrained: 0.15, central: 0.30, optimistic: 0.50}
+    headroom_case: central
+    plant_intertie_reuse_share: 0.8       # share of a plant's (retired + operating) MW reusable as grid intertie
+    cross_ba_factor: 0.5                  # proxy capacity multiplier when site and cluster are in different BAs
+    min_proxy_mw: 50.0
+    node_upgrade_cap_mw_max: 1500         # cumulative network upgrade at one grid node (all T2 / T3 edges of the node share it)
+  grid_access_score:                    # [0, 1]; larger is better grid access (geometry + voltage class proxies only)
+    dist_tx_km_scale: 20.0
+    dist_substation_km_scale: 20.0
+    same_ba_weight: 0.2
+  fibre_access_score:                   # [0, 1]; PeeringDB proximity / density proxy for the cluster, not a fibre route
+    dist_ix_km_scale: 50.0
+    net_count_scale: 100.0
+  interconnection_lead_years:
+    from_lbnl_queue: true                 # median IR -> COD years by region for operational projects queued >= 2015
+    lbnl_min_queue_year: 2015
+    tier_factor: {T1: 0.5, T2: 1.0, T3: 1.0, T4: 0.75}
+    fallback_years: 4.0
+  evidence_level: {existing_nuclear: A, retired_coal: B, operating_coal_retiring: B, siting_patch: C}
+
+# ---------------------------------------------------------------------------------------------------------------
+# Central planner settings; policy cases, migration cases and MC settings live in
+# their own files. There is one planner: the national central planner. smr_allowed: false runs the no-SMR baseline.
+# ---------------------------------------------------------------------------------------------------------------
+model:
+  designs: [ipwr77]                       # one 77 MWe module per integer build unit; no reactor-type choice
+  smr_allowed: true                       # false = no-SMR counterfactual baseline (every cluster on its outside option / bridge assets)
+  engine: matrix                          # coefficient arrays and in-process gurobipy; pyomo retains the reference backend
+  parallel_counterfactual: true           # the no-SMR counterfactual trajectory runs in a worker process concurrently with the planner (reporting-only rows)
+  separable_blocks: true                  # certified independent supply components; unproved coupling retains the full window
+  same_window_cache: true                 # exact matrix-model solution reuse across sequential counterfactual and inner baselines
+  reformulations:
+    retire_elimination: true               # active-capacity differences recover retired capacity
+    aggregate_dispatch: true              # one dispatch per cluster, technology and year
+    drop_redundant_rows: true              # use bridge grid expression and omit duplicate single-edge node rows
+  run_cache_dir: null                       # suite sets an ignored shared cache directory at execution time
+  start_year: 2030
+  decision_years: 20                      # 2030-2049 main period
+  lookahead_years: 20
+  batch_years: 1                          # annual rolling only: execute the current year, update learning before the next solve
+  cost_basis_year: 2024                   # real USD of every cost, price and policy value (conversion rule above price_index)
+  objective: resource_net_of_service_value   # resource_net_of_service_value (default) | resource_cost | private_cost
+  discount_rate_social: 0.07              # real, applied to 2024 real USD
+  wacc: 0.07                              # real
+  spend_profile: level                    # construction spend profile: level (default) | front | back
+  ppa_tenor_years: 20
+  contract_volume_model: flat_firm_through_retirement  # selected MW, fixed tenor price, explicit tail-price forecast
+  merchant_tail_price_factor: 0.8         # tail revenue per delivered MWh = factor x outside price (assumption)
+  learning_case: base                     # workbook tiers: none | low | base | high (single INL x component-learning-rate set)
+  learning_clock: order                   # factory clock: order (= construction start in this model) | cod
+  onsite_learning_milestone: cod          # site clock counts completed individual modules; order = optimistic sensitivity
+  foak_escalation: 0.0
+  construction_delay_years: 0
+  manufacturing_growth: 0.20              # per-design cap growth per year (Vanatta 2025 convention) unless a path is given below
+  manufacturing_limits: null              # individual modules/yr in start_year (null = the design default of 12 modules)
+  manufacturing_capacity_path: {}         # {ipwr77: {year: modules}} explicit factory build-out anchors (interpolated, hold last); overrides growth
+                                          # note: --set / experiment overrides deep-merge anchor dicts (listed years replace, unlisted years stay)
+  national_manufacturing_cap_mwe_per_yr:  # aggregate ceiling on new module orders (MWe/yr; forgings, vessel shops, crews); assumption
+    2030: 1500
+    2035: 3000
+    2040: 6000
+    2050: 12000
+  fuel_supply:                            # heavy-metal supply per fuel class (tHM/yr; first cores at COD + reloads of the operating fleet)
+    enabled: true
+    classes:                              # explicit scenario assumptions (data-gap register: supply_chain); rise year by year, hold after 2050
+      leu:   {supply_path_thm_per_yr: {2030: 100, 2035: 400, 2040: 1000, 2050: 2500}, source: "assumption: SMR-dedicated LEU/LEU+ fabrication build-out"}
+  allowed_tiers: [T1, T2, T3]
+  plant_land_rule: relaxed_rules          # relaxed_rules: a plant waives only the built-land and own-infrastructure exclusions; brownfield_scenario
+                                          # (experiment Q_plant_land): a plant is judged on the brownfield scenario's rules alone
+  smr_eligibility:                        # which demand evidence classes may hold SMR delivery edges (integrated/demand_groups.EVIDENCE_CLASSES)
+    evidence_classes: [territory_proxy, ba_proxy, iso_proxy, location_only, ba_area, iso_area]   # every deterministic-evidence class; the strict lower bound is [territory_proxy]
+    identity_scenarios: none              # none | sample: nonzero MC draws sample one candidate identity per ambiguous unit and admit its scenario edges (add area_scenario to the classes for centroid units)
+    regional_residual_share: 0.0          # share of the unannounced regional residual that may be SMR-served through state x BA units (T2/T3 only); 0 keeps it accounting only
+  headroom_case: central
+  allow_tx_upgrades: true
+  allow_export: false
+  export_price_factor: 0.8
+  availability: 0.93
+  firmness: {critical_share: 1.0, standby_usd_per_kw_yr: 50.0, standby_dollar_year: 2022}
+  adequacy_states:                        # representative states: one-module outage, seasonal peak on the cluster load
+    pack_outage: true                     # legacy key: contingency unit is one 77 MWe module, not a six-module pack
+    seasonal_peak_factor: 1.0             # peak / average cluster load served from the grid connection; 1.0 = no extra state cost
+    backup_cap_mw_per_cluster: null       # null uses demand x backup_capacity_factor, never unlimited
+    backup_capacity_factor: 1.0           # finite proxy, not observed hosting capacity
+    backup_independent_of_outside_availability: false
+    outside_capacity_mw_per_cluster: null # null uses demand x outside_capacity_factor
+    outside_capacity_factor: 1.2
+    receiving_node_capacity_factor: 2.0   # shared receiving-node reservation proxy
+    reservation_basis: standalone_batch  # frozen contracts do not rely on unexecuted future orders
+  existing_load_turnover: {case: open, turnover_years: 10}   # open | gradual | new_only | cohort | evidence (cohorts from supply_cohorts)
+  migration_case: M0
+  migration_penalty_usd_per_mwh: 1.0
+  migration_receiving:
+    mode: workload_routing               # not permanent data-center relocation
+    min_fibre_access_score: 0.05          # transparent PeeringDB access proxy, not measured fiber capacity
+    spare_capacity_share: 0.2            # used only without observed receiving_spare_capacity_mw
+  unserved_energy_usd_per_mwh: 10000.0    # explicit unavailable energy penalty, not an outside price
+  peak_shortfall_usd_per_mw_yr: 10000000.0
+  demand_basis: expected                  # expected (nominal x realization probability) | nominal
+  spatial_constraints: true               # experiment A: false relaxes edge eligibility and edge caps
+  deadline_constraints: true              # experiment A: false relaxes earliest-order years and interconnection lead times
+  outside_options:                        # each option: delivered adder, clean-firm flag, own emissions (carbon price applies per option), availability
+    grid:            {adder_usd_per_mwh: 0.0,  clean_firm: false, emission_t_per_mwh: 0.35, availability_delay_years_by_state: {default: 0}}
+    grid_cfe_247:    {adder_usd_per_mwh: 25.0, clean_firm: true,  emission_t_per_mwh: 0.05}   # 24/7 CFE portfolio premium (assumption; priors: outside_cfe_adder)
+    gas_ccs:         {adder_usd_per_mwh: 45.0, clean_firm: true,  emission_t_per_mwh: 0.05}   # whether gas+CCS satisfies the clean-firm standard is a structural choice; not offered while supply_paths has no gas_ccs technology (the run warns)
+  wtp:                                    # buyer value above the outside option: counted only for attributes the outside option lacks
+    cfe_premium_usd_per_mwh_by_tier: {H: 15.0, H-AI: 15.0, default: 0.0}
+    speed_premium_usd_per_mwh: 20.0       # applies only when SMR delivery precedes the outside option's availability year
+  participation:                          # finance-feasible planning (default); enabled: false = technical optimum without participation constraints
+    enabled: true
+    buyer_bill_constraint: true
+    buyer_pooling: individual             # each contract price <= buyer cap; pooled procurement requires a separate allocator
+    project_npv_filter: true              # batch NPV >= 0 at the buyer cap (cost-recovery PPA <= cap)
+    public_budget_usd: null
+    public_budget_basis: commitment_pv   # ITC + actual-contract PTC + grants; PV to model start year
+    manufacturer_min_batch: {}            # ipwr77 -> minimum modules per year if any are ordered (empty = no minimum)
+  solver:
+    name: gurobi
+    io: lp                                # Gurobi transport: lp (LP file, full double precision; the validated national path) | python
+                                          # (gurobi_direct; segfaulted transferring the 22 M-variable national model)
+    threads: 0                            # 0 = all physical cores for one national solve; fan-outs override per worker
+    # Termination: relative gap 1e-6 plus an absolute gap of 10 million USD (objective in 2024 real USD discounted to 2030; at a national
+    # objective of several 1e12 USD a 0.1 % relative gap alone would allow several 1e9 USD).
+    mip_gap: 0.000001                     # written as a decimal: YAML 1.1 reads 1e-6 as a string
+    mip_gap_abs_usd: 10000000
+    time_limit_s: 3600
+    license_min_days_remaining: 7         # refuse to start when the Gurobi licence expires within this many days
+    gurobi_params: {}                     # extra Gurobi parameters (name: value) forwarded verbatim; empty in production —
+                                          # the regression harness sets Method: 2 (barrier) because the default concurrent
+                                          # LP method is non-deterministic
+    run_memory_gb: 21                     # ceil(15.915 GiB national 2030 process-tree peak * 1.3); recalibrate for full trajectories/other draws
+    memory_reserve_gb: 100                # keep this much host/cgroup memory available; stop if the reserve is crossed
+    memory_fraction: 0.8                  # admission also requires estimate <= this fraction of available memory
+    memory_poll_s: 2                      # monitor this run and its children throughout loading, building and solving
+    memory_limit_gb: 400                  # provisional process-tree ceiling; monitoring cannot guarantee prevention of every OOM
+  evaluator_prescreen: {enabled: true, top_edges_per_site: 3, top_sites_per_cluster: 12}   # heuristic truncation for the MILP; check convergence with enabled: false
+  # Demand the screening reads: smr_serviceable = gated new load + convertible stock, the planner's own SMR delivery
+  # cap. In the planner's window screening it decides which subloads have any SMR-servable load;
+  # MC single-year screening also sizes packs and the minimum-stable-load test on it; T4 rows keep the full demand.
+  # envelope = the full demand including locked stock and residual load no edge may serve (convergence checks only).
+  screening_demand_scope: smr_serviceable
+  # Common calendar windows make case/MC outcomes comparable. Post-sunset windows
+  # remain a separate event-time diagnostic; set calendar_years: null to use that as the primary metric.
+  success_windows:
+    calendar_years: [[2040, 2044], [2045, 2049]]
+    offsets_after_sunset: [[5, 9], [10, 14]]
+    min_gwe: 0.3

@@ -1,0 +1,3 @@
+cost_tier,run_id,twin_run_id,uplift_below_usd_per_mwh_25d,required_uplift_usd_per_mwh_25d,bracket_proven_25d,threshold_total_modules_25d,uplift_below_usd_per_mwh_25d_no_colo,required_uplift_usd_per_mwh_25d_no_colo,bracket_proven_25d_no_colo,threshold_total_modules_25d_no_colo,first_order_year_plan_25d,colo_plants_plan_25d,ordered_gw_plan_25d,first_order_year_plan_25d_no_colo,colo_plants_plan_25d_no_colo,ordered_gw_plan_25d_no_colo
+mid,diag_p4_no_colo-0000,frontier_policy-0018,90.234375,91.40625,True,486.0,97.265625,98.4375,True,684.0,2044,2.0,37.422,2030,0.0,52.668
+low,diag_p4_no_colo-0001,frontier_policy-0025,51.5625,52.734375,True,1296.0,58.59375,59.765625,True,1362.0,2044,1.0,99.792,2030,0.0,104.874

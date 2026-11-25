@@ -1,0 +1,504 @@
+# Source registry of the data the pipeline reads: where each file came from, its version, retrieval date,
+# SHA-256 and licence, and whether this repository ships it (in_repository). Code does not read this file.
+schema_version: 1
+entries:
+- path: data/inputs/components/
+  kind: authors_compilation
+  source_url: compiled by the authors (two Excel workbooks; see the per-file entries)
+  source_version: see the per-file entries SMR-component-learning-rates-integrated-v1.0.xlsx and INL-RPT-24-77048-R1.xlsx
+    below
+  retrieved_utc: '2026-09-04'
+  sha256: per file (entries below); also recorded in data/processed/build_meta_site_inputs.json and each run_meta.json
+  license: see the per-file entries
+  notes: See data/inputs/components/README.md.
+  in_repository: true
+- path: data/raw/pnnl_datacenter_atlas/github_74ab37d5/im3_us_data_center_locations.gpkg
+  kind: raw_dataset
+  source_url: https://raw.githubusercontent.com/IMMM-SFA/datacenter-atlas/main/data_center_database/im3_us_data_center_locations.gpkg
+  source_version: IMMM-SFA/datacenter-atlas@74ab37d5 (2026-02-12, "Updated existing dc db, citation, doi link"); corresponds
+    to MSD-LIVE record p147s-4h760 v2026.02.09, DOI 10.57931/3017294
+  retrieved_utc: '2026-09-04'
+  sha256: 1c0d8c206eb2070785e594784fda90f615e6ed7fd9646d67e1a9de237b8cc9f4
+  license: ODbL-1.0 (OpenStreetMap-derived; share-alike applies to derived databases)
+  notes: Layers point (105), building (1239), campus (135); fields id,state,state_abb,state_id,county,county_id,operator,ref,name,sqft,lon,lat,type,geom.
+    No power-capacity field. Canonical citation Mongird et al., IM3 Open Source Data Center Atlas, MSD-LIVE.
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/iso_regions/dc_demand_by_region_iso_layer.geojson
+  kind: raw_dataset_secondary
+  source_url: https://services1.arcgis.com/4yjifSiIG17X0gW4/ArcGIS/rest/services/Data_Center_Demand_by_Region/FeatureServer/2/query?where=1%3D1&outFields=*&outSR=4326&f=geojson
+  source_version: Esri Urban Observatory feature layer "Independent_System_Operators_and_Non_ISOs_Regions" (HIFLD ISO polygons,
+    2019 peak/avg load, plus Current_DataCenter_ and Load_Forecast_DataCenter_MW fields of unstated origin); retrieved 2026-09-04
+  retrieved_utc: '2026-09-04'
+  sha256: 957ac48ea2b7bc96ecc5ce736fecb3ce3b52f3dc7b96f3fb62faeca0ea6c901f
+  license: HIFLD Open (public domain) for polygons per copyrightText; data-center fields unverified — use polygons only for
+    ISO assignment until provenance of the demand fields is established
+  notes: '11 polygons — MISO, SPP, PJM, ERCOT, CAISO, ISO-NE, NYISO, Southeast (non-ISO), West (non-ISO), Alaska, Hawaii.
+    Preferred replacement: original HIFLD "Independent System Operators" layer and HIFLD "Electric Retail Service Territories"
+    (utility -> control area) for border-accurate assignment.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/inputs/components/SMR-component-learning-rates-integrated-v1.0.xlsx
+  kind: authors_compilation
+  source_url: compiled by the authors from published learning evidence; public edition with the sheets the model reads
+  source_version: Integrated v1.0, compiled 2026-08-28 (component learning-rate assessment V2.2); public edition 2026-11-25
+    with identical numbers and reworded provenance labels
+  retrieved_utc: '2026-09-04'
+  sha256: 5f7da98a466ff1cebdc1aa1a0ad39834691c527df9351095339540edd66ec46d
+  license: CC-BY-4.0
+  notes: '55 GN-COA targets: 19 tier-A formal PERT/triangular priors (factory-manufacturing, site-labor and site-material
+    channels), 10 tier-B gated references (fail closed, recommended 0), 11 tier-C planning-value parent aggregates with provisional
+    child cost shares, 15 tier-D non-learning accounts (LR = 0 by construction). Sheets: README, Master LR Table, Formal Priors
+    (19), Child Weights, Conditional Gates, Non-Learning Models.'
+  in_repository: true
+- path: data/inputs/components/INL-RPT-24-77048-R1.xlsx
+  kind: public_report_data
+  source_url: https://gain.inl.gov/content/uploads/4/2024/06/INL-RPT-24-77048-R1.xlsx (companion cost workbook of Idaho
+    National Laboratory report INL/RPT-24-77048 Rev. 1, Meta-analysis of advanced nuclear reactor cost estimations,
+    doi:10.2172/2371533; the file at this URL matched the original SHA-256 below on 2026-11-25)
+  source_version: INL-RPT-24-77048-R1
+  retrieved_utc: '2026-09-04'
+  sha256: 84f8f462bfa30045d1bd3e50472ce7694cf6616b261b580c4a56ef47f412b856
+  license: U.S. Department of Energy public report data (INL)
+  notes: 'MASTER_DATA_MAPPED/ESCALATED/NORMALIZED/PROCESSED: 50 design cost blocks x 4 columns (Factory Equipment, Site Labor,
+    Site Material, Total), GN-COA levels L1-L4 in columns B-G. Factory/site splits populated only in MASTER_DATA_MAPPED for
+    EEDB PWRs, SMBWR 290 MWe FOAK (2023$), MMNC 74 MWe x12 FOAK (2022$), AP1000, ABR1000 and MHTGR variants (1992$). Also
+    L2 Analysis %, Learning Rates, Deployment Scenarios, O&M_*, Backend, COA_Mappings. Public copy: document properties, comment-author
+    names and account ids, local paths of external links (only the linked file name is kept) and printer device names removed
+    from the package metadata; worksheets and cached values are byte-identical to the downloaded workbook (SHA-256
+    47ad9efdb450507c025760f6ac645c5bfe302dc6f140fdf74ba8de5d40c5089e). INL has since revised the report (Rev. 2).'
+  in_repository: true
+- path: data/raw/geo/hifld_electric_retail_service_territories.gpkg
+  kind: raw_dataset
+  source_url: https://services3.arcgis.com/OYP7N6mAJJCyH6hd/arcgis/rest/services/Electric_Retail_Service_Territories_HIFLD/FeatureServer/0/query
+    (2 pages of 2000, f=geojson, outSR=4326)
+  source_version: HIFLD Electric Retail Service Territories (ORNL/DOE-CESER), hub record last updated 2022-10-24; 2,931 polygons
+  retrieved_utc: '2026-09-04'
+  sha256: 8cf5cf8a7ba21d7eb0642d31eaf6dc8ed8d74f2380655107699b6074ba68a439
+  license: HIFLD Open (public domain)
+  notes: Fields NAME, STATE, TYPE, CNTRL_AREA, HOLDING_CO ...; used for point -> balancing authority / utility -> ISO zone.
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/geo/epa_ipm_v6_regions.zip
+  kind: raw_dataset
+  source_url: https://www.epa.gov/sites/default/files/2019-08/ipm_v6_regions.zip
+  source_version: EPA IPM v6 (May 2019) model regions, shapefile IPM_Regions_201770405.shp, 64 US regions
+  retrieved_utc: '2026-09-04'
+  sha256: bf44cfbe3c71a0a756f3dd3f6182e02d4e77cc7271373b4fa13fb51ab5c41833
+  license: US EPA public domain
+  notes: Coarse fallback regions (PJM_*, MIS_*, NY_Z_*, SPP_*, WECC_*).
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/geo/ercot_load_zones_icf.geojson
+  kind: raw_dataset
+  source_url: https://services3.arcgis.com/fwwoCWVtaahwlvxO/arcgis/rest/services/ERCOT_Load_Zones/FeatureServer/7/query?where=1%3D1&outFields=*&outSR=4326&f=geojson
+  source_version: 'ArcGIS item d2cbeefd41ad44838e100092ebc010c6 (ICF, 2022-06-15): 4 competitive load zones Houston/North/South/West'
+  retrieved_utc: '2026-09-04'
+  sha256: b4e26a40f2364d65f97eba6e71f7930d47feb087f750e06166ef06253a6c8946
+  license: not stated on the item (unofficial); internal assignment only, cross-check with ERCOT map
+  notes: NOIE zones (AEN, CPS, LCRA, RAYBN) come from HIFLD utility names.
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/geo/nyiso_zones_nypa.geojson
+  kind: raw_dataset
+  source_url: https://services1.arcgis.com/Lsfphzk53dXVltQC/arcgis/rest/services/NYISO_Zones/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson
+  source_version: NYPA NYISO_Zones feature service (11 zones A-K)
+  retrieved_utc: '2026-09-04'
+  sha256: a4e536a36350ad06291f4908d0d19102667484405e2b63cb0c1282449c620e99
+  license: Property of the New York Power Authority; internal assignment only, do not redistribute or publish as a figure
+  notes: Publication figures must be redrawn from public sources (IPM NY_Z_* or NYISO zone map PDF).
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/lmp_native/ercot/DAMLZHBSPP_2024.zip
+  kind: raw_dataset
+  source_url: https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1065468714
+  source_version: ERCOT NP4-180-ER Historical DAM Load Zone and Hub Prices, 2024 (xlsx, monthly sheets)
+  retrieved_utc: '2026-09-04'
+  sha256: b9fd0b9aa9ec83376c6385c91416174857ca6ba556c6df08e942a2f98b89af65
+  license: ERCOT public market information
+  notes: '15 settlement points: HB_* (7) and LZ_* (8); Central prevailing time with repeated-hour flag.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/lmp_native/ercot/DAMLZHBSPP_2025.zip
+  kind: raw_dataset
+  source_url: https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1177667469
+  source_version: ERCOT NP4-180-ER Historical DAM Load Zone and Hub Prices, 2025
+  retrieved_utc: '2026-09-04'
+  sha256: 30df71ebb306bbe8c6cc075598d2e5bd47079b8ab9e0442979f3331353618320
+  license: ERCOT public market information
+  notes: As above.
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/lmp_native/
+  kind: raw_dataset
+  source_url: ISO-native public archives via gridstatus 0.30.1 library (NYISO MIS zonal DA, ISO-NE web services DA hourly,
+    CAISO OASIS PRC_LMP DAM, MISO da_expost_lmp daily CSV) and PJM Data Miner 2 da_hrl_lmps (free subscription key); per-file
+    records in data/provenance/lmp_native_fetch_log.jsonl
+  source_version: calendar 2024 for NYISO, ISO-NE, CAISO, MISO and PJM, pulled 2026-09-04 (ERCOT 2024 and 2025 annual zips
+    are separate entries above)
+  retrieved_utc: '2026-09-04'
+  sha256:
+    data/raw/lmp_native/caiso_da_zonal_2024.parquet: b03079613d584873848479312c6cc9804e9c1905bece42fd7e8494687e2ff234
+    data/raw/lmp_native/isone_da_zonal_2024.parquet: 98bd71bc6a6e641ba680296d12a2f70f57098975471799b20f152be365de3184
+    data/raw/lmp_native/miso_da_zonal_2024.parquet: a22bdd5688d4109bf7a34d4176be13d6432a76aa469cd23873ebfddf090f4503
+    data/raw/lmp_native/nyiso_da_zonal_2024.parquet: a371e2f2adaf506c25d35cf86bb853d647c6abdcd8b20628f6837c502f438b8e
+    data/raw/lmp_native/pjm_da_zonal_2024.parquet: 4be7c5920ec3b5ec56d629bd81db5307e18289a9efcb876d4a9e569d1af23660
+  license: ISO/RTO public data terms
+  notes: Fetched by scripts/fetch_native_zonal_da_lmp.py and scripts/fetch_pjm_dm2_zonal_da_lmp.py; zero GridStatus hosted-API
+    rows consumed.
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/eia861/f8612024.zip
+  kind: raw_dataset
+  source_url: https://www.eia.gov/electricity/data/eia861/zip/f8612024.zip
+  source_version: EIA-861 Annual Electric Power Industry Report, 2024 final (files dated 2025-10-06/12-02)
+  retrieved_utc: '2026-09-04'
+  sha256: 77ce49c60ac5a6bad50c442fc401aad5404a21da875dc5cbaba353af5ede54de
+  license: US EIA public domain
+  notes: 'Sales_Ult_Cust_2024.xlsx: utility x state revenue/sales/customers by class; industrial revenue per MWh is the delivered-price
+    level for non-ISO sites.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/inputs/datacenters/US_data_center_capacity_inventory_2026-09-04.xlsx
+  kind: authors_compilation
+  source_url: compiled by the authors from Cleanview (https://www.cleanview.co/data-centers/us), Compute Atlas (https://www.compute-atlas.com/api/facilities),
+    Server Country (https://servercountry.org/data/all_projects.json), Epoch AI (https://epoch.ai/data/ai-data-centers), EPRI
+    Powering Intelligence (https://powering-intelligence.epri.com/dashboard/) and operator first-party disclosures
+  source_version: retrieval cut-off 2026-09-04
+  retrieved_utc: '2026-09-06'
+  sha256: e588884caa80249cede6e67e8023a63caca21258b63cc04993ef6242212ad1f5
+  license: mixed — CC-BY-4.0 for Compute Atlas (attr. Edward Kubiak / Compute Atlas), Server Country (attr. Bommarito, Jillian
+    & Michael James 2026) and Epoch AI; EPRI public report/dashboard; Cleanview and Data Center Map public pages; operator
+    first-party disclosures. Aterio and S&P DCKB not licensed and not obtained.
+  notes: 'Observed US data-center capacity records (the PNNL atlas has no MW field); source of the PNNL capacity-table observation
+    ledger and of the national master table backbone and links, which read 5 sheets (一手容量, Epoch美国, Cleanview, ComputeAtlas,
+    ServerCountry). 10 sheets: 一手容量 (83 operator disclosures, 6 same-campus groups merged), Epoch美国 (75 AI facilities, IT
+    and whole-site split), Cleanview (3,376 records, 2,943 with MW), ComputeAtlas (1,124 data_center rows, 535 with capacity),
+    ServerCountry (1,048 rows, 859 with Power), 未来时间节点 (75 post-cut-off milestones), EPRI州情景 (1,275 state-year-scenario rows,
+    Nominal = IT not nameplate), 各州来源汇总 (51), plus 阅读说明 and 来源与口径. Capacity bases are NOT harmonised and the layers overlap:
+    never sum across sheets.'
+  in_repository: false
+  in_repository_note: 'not redistributed: facility-level records under third-party terms'
+- path: data/raw/geo/census_gazetteer_2024/
+  kind: raw_dataset
+  source_url: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/
+  source_version: US Census Bureau 2024 Gazetteer Files (2024_Gaz_place_national.zip, 2024_Gaz_cousubs_national.zip, 2024_Gaz_counties_national.zip)
+  retrieved_utc: '2026-09-09'
+  sha256: place cf262fc92b2326f7a8c62a89d156a60eb17d64d6d35f7a62310c43bb08972c06; cousubs 5b9404979bdd978f6eaf6b37dc2bd995f9aedbdbfac1fe7c98c407bc1a337f75;
+    counties 3c337402b5c6e8d5aa26b4278ccf4edc8989f2683765b3ffbf22296cdb2df3a0
+  license: US Census Bureau public domain
+  notes: Internal-point centroids of places, county subdivisions and counties; used by src/smr_dc_learning/datacenters/sources.py
+    to place capacity records that carry only a city or county (coordinate_precision = centroid_only).
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/inputs/datacenters/evidence/manual_capacity_evidence_2026-09-09.csv
+  kind: curated_evidence
+  source_url: per-row source_url (operator pages, SEC filings, press releases, tracker pages)
+  source_version: compiled 2026-09-09 (36 primary-sheet crosswalk rows + 23 web-search rows)
+  retrieved_utc: '2026-09-09'
+  sha256: 6f8a3a28c0023de031be32a292e5da0e15e8965f268e128075f4691ae7293a84 (version read by the 25d build)
+  license: facts cited from public sources; see per-row URL
+  notes: Tier A_primary evidence for the PNNL capacity table; pnnl_keys pipe-separated. A hashed input of the capacity and
+    national-table builds; on 2026-10-22 four capacity_basis cells (EV-P-018/050/052/054) were corrected in place, so the
+    2026-09-09 builds record the earlier version  and 25d the current one. New corrections go into a new, version-suffixed
+    file.
+  in_repository: false
+  in_repository_note: 'not redistributed: facility-level records under third-party terms'
+- path: data/raw/siting/nlcd/
+  kind: raw_dataset
+  source_url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_LndCov_2024_CU_C1V1.zip
+  source_version: USGS EROS, Annual NLCD Collection 1 (Land Cover, CONUS, 2024, C1V1)
+  retrieved_utc: '2026-09-09'
+  sha256: Annual_NLCD_LndCov_2024_CU_C1V1.zip f317c2878d7a3b7b… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain (USGS)
+  notes: 'land cover majority and fractions; residence/structure proxy; grid definition. Method: http file; retrieved 2026-09-09.
+    Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/padus/
+  kind: raw_dataset
+  source_url: https://www.sciencebase.gov/catalog/item/6759b67ed34edfeb8710a3db ; https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e
+  source_version: USGS Gap Analysis Project, PAD-US 4.1 Raster Analysis (CONUS, 30 m) and Full Inventory geodatabase
+  retrieved_utc: '2026-09-09'
+  sha256: PADUS4_1Geodatabase.zip 62ed113335e35950…; PADUS4_1_Raster_CONUS.zip c830855c92f8599d… (prefixes; full SHA-256 in
+    data/provenance/siting_raw_manifest.json)
+  license: public domain (USGS)
+  notes: 'GAP status, designation type, manager type, easements, military and tribal fractions. Method: http file; retrieved
+    2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/tiger/
+  kind: raw_dataset
+  source_url: https://www2.census.gov/geo/tiger/TIGER2024/ ; https://www2.census.gov/geo/docs/reference/ua/ua_list_all.txt
+  source_version: US Census Bureau TIGER/Line 2024 (state, county, urban areas 2020, primary roads, rails, military, AIANNH)
+    + 2020 Urban Area list (ua_list_all.txt)
+  retrieved_utc: '2026-09-09'
+  sha256: tl_2024_us_aiannh.zip 75e7bc8ccc1799f4…; tl_2024_us_cbsa.zip ea2f40fcd9ecf466…; tl_2024_us_county.zip 04e668d3502757c8…;
+    tl_2024_us_mil.zip 13121b7c5c8b4e58…; tl_2024_us_primaryroads.zip 10ecc0a5978ac8f7…; tl_2024_us_rails.zip 49469e64503eb9eb…
+    (+2 more, full list in data/raw/siting/manifest.json) (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'jurisdiction rasters, CONUS mask, urban areas (population-centre proxy), roads, rail, military, tribal. Method:
+    http files; retrieved 2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/3dep/
+  kind: raw_dataset
+  source_url: https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/
+  source_version: USGS 3D Elevation Program, 1 arc-second seamless DEM tiles (TNM staged products)
+  retrieved_utc: '2026-09-09'
+  sha256: manifest.json f1e1bc0960fa02bd… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'elevation, slope (max/mean of 30 m slopes per 90 m cell). Method: S3 tile download (1,168 CONUS tiles, 51 GB); retrieved
+    2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/nshm/
+  kind: raw_dataset
+  source_url: https://www.sciencebase.gov/catalog/item/64ff886dd34ed30c2057b4d9
+  source_version: USGS 2023 50-State National Seismic Hazard Model, uniform-hazard PGA contours (2/5/10 % in 50 yr, BC site
+    class)
+  retrieved_utc: '2026-09-09'
+  sha256: US_2023_HazardMaps.zip 1a17d8bb16cd249d…; US_PGA_2Pct_5Pct_10Pct_50Yrs_BC.zip b7c5106b66398776… (prefixes; full
+    SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'PGA 2 % in 50 yr class raster. Method: http file; retrieved 2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/qfaults/
+  kind: raw_dataset
+  source_url: https://earthquake.usgs.gov/static/lfs/nshm/qfaults/Qfaults_GIS.zip
+  source_version: USGS Quaternary Fault and Fold Database (GIS shapefiles, 2020 release)
+  retrieved_utc: '2026-09-09'
+  sha256: Qfaults_GIS.zip 447eadc592625671… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'distance to active / late-Quaternary / any fault traces. Method: http file; retrieved 2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/nid/
+  kind: raw_dataset
+  source_url: https://nid.sec.usace.army.mil/api/nation/gpkg
+  source_version: USACE National Inventory of Dams (national GeoPackage)
+  retrieved_utc: '2026-09-09'
+  sha256: nid_nation.gpkg ef7695bc2bc72fc3… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'distance to high/significant-hazard dams and large-storage dams. Method: http file; retrieved 2026-09-09. Status:
+    retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/nwi/
+  kind: raw_dataset
+  source_url: https://documentst.ecosphere.fws.gov/wetlands/data/State-Downloads/
+  source_version: USFWS National Wetlands Inventory, state geodatabases (48 states + DC)
+  retrieved_utc: '2026-09-09'
+  sha256: AL_geodatabase_wetlands.zip 6cbf49d636ae2921…; AR_geodatabase_wetlands.zip 5682e296c0a33224…; AZ_geodatabase_wetlands.zip
+    10504108ae922924…; CA_geodatabase_wetlands.zip 8e4e12ae7f98d0dc…; CO_geodatabase_wetlands.zip 6313e1fa70b13fed…; CT_geodatabase_wetlands.zip
+    417ec34e82f34434… (+43 more, full list in data/raw/siting/manifest.json) (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'wetland and deepwater fractions (30 m rasterisation). Method: http files (49 zips, 31 GB); retrieved 2026-09-09.
+    Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/crithab/
+  kind: raw_dataset
+  source_url: https://ecos.fws.gov/docs/crithab/crithab_all/crithab_all_layers.zip
+  source_version: USFWS ECOS critical habitat (all species, polygons)
+  retrieved_utc: '2026-09-09'
+  sha256: crithab_all_layers.zip 6578fe59f54cf424… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'critical habitat mask. Method: http file; retrieved 2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/{nps_nrhp_polygons,nps_nrhp_points}/
+  kind: raw_dataset
+  source_url: https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer
+  source_version: National Park Service, National Register of Historic Places locations (polygons 19,476; points 72,668)
+  retrieved_utc: '2026-09-09'
+  sha256: manifest.json b6e44cb205389ee1…; manifest.json c12e0c495cf4964f… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'NRHP mask (polygons + 100 m point buffers). Method: ArcGIS REST paged query; retrieved 2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/{faa_airports,faa_runways}/
+  kind: raw_dataset
+  source_url: https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/US_Airport/FeatureServer/0 ; .../Runways/FeatureServer/0
+  source_version: FAA Aeronautical Data Delivery Service (Airports 19,535; Runways 23,368)
+  retrieved_utc: '2026-09-09'
+  sha256: manifest.json 36c04ae9e6b6781a…; manifest.json 396da59a616a18be… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain (FAA)
+  notes: 'airport classes by longest runway (14 CFR 77 notice geometry), heliports. Method: ArcGIS REST paged query; retrieved
+    2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/hifld_transmission/
+  kind: raw_dataset
+  source_url: https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0
+  source_version: HIFLD "U.S. Electric Power Transmission Lines" archive copy (Federal_User_Community, 94,619 lines) — HIFLD
+    Open retired 2025-08
+  retrieved_utc: '2026-09-09'
+  sha256: manifest.json 190426f0e1c770a5… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public (HIFLD Open licence); archive snapshot, date not declared
+  notes: 'distance to transmission (all / >= 100 kV / >= 230 kV). Method: ArcGIS REST paged query; retrieved 2026-09-09. Status:
+    retrieved. 32 % of lines have no voltage; substations not available'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/{hifld_gas_pipelines,hifld_crude_pipelines,hifld_hgl_pipelines,hifld_product_pipelines}/
+  kind: raw_dataset
+  source_url: https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/
+  source_version: HIFLD archive copies of natural gas (32,892), crude (236), HGL (133) and petroleum product (329) pipelines
+  retrieved_utc: '2026-09-09'
+  sha256: manifest.json edc5150bf56a5d62…; manifest.json 3f86123ddab53064…; manifest.json 13669a9ab4d61bdf…; manifest.json
+    0579b6f0073a7758… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public (HIFLD Open licence)
+  notes: 'distance to pipelines (external hazard screen). Method: ArcGIS REST paged query; retrieved 2026-09-09. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/eia860/
+  kind: raw_dataset
+  source_url: https://www.eia.gov/electricity/data/eia860/xls/eia8602024.zip
+  source_version: EIA Form 860 2024 final (Plant, Generator operable / proposed / retired)
+  retrieved_utc: '2026-09-09'
+  sha256: eia8602024.zip 0aaae04812cd4ab8… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'operating/retired coal, nuclear, >= 100 MW plants; brownfield candidates table. Method: http file; retrieved 2026-09-09.
+    Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/frs/
+  kind: raw_dataset
+  source_url: https://ordsext.epa.gov/FLA/www3/state_files/national_single.zip
+  source_version: EPA Facility Registry Service national single file (2.7 GB CSV)
+  retrieved_utc: '2026-09-09'
+  sha256: national_single.zip 20296ac41aca6255… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'distance to TRI facilities (industrial hazard proxy). Method: http file; retrieved 2026-09-09; filtered to TRI facilities
+    (RMP program facilities are not in the public file). Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/{bts_waterway_lines,bts_waterway_nodes}/
+  kind: raw_dataset
+  source_url: https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Waterway_Networks/FeatureServer
+  source_version: USDOT BTS National Transportation Atlas Database, National Waterway Network lines and nodes
+  retrieved_utc: '2026-09-09'
+  sha256: manifest.json c7b758471be28ba0…; manifest.json 795254cd30cbdfc6… (prefixes; full SHA-256 in data/provenance/siting_raw_manifest.json)
+  license: public domain
+  notes: 'distance to navigable waterways (GRIDCERF heavy-haul / barge access). Method: ArcGIS REST paged query; retrieved
+    2026-09-10. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/siting/ssp_population_hauer_osf/SSP_asrc.zip
+  kind: raw_dataset
+  source_url: https://osf.io/download/uh5sj/
+  source_version: Hauer 2019 Scientific Data / OSF DOI 10.17605/OSF.IO/9YNFC; file SSP_asrc.zip
+  retrieved_utc: '2026-09-16'
+  sha256: 4ab60a4aaea73cf221c3975cbb6192c80a46cff8f5e1d694e8b186a4d3b4aca2
+  license: CC BY 3.0 data licence per project README
+  notes: 'county-level population projections by SSP, county, year, age, sex, and race, 2020-2100; archive contains SSP_asrc.csv
+    (871,373,054 bytes). Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/grid/lbnl_queued_up/2026/LBNL_Ix_Queue_Data_File_thru2025.xlsx
+  kind: raw_dataset
+  source_url: https://emp.lbl.gov/publications/queued-2026-edition-characteristics
+  source_version: LBNL / GridTracker Queued Up 2026 Edition data file, through end of 2025; workbook has 43 sheets
+  retrieved_utc: '2026-09-16'
+  sha256: 794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6
+  license: CC BY 4.0
+  notes: 'generation-side interconnection queue workbook, not load interconnection or data-center hosting capacity. Downloaded
+    manually. Status: retrieved.'
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/geo/cb_2023_us_state_5m.zip
+  kind: raw_dataset
+  source_url: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_5m.zip
+  source_version: US Census Bureau Cartographic Boundary Files 2023, states, 1:5,000,000
+  retrieved_utc: '2026-09-08'
+  sha256: 0f606018e81fe99a204d08aa7ac1f8d00516143ddc95900b79eeecfee65da8c3
+  license: US Census Bureau public domain
+  notes: State outlines for state-label checks of the data-center ledger and the state nodes of the demand inventory. Download
+    record in data/raw/geo/cb_2023_us_state_5m.source.json.
+  in_repository: true
+- path: data/raw/geo/epa_ipm_v6_regions/
+  kind: raw_dataset_extracted
+  source_url: extracted unchanged from data/raw/geo/epa_ipm_v6_regions.zip (entry above)
+  source_version: EPA IPM v6 model regions, shapefile parts IPM_Regions_201770405.*
+  retrieved_utc: '2026-09-04'
+  sha256:
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.cpg: 3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.dbf: 61f26436ba1c6b9fe1e3ba61eb7a9b396ed3883c18f995abfb94ebbf3681d3d5
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.prj: 93d3d5f7ff1673dd8228c2fd30c927002c24e73b333ec4fa2d5534d430f53a51
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.sbn: 3ffe0c3e211152917c9cac6174ac5bae6ae324af1ad2d3a0c42a70a77f09966d
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.sbx: d1e69f7919edd01660cb5f47af42c97a4ec4d59f3d3c1759e45583018bfa02d2
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.shp: 1e57ed14f175bc945cb72980d32cc527e48aa985856e1012cf38522bdc4319e8
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.shp.xml: fa2949a8aa0101bb667beb673ea9e2b021a6016d997b14d0ad629a6a07e7f3c2
+    data/raw/geo/epa_ipm_v6_regions/IPM_Regions_201770405.shx: 1b3d55689de5db0b932b3fe99afe72beaffec5d66ae45247380c18d819838cc3
+  license: US EPA public domain
+  notes: The integrated input build reads the extracted parts, not the zip.
+  in_repository: false
+  in_repository_note: 'not redistributed: download from source_url'
+- path: data/raw/lmp_reference/gridstatus_representative_da_lmp_2022_2025.parquet
+  kind: derived_snapshot
+  source_url: https://www.gridstatus.io (hosted API; hourly day-ahead prices of 24 hubs and zones, 2022-01-01 to 2026-01-01,
+    datasets caiso_lmp_day_ahead_hourly, ercot_spp_day_ahead_hourly, isone_lmp_day_ahead_hourly, miso_lmp_day_ahead_hourly,
+    nyiso_lmp_day_ahead_hourly, pjm_lmp_day_ahead_hourly, spp_lmp_day_ahead_hourly), retrieved for an earlier project of the
+    authors and imported unchanged on 2026-09-21
+  source_version: snapshot recorded in data/provenance/lmp_reference_import.json
+  retrieved_utc: '2026-09-21'
+  sha256: f2cdf8b1003812d7639695d76e420ee68c700afb8ccb26f91df7a496f33ff0d1
+  license: ISO/RTO data terms, retrieved through GridStatus
+  notes: Reference price series read by scripts/build_inputs.py (--reference-lmp-parquet).
+  in_repository: false
+  in_repository_note: 'not redistributed (ISO/RTO data retrieved through GridStatus): the locations are listed in
+    data/provenance/lmp_reference_import.json; a new retrieval needs a GridStatus API key and may differ, which the SHA-256
+    reveals'
+- path: data/inputs/datacenters/cleanview/
+  kind: web_snapshot
+  source_url: https://cleanview.co (public data-center tracker pages, fetched by scripts/dc_fetch_cleanview.py)
+  source_version: snapshot cleanview_2026-09-24.csv; counts and method in cleanview_2026-09-24_manifest.json
+  retrieved_utc: '2026-09-24'
+  sha256: 0178281a14d61a89fcec86f5122c125b79b81387c7836e6dfd61a434a170e3de (cleanview_2026-09-24.csv)
+  license: not stated; public web pages
+  notes: Fetched by scripts/dc_fetch_cleanview.py; the raw page cache is data/raw/cleanview/2026-09-24. A new fetch gives
+    a different snapshot.
+  in_repository: false
+  in_repository_note: 'not redistributed: facility-level records under third-party terms'
+- path: data/inputs/datacenters/aterio/
+  kind: third_party_restricted
+  source_url: Aterio, US Data Centers Dashboard (workbook, source snapshot dated 2026-06-01)
+  source_version: see aterio/manifest.json and aterio/README.md
+  retrieved_utc: '2026-09-08'
+  sha256: fa0935bd4f80a4ace9f5467a63319cc8eca54fc171f985e14a40384d06c9d241
+  license: proprietary; not redistributable
+  notes: Read by src/smr_dc_learning/datacenters/sources.py (load_aterio).
+  in_repository: false
+  in_repository_note: 'not redistributed: facility-level records under third-party terms'
+- path: data/inputs/datacenters/evidence/national_table_corrections.csv
+  kind: curated_evidence
+  source_url: per-row evidence URL
+  source_version: manual review of the national table (860 rows; actions keep, drop_duplicate, drop_not_load, drop_cancelled,
+    set_capacity, clear_capacity, unresolved)
+  retrieved_utc: n/a
+  sha256: 374bd43990b7302bc6009fdee25d4541a3392dfe70093b5daa1810541d9e9d1d (version read by the 25d build)
+  license: facts cited from public sources; see per-row URL
+  notes: Passed to scripts/dc_build_national_table.py --corrections; a hashed input of the 25d national table.
+  in_repository: false
+  in_repository_note: 'not redistributed: facility-level records under third-party terms'
+- path: data/inputs/datacenters/prior_release_2026-09-08/
+  kind: curated_evidence
+  source_url: project's 2026-09-08 independent facility registry (URL-verified capacities with PNNL feature keys)
+  source_version: independent_facility_registry_v3.csv (1,209 rows; only the 74 strict_verified rows are read)
+  retrieved_utc: '2026-09-08'
+  sha256: 48c20cc24400667bb88838a5d9a3f0c5fb8564b56ad6abdf02a8b3c34ea89aba
+  license: facts cited from public sources; see per-row URL
+  notes: Hashed input (verified_registry_evidence) of the PNNL capacity builds.
+  in_repository: false
+  in_repository_note: 'not redistributed: facility-level records under third-party terms'
+- path: data/inputs/datacenter_forecasts/
+  kind: curated_evidence
+  source_url: published US data-center electricity forecasts and EIA electricity price cases; every source with title, publisher,
+    date, URL and DOI in catalog.yaml and manifest.json
+  source_version: publication cutoff 2026-09-16; the retrieved source files (reports, dashboards) are not redistributed
+  retrieved_utc: '2026-09-16'
+  sha256: manifest.json and price_index.csv are hashed inputs of the integrated demand build (build_meta_anchor_demand.json)
+  license: per source in catalog.yaml
+  notes: Read by src/smr_dc_learning/integrated/macro_demand.py (load_forecast, select_price_index).
+  in_repository: true

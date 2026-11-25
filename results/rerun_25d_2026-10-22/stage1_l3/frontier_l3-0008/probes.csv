@@ -1,0 +1,10 @@
+uplift,met,status,modules,npv_usd,bound_usd,gap,wall_s,time_limit_s,time_limit_hit,undecided_starts,decided_by
+0.0,False,infeasible,,,,,32.44336182298139,120.0,False,,solve
+150.0,True,solution_limit,,,,,10.033418592065573,120.0,False,,solve
+75.0,False,infeasible,,,,,34.64044454926625,120.0,False,,solve
+112.5,True,solution_limit,,,,,25.79219704400748,120.0,False,,solve
+93.75,False,infeasible,,,,,379.8403698806651,120.0,False,,solve
+103.125,True,solution_limit,,,,,30.7191617959179,120.0,False,,solve
+98.4375,True,solution_limit,,,,,26.678185215219855,120.0,False,,solve
+96.09375,True,solution_limit,,,,,41.13241647090763,120.0,False,,solve
+94.921875,False,infeasible,,,,,923.3383536939509,480.0,False,,retry

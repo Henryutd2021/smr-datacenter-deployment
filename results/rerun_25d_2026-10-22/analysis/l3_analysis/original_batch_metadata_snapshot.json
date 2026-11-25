@@ -1,0 +1,31 @@
+{
+ "status": "done",
+ "view_of": "l3_frontiers",
+ "experiments": [
+  "frontier_l3"
+ ],
+ "n_runs": 36,
+ "n_done": 36,
+ "n_error": 0,
+ "expected_runs": 36,
+ "plan_sha256": "b85e364bc57a9d46ca9a480e489d9a46b19cfbca918ab244141e0a92b985e77e",
+ "execution_identity_sha256": "cb32425217f8dcace1972e39c818dc6c2879fd52e3970ec885264a56ad7e8492",
+ "execution_identity_end_sha256": "cb32425217f8dcace1972e39c818dc6c2879fd52e3970ec885264a56ad7e8492",
+ "execution_identity_unchanged": true,
+ "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+ "git_dirty": false,
+ "source_stages": {
+  "stage1_l3": {
+   "path": "results/rerun_25d_2026-10-22/stage1_l3",
+   "status": "done",
+   "n_runs": 40,
+   "n_error": 0,
+   "execution_identity_sha256": "cb32425217f8dcace1972e39c818dc6c2879fd52e3970ec885264a56ad7e8492",
+   "plan_sha256": "453eb734995f84a54401da1045456a3da060d6a22a1480e033e07819ad4a8f1a",
+   "workers": 40,
+   "wall_s": 6814.389405101072
+  }
+ },
+ "renamed_runs": null,
+ "note": "view built by make_views.py; the source stages' own experiments_meta.json files are the provenance record"
+}

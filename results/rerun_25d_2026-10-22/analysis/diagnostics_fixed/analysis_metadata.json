@@ -1,0 +1,102 @@
+{
+  "n_runs": 24,
+  "n_fuel_comparisons": 96,
+  "n_regional_group_rows": 50,
+  "national_regional_grid_totals_reconciled": true,
+  "original_inputs_unchanged": true,
+  "source_hashes": {
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/metadata.json": "ee5c3a9a0f4bc554dda0227e1a9136563718daeb8a475d5168c90de7c6709a47",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraint_summary.csv": "d8773a088a9937862ab3fbf186092dcecc9953a6a823d1edba83329aca40ec39",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/sustained_summary.csv": "86717fdb7f465335c8b9aeb7f06a8b2185ceea1fb240f3f80d85b1bf5c6f1ecb",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0000/annual_constraints.csv": "7b98db2e10dfd7064de938d3efae386727a3385b9e7811af2b47d432901e0537",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0001/annual_constraints.csv": "2e7604604a98ab2161588eee51593aec63b0e1c8e84a99a5c9dbf2c3745f825d",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0002/annual_constraints.csv": "252220cb06213c16c9280bf60ebff785d7963c12fa9587cfecb14214a4445586",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0003/annual_constraints.csv": "1ba3efa80a539cc231b1e9d9b0c4e3657a4442b8a84e70c523b9f0b314a50b6a",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0004/annual_constraints.csv": "d6f6ab78b28f5e08956f9b20e7a0490f1210cbfed656229be199a6eabf0d6066",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0005/annual_constraints.csv": "e23007ba512dc3ee9455cf32412eaea1e5916e0f0c9b8e5dbd77d2a39249b4ea",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0000/annual_constraints.csv": "31b9e8cdb1b3bd93a8b6c1f964abea273cec4fa127006d6456aecf65d69efca7",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0001/annual_constraints.csv": "b7297e53235dd8e4ec8bd53b658ebcc9a24badd489f17f23aabf50d7f7daa6d9",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0002/annual_constraints.csv": "6399c74572d8f7e006be6dac446273baef8da4218244b565182434fb9b5b9566",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0003/annual_constraints.csv": "9cc7ca508d866b691827e0c183e290ec2df71441907594c3686f5fcd1de06c3a",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0004/annual_constraints.csv": "5287d87b36408949fd052352757034db737caa8a14b325cea145c106a1ad8d89",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0005/annual_constraints.csv": "32b9e2c281eeefe2e7f4159fcb83b04bd0e9e491966e03213b33469ddb95366b",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0000/annual_constraints.csv": "d2be0ca3533382ad52ab00ed73f3bfe2ef66ab5080e1226ba919c257ccfa874e",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0001/annual_constraints.csv": "59aa2214ce5b693610b9819fa9a6ad2a9129707e3710f7bcb4a706c954799639",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0002/annual_constraints.csv": "bcc085c7e26ac81e41e582079dd5267f11d125f078e678775bde99719a555fd2",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0003/annual_constraints.csv": "b8a1ba47b4aec141e7d6c06a50e089a2c8d528b74aaf27a323d7d2eaddf09dfe",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0004/annual_constraints.csv": "bb640362f4f50e698ff1e7b2b0aa452664fbbef6ad445cc310ceb15533f86f73",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0005/annual_constraints.csv": "093bf98f194575d1dea48b3adda35f53521bc17d75589196fc92131cf64a0bef",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0000/annual_constraints.csv": "dd00f682eaafc20ce8a0536275e79499e455ad79eb9da1041229b7447b640fd1",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0001/annual_constraints.csv": "5b29055d687c860646d259f4b80c932d5eb820a05adbcf22d6ad2a615f1d4984",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0002/annual_constraints.csv": "5179b32da379f946c7f91b48ea324668038b98be5dd4b14be29dd618fff96727",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0003/annual_constraints.csv": "3b6ae6c5b1bd959826d34f424da6a6016f3ee7ddee85d893629bde638a3356d7",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0004/annual_constraints.csv": "166670fc6f182e7e8cc5983c3ff47502c7032783011d2c50b32a46971c591512",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0005/annual_constraints.csv": "ed0f979a1b81f743f11252227efbe3b1152cd5ead1e85631bdcc6406ce809017",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0000/diagnostics.json": "1d6e8a958e03d2261ad20d0e979b42464d14129d3c5ae02c527fa1b8485c961c",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0001/diagnostics.json": "c7d84c2cc4155aae94aafa2c1aa168bba300379ca70b39160f769d043411f814",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0002/diagnostics.json": "a8d51d626bcab0bed193849ba5afcc07aab405516a82b318e6e1c083e9c2ab4b",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0003/diagnostics.json": "eeecd19fcac960f5bd36dd1d827550d24f0cfa9c3b5ca485ce29ecf0512b8d18",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0004/diagnostics.json": "6b8728a0feaeff9bc17dda415808a5abdc9cd5bfa25117be825c998deaf18d2c",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_delta150-0005/diagnostics.json": "4bc50d06308d5022a43da7a2939f80e40a5806a3ba4647f1b0a10d6a025b7ede",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0000/diagnostics.json": "224121851ddfab737fb3618ccd88c8e829a35290adecb43a862d067d8f9468a3",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0001/diagnostics.json": "0bfa3b5ff926353d843fc57017adc26bc3b1f3f161b4886d2c8ee9c5afc29c1e",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0002/diagnostics.json": "93d3e357e89f70edfc7a220dddfe3d93feabb2164143a1f4d179a4357664a36e",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0003/diagnostics.json": "a0553f8e38f1f7fb6cc260dca23fcc622341be6444871d668b43dbad84c1ba25",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0004/diagnostics.json": "51017b0900ac9f15d7f2efd8b1b9d2e8d53b26c5845d158a416f769c59d7064e",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b1_threshold_plus20-0005/diagnostics.json": "28c6d0c5f3e81d3b893dc9d9d3913f3e41afa228bd7b459dd32b6a992e3e90a7",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0000/diagnostics.json": "ebf6d37188fee917208795c06e4a73993296204d439c281cc6887ef53199054a",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0001/diagnostics.json": "5ce3dee4d7f8786866924a3942f59f761d13a650fbea76f9e3e95e3bad92c402",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0002/diagnostics.json": "4f1264a171ff74d540e06d461b6bc0c339e46e4d592f712f1bafe70a2730915f",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0003/diagnostics.json": "9a3d487d2ea2e23453be6a1d7c4f8d41c46ea1ce300b6f8680b19cf2b0e5bf87",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0004/diagnostics.json": "c684c1346432139d770fadc8807cc8bbeff7a93c280c51de557b54c15327762e",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_delta150-0005/diagnostics.json": "72a715798d129365c2edc04071d322e2ae44f370148a4cb36d88be1818be0ee8",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0000/diagnostics.json": "da888cbb1025e0bd00f64f677efd546ea824cf603c2ec182a1a54a4fa1b81ed0",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0001/diagnostics.json": "e8a42cedd20c91607e0120184b5ecf6500ce0dc4dbef58bb9f83998041a7dee4",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0002/diagnostics.json": "5c198e9008dffb3e8c0ce12d3e1c69c6108a4411b8ef467243df5cd5f7a2a82e",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0003/diagnostics.json": "cddca381df1af9fc13a966a26b911bd5895f1ff65cb4642c39a89ec6e2aca718",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0004/diagnostics.json": "916527910aa544b6653f7966d38f8fdb7823277822fa7e43038317df31b6eaac",
+    "results/rerun_25d_2026-10-22/analysis/diagnostics_fixed/constraints/fixed_manufacturing/fixed_b2_threshold_plus20-0005/diagnostics.json": "ce853472196b528f670807ad2d3422427415e338a8601a60c6787834ca1247e4",
+    "results/rerun_25d_2026-10-22/analysis/fixed_manufacturing/manufacturing_summary.csv": "d0ea8b14aef928882406d0b15e42f6a45fe3ab4921beffb6f249e37256902c50",
+    "config/integrated/base.yaml": "a3a5daf2c20fb1e433b71a94b76be69626e8562820b46e3823aec69830d155ef",
+    "config/integrated/experiments.yaml": "9bdaa9fe7788c6212c2cba559fe71c52958184ddaeeeb2b1b568bf9ebf25fa49"
+  },
+  "supply_paths_thm_per_year": {
+    "base": {
+      "2030": 100.0,
+      "2035": 400.0,
+      "2040": 1000.0,
+      "2050": 2500.0
+    },
+    "fuel_half": {
+      "2030": 50.0,
+      "2035": 200.0,
+      "2040": 500.0,
+      "2050": 1250.0
+    }
+  },
+  "supply_path_status": "structural_assumption_not_observed_available_capacity",
+  "code_identity": {
+    "batches": {
+      "fixed_manufacturing": {
+        "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+        "git_dirty": false,
+        "code_snapshot": null
+      }
+    },
+    "batches_ran_from_clean_commits": true,
+    "fingerprint_evidence": {
+      "evidence": "studies/rerun_25d_2026-10-22/postprocess/model_fingerprints.json",
+      "accepted": true,
+      "code_sha256": "0b7d67b8efdfa3bcfb036ca7203e267a2a0b4cc22dc82bcaa6561289cadeff23",
+      "live_code_sha256": "0b7d67b8efdfa3bcfb036ca7203e267a2a0b4cc22dc82bcaa6561289cadeff23",
+      "n_runs": 497,
+      "n_match": 497,
+      "all_match": true,
+      "changed_files": []
+    },
+    "live_code_is_batch_code": true
+  },
+  "analysis_data_root": ".",
+  "no_solver_called": true,
+  "script_sha256": "b8f05f2d4838b8136d6b407650a951dc52238e02d72fddf971c31d0053511cb6"
+}

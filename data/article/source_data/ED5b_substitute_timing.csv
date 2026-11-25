@@ -1,0 +1,13 @@
+background,decision_perspective,policy,entry_lower_usd_per_mwh,entry_upper_usd_per_mwh,bracket_closed,competing_clean_supply_year
+Mid-cost component learning,Coordinated deployment,Reference ITC,84.375,85.5469,True,2034
+Mid-cost component learning,Coordinated deployment,Reference ITC,84.375,85.5469,True,2040
+Mid-cost component learning,Coordinated deployment,Reference ITC,84.375,85.5469,True,2045
+Mid-cost component learning,Coordinated deployment,ITC + carbon price,55.0781,56.25,True,2034
+Mid-cost component learning,Coordinated deployment,ITC + carbon price,37.5,38.6719,True,2040
+Mid-cost component learning,Coordinated deployment,ITC + carbon price,21.0938,22.2656,True,2045
+Low-cost 20% system learning,Coordinated deployment,Reference ITC,29.2969,30.4688,True,2034
+Low-cost 20% system learning,Coordinated deployment,Reference ITC,29.2969,30.4688,True,2040
+Low-cost 20% system learning,Coordinated deployment,Reference ITC,29.2969,30.4688,True,2045
+Low-cost 20% system learning,Coordinated deployment,ITC + carbon price,,0,True,2034
+Low-cost 20% system learning,Coordinated deployment,ITC + carbon price,,0,True,2040
+Low-cost 20% system learning,Coordinated deployment,ITC + carbon price,,0,True,2045

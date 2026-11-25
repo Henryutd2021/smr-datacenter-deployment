@@ -1,0 +1,59 @@
+# Capacity-to-load factors used by the national inventory and announced projects.
+# IT capacity × occupancy × utilization × operating PUE = average facility load.
+# Existing stock is calibrated once, against the macro vintage in demand_projection.py.
+# price_stack supplies the current integrated outside-option price adders.
+load_tiers:
+  tiers:
+    H-AI:
+      occupancy: 0.9
+      utilization: 0.7
+      pue: 1.15
+    H:
+      occupancy: 0.9
+      utilization: 0.65
+      pue: 1.15
+    W:
+      occupancy: 0.9
+      utilization: 0.55
+      pue: 1.35
+    R:
+      occupancy: 0.8
+      utilization: 0.5
+      pue: 1.5
+    E:
+      occupancy: 0.6
+      utilization: 0.35
+      pue: 1.65
+    C:
+      occupancy: 0.9
+      utilization: 0.8
+      pue: 1.1
+      excluded: true
+price_year: 2024                          # year (and dollar year) of the zonal LMP and EIA-861 price levels
+# Adders are converted to model.cost_basis_year with price_index (config/integrated/base.yaml) when outside prices are built.
+price_stack:
+  dollar_year: 2024                       # delivery adders are analyst assumptions stated in 2024 USD
+  delivery_adder_usd_per_mwh:             # keyed by ISO, then state, then default
+    default: 8.0
+    ERCOT: 8.23                           # ERCOT 4CP transmission rate 66.76 USD/kW-yr (2025, NRG 2025-02-25) at load factor 0.9 = 8.47 USD/MWh 2025, in 2024 USD
+    CA: 8.0
+  # Capacity-auction clearing prices, nominal USD/MW-day, keyed by the first year of the June-May delivery year:
+  # PJM Base Residual Auction RTO price (2026/27-2028/29 cleared at the price-collar cap); ISO-NE Forward Capacity
+  # Auction rest-of-pool price (FCA 14-18, USD/kW-month x 12000/365; FCA 18 is the last forward auction).
+  capacity_auction_usd_per_mw_day:
+    PJM: {2023: 34.13, 2024: 28.92, 2025: 269.92, 2026: 329.17, 2027: 333.44, 2028: 325.00}
+    ISONE: {2023: 65.79, 2024: 85.84, 2025: 85.18, 2026: 85.15, 2027: 117.70}
+  # Capacity-price cases; ISOs a case does not list get no capacity adder. demand.price_projection.capacity_price_case
+  # (config/integrated/national_demand.yaml) selects the case of the input build; an experiment cell that selects
+  # another case swaps the adder at run time (experiment R_capacity_price).
+  capacity_price_cases:
+    C_recent_auctions:     # central: mean of the three latest auctions, each deflated with its delivery period
+      PJM: {delivery_years: [2026, 2027, 2028]}
+      ISONE: {delivery_years: [2025, 2026, 2027]}
+    B_calendar_2024:       # the LMP's own period: Jan-May 2024 at the 2023/24 price, Jun-Dec 2024 at the 2024/25 price
+      PJM: {calendar_year: 2024}
+      ISONE: {calendar_year: 2024}
+    D_pjm_uncapped:        # PJM 2028/29 without the price collar (PJM no-collar simulation); ISO-NE as in C
+      PJM: {delivery_years: [2028], usd_per_mw_day: {2028: 554.72}}
+      ISONE: {delivery_years: [2025, 2026, 2027]}
+  capacity_load_factor: 0.9

@@ -1,0 +1,64 @@
+{
+  "batch": {
+    "status": "done",
+    "n_runs": 292,
+    "identity_unchanged": true,
+    "execution_identity_sha256": "33ddfe28ab4356cba8a79c7805431425869115286eab98fd7e899a5c5ac57136",
+    "source_snapshot": null,
+    "snapshot_identity_sha256": null,
+    "wall_s": null,
+    "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+    "git_dirty": false,
+    "git_dirty_paths": [],
+    "source_stages": {
+      "stage1_main": {
+        "path": "results/rerun_25d_2026-10-22/stage1_main",
+        "status": "done",
+        "execution_identity_sha256": "33ddfe28ab4356cba8a79c7805431425869115286eab98fd7e899a5c5ac57136",
+        "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+        "git_dirty": false,
+        "git_dirty_paths": [],
+        "n_runs": 298,
+        "n_error": 0,
+        "n_worker_died": 0,
+        "workers": 22,
+        "wall_s": 1333.372525641229
+      }
+    }
+  },
+  "outcome_counts": {
+    "zero_deployment_optimal": 92,
+    "deployment_optimal": 6,
+    "frontier_bracket_proven": 182,
+    "frontier_above_search_limit_proven": 4,
+    "frontier_at_zero_proven": 8
+  },
+  "threshold_status_counts": {
+    "optimal": 37,
+    "time_limit": 3
+  },
+  "n_duplicate_groups": 24,
+  "duplicate_consistency_counts": {
+    "identical_values": 13,
+    "identical_brackets": 11
+  },
+  "anomalies": []
+}
+{
+  "validation": {
+    "frontiers": 194,
+    "ordinary_plans": 98,
+    "threshold_plans": 40,
+    "probe_verdicts": 1654,
+    "source_probe_verdicts_match_frozen_semantics": true,
+    "exported_plants_match_summary_modules": true,
+    "objectives_and_reported_ledger_npv_finite": true,
+    "n_objective_ledger_differences_over_one_cent": 8,
+    "report_plan_frontiers": 40,
+    "complete_plans_checked": 138,
+    "n_undecided_probes": 0,
+    "n_market_entries_with_open_years": 0,
+    "n_incomplete_plans": 0
+  },
+  "out": "results/rerun_25d_2026-10-22/analysis/main_analysis"
+}

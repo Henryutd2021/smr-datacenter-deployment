@@ -1,0 +1,10 @@
+uplift,met,status,modules,npv_usd,bound_usd,gap,wall_s,time_limit_s,time_limit_hit,entry_year,entry_year_proven,undecided_years,decided_by
+0.0,False,optimal,0.0,0.0,,,12.891707678791136,300.0,False,,False,,solve
+150.0,True,optimal,12.0,5914356673.642202,,,0.0865147658623755,300.0,False,2030.0,True,,solve
+75.0,True,optimal,12.0,1652391863.507637,,,0.08761145593598485,300.0,False,2030.0,True,,solve
+37.5,False,optimal,0.0,0.0,,,12.688933222088963,300.0,False,,False,,solve
+56.25,True,optimal,108.0,7154956246.087332,,,9.83685388835147,300.0,False,2044.0,True,,solve
+46.875,False,optimal,0.0,0.0,,,12.955752049107105,300.0,False,,False,,solve
+51.5625,False,optimal,0.0,0.0,,,12.861579016316682,300.0,False,,False,,solve
+53.90625,True,optimal,108.0,6693555145.72756,,,9.92956833774224,300.0,False,2044.0,True,,solve
+52.734375,True,optimal,108.0,6462854593.442114,,,9.90306422719732,300.0,False,2044.0,True,,solve

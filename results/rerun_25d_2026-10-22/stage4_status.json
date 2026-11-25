@@ -1,0 +1,23 @@
+{
+ "status": {
+  "stage4_fixed": {
+   "exit": 0,
+   "wall_s": 315,
+   "n_runs": 8,
+   "n_done": 8,
+   "n_error": 0,
+   "meta_status": "done",
+   "workers": 8
+  },
+  "stage4_l3": {
+   "exit": 0,
+   "wall_s": 13622,
+   "n_runs": 5,
+   "n_done": 5,
+   "n_error": 0,
+   "meta_status": "done",
+   "workers": 5
+  }
+ },
+ "finished": "2026-10-23 00:07:14"
+}

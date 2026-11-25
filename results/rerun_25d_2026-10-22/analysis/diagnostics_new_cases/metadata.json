@@ -1,0 +1,306 @@
+{
+  "batches": [
+    "results/rerun_25d_2026-10-22/views/new_fixed",
+    "results/rerun_25d_2026-10-22/views/new_l3"
+  ],
+  "scanned": 22,
+  "completed": 22,
+  "errors": [],
+  "invalid_inputs": [],
+  "criterion_disagreements": [],
+  "interpretation": {
+    "purpose": "Conditional descriptive postprocessing of saved deployment plans; no optimization or new constraints.",
+    "whole_plan": "Only optimal or time_limit with finite objective, no top-level/solver failed_year, no unresolved flag, complete unique cohort years, valid integer plant rows, and reconciled module totals. Otherwise derived metrics are null and annual rows are absent. Empty plants with complete zero cohorts is a legitimate zero-deployment plan.",
+    "time_limits": "A whole incumbent can be evaluated; time_limit does not certify optimality. Original time_limit_hit is retained because auxiliary stages can time out even when main status is optimal.",
+    "criterion": "After the saved support sunset, every year in a consecutive configured-length window must have ordered modules >= configured line minus 1e-9 and cohort NPV >= -1 USD with a separate 0.00001 USD absolute floating-point comparison allowance. Scan every possible window. Five-year total NPV is not a substitute for every year's viability. The configured length is usually five, not hard-coded.",
+    "cohort_aggregation": "Cohort NPV is the full-lifetime NPV of all plants ordered within the same year, in the saved model PV convention and base year; it includes tail/merchant value and permits cross-subsidy within that annual cohort. It is not calendar-year operating profit or proof of each plant's viability.",
+    "finite_observation": "Passing one full window does not prove indefinite commercialization. Report the remaining observed order years after its end, subsequent failing years and first failure. Continued-through-horizon is null if no remaining years exist. Fewer than another full window provides only that shorter follow-up, and nothing is extrapolated beyond the order horizon.",
+    "support_sunset": "Use summary.sunset_year: the last scheduled supported order year within the modeled horizon, not the last actual supported order or aid payment. Null means no supported order years in that horizon. configured_public_support_sunset_year is retained separately and governs L3, not every lens.",
+    "general_policy_delta": "Keep saved carbon/mandated-premium flags and the config WTP uplift Delta. These conditions are retained by this diagnostic; passing is not evidence of viability after removing them. Saved policy uplift is demand-volume weighted, not weighted by signed contracts. No L0 handoff counterfactual is computed.",
+    "funding": "Original peak_deficit_usd is a nonpositive minimum of cumulative full-lifetime undiscounted annual cash in 2024 USD. Positive peak_funding_need_usd is its negation. Tail and merchant cash remain at their payment years; future cash is not moved forward. Operating-year y cash is paid in y+1. This is not discounted support or a financing constraint.",
+    "l3_funding": "For public_min_support, flexible L3 support PV has no explicit payment schedule/injection in the cash ledger. The reported funding need is before those flexible support payments; ordinary ITC/grant/PTC cash, where applicable, is already in the ledger. Guarantees affect discounting, not a debt cash-flow schedule.",
+    "shortfall": "post_sunset_negative_cohort_years counts NPV < -1 USD minus the 0.00001 USD comparison allowance; raw NPV values are never rounded or changed. post_sunset_cohort_shortfall_usd sums max(0,-NPV) across all post-sunset years, retaining sub-dollar amounts. These are descriptive cohort PVs, not timed financing payments.",
+    "comparison": "Recomputed order-only criterion, first passing window, and longest streak are compared individually with original summary fields. Missing original comparison fields yield null, disagreements remain visible and do not erase an otherwise valid plan.",
+    "missing_values": "CSV empty cells mean unavailable/not applicable, never inferred zero. Invalid complete-plan claims are labeled invalid_input; non-run aggregate summaries are labeled not_run_summary.",
+    "frontier": "These are outcomes of individual saved paths. No monotonicity in Delta, binary frontier, threshold minimality, or post-handoff survival is inferred."
+  },
+  "sources": [
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_a_window_open-0000",
+      "input_sha256": {
+        "summary.json": "faa5e9366cebab8fc1d6a44a58728d0f005dbd35a7730f0c1e327f103b8253d8",
+        "config.yaml": "e2885ae5e79619129e9403be2ffc54f75cc1141f3ed48e140dfd0ae9083347a8",
+        "plants.csv": "7f8a25dc2fc7c532138013204a3122feb8adbe31676f482bd4355402c7d33c11",
+        "cohorts.csv": "e6cc3bb13e5eca787bb09626d39e84e3dfca6460181db55f6eb1304e0a8e7491"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_a_window_open-0001",
+      "input_sha256": {
+        "summary.json": "fc4418785487b3ce9a40b57173aecec61ebc4b8cd2364d438bf740084984a85c",
+        "config.yaml": "5bbed628d25a170098d7f73dfb385ddc234c992f3d56d415bdb7604eba0846d2",
+        "plants.csv": "70b79a6bb6ac37b75c6e9586283d1e8c50e3fe5c32a99f65c0071f7ad5f9b420",
+        "cohorts.csv": "5a0b630adcb2008f766e2cd364ee29ca91c6380a43227d2683797839abdd66b8"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_b_siting_s8-0000",
+      "input_sha256": {
+        "summary.json": "f3494de7e09949bc885e45546c651aad8ee34975131ecbd51793d7fa985b7808",
+        "config.yaml": "b20fbf069e9f7f1366de8bb794e6357e2be9c63397156ec983b7b4835e405077",
+        "plants.csv": "460dfe63f590f010cdb9ad3d3ec1eff99179774bb6696543c3a952df638afbf0",
+        "cohorts.csv": "6777fd6ec5496af1b21ffa7d15ee6698154e37240311a1175ef4d8fd40d95856"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_b_siting_s8-0001",
+      "input_sha256": {
+        "summary.json": "fe1d54aea9389bf25b1cca1c2f90d011ddfecd54a1064de2cf34da30183b699f",
+        "config.yaml": "2c7c80187d8b84a2a83e0a0932528775fc42df20308c96f50464fb613e389ac5",
+        "plants.csv": "6de41f689bfe1b9b1d6e032bafbaa9209e710b1fe207477b5e00b323733a2e6b",
+        "cohorts.csv": "853e0f7d99cce17b77be66850313527df9c623b3c083c6f1473b579f4bb3280f"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_c_learning-0000",
+      "input_sha256": {
+        "summary.json": "9ec6e441a59cab752fe2c97c4f6053dda4e9975c0e3f271988d73e0f1384793d",
+        "config.yaml": "5f303db0649ff28dbaf1415c138f1927a59ec359f09cc0d06c7a6979f88d171d",
+        "plants.csv": "56769bcde7692102c12abd4d336419d7ed1af77b1705dc85c6695303b127b564",
+        "cohorts.csv": "d10bbe2cc10769ce1b106e9e4dbcd6efd13d0855c112efee7643af22ed147dd5"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_c_learning-0001",
+      "input_sha256": {
+        "summary.json": "60c7009333eb27f485df367d7641314b509e81c5a348fd24e5920b14758d68b8",
+        "config.yaml": "3de0a79ccc14fedcaddc9adf0992657fcc48211bf0b415141702f2b7fc582b5d",
+        "plants.csv": "d3fce515e5233fee055c796d39a272ff829da0c169b7efab451e5bc47f7d356e",
+        "cohorts.csv": "48cf1e299ab69c7d995e8c85b89a353702c6c1cbb33459adb3e841c162d5cba2"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_c_learning-0002",
+      "input_sha256": {
+        "summary.json": "8148c0106cab85e00b0c10cb9f5c4f9234f5c74400b9876d1c566bd7e95e65c8",
+        "config.yaml": "3708e475a613829f3285f8d421afabc7afcebf195154c50f6b921d5c5dbf011d",
+        "plants.csv": "090ffcc431d5d4811770466b21758cc60aea835cb0aca0a2479e5aad1c81c793",
+        "cohorts.csv": "30ffc333420174ad91f93adff4a563262d7029527f16176f5466b9fa2a9b006a"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_c_learning-0003",
+      "input_sha256": {
+        "summary.json": "1bf394233510ed3fb1110dbfb1a9b4d5d03384ddc614fbc58463f7130eeda472",
+        "config.yaml": "90f72c2f376784b1c702c7a431296fda26a81b0beb5ebef0021d98ccebee57c4",
+        "plants.csv": "81913f15bfdd72d678ac86ccd44b4b85e8691c7fb24fb2bd20d30cc020603a27",
+        "cohorts.csv": "d394e5193d288bf7601e653648ff83382d4506a4689a5222914db3e9cd57c69f"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_e_policy_equal_delta-0000",
+      "input_sha256": {
+        "summary.json": "acdaad3859a74c841a59841faa72621dd6d0e66c9dec57b7e8b2f4a90034dc86",
+        "config.yaml": "c53a743793873c248f29a12f76a5f6afacc15f6421a8fb9fb3cdf1d1fb167141",
+        "plants.csv": "af3c312e13cd50cc7e3f5dad3e703a6dfa4b81687d82fa4fbb9c1b6590fcf184",
+        "cohorts.csv": "29c18f1cd45effa4360a883f90fef29477435a1a9772290ea65a1416f81a3161"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_e_policy_equal_delta-0001",
+      "input_sha256": {
+        "summary.json": "0449ff9d86c83ac5b1b215bdba5b2e153b95203e974bf9469c3c9c38c69f24c5",
+        "config.yaml": "85198a274910ad6e8d3c02d880beaab2f6e818133800c83ee994b8ab8a170071",
+        "plants.csv": "9e5f73bbacb8bc3681f921b99f4ce633a14f8ac9a18efc4f9fb1fffb0c944e20",
+        "cohorts.csv": "4e7bd09e5c654d94454b055f961a3825898d3c6b15e8e4c283f8f4aa19799cf0"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_e_policy_equal_delta-0002",
+      "input_sha256": {
+        "summary.json": "e5427369bb1ba614d28d668377bde40db8b81c533bf9b324cbcb9d7992163a3a",
+        "config.yaml": "83a9d831b9b2dceb18dd4880e8e027ce34e4a8eec37b6a6ba81e8af3742487b1",
+        "plants.csv": "4a5feba43ce20a217e5ee40174dd6686a90d65e8224e75ded39a57c475dcf091",
+        "cohorts.csv": "cda0b0dab0af97d9e0aa686f84f3a5483506cb766704092f19f033d90d2135ed"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_e_policy_equal_delta-0003",
+      "input_sha256": {
+        "summary.json": "d3be4c2ac3a8687875be9db8e6e0cb4fe3d91d1988d7a3a15540dd90558a24c9",
+        "config.yaml": "efea7fbf90b51f0b8daa74bc254e8d3f709aaa4e084b4361adca34e527a961a3",
+        "plants.csv": "78a89f53c4f007a2b4221e34bf44fb6a7f9fb56180359d609dd8e6bbef196b9d",
+        "cohorts.csv": "bccd3022734ae796e742e918fd23a48a6ed108685234c013ad72577e9fdb0e43"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_e_policy_equal_delta-0004",
+      "input_sha256": {
+        "summary.json": "29a56f47770de3b5943b05c9b743edaf6ccb284e18da4e9df3b2073779b3c584",
+        "config.yaml": "8ed1d3ce5d1ff6e2ec08f6ddf1f5189bf17d0ff587223cf08a2c55a1a481d346",
+        "plants.csv": "1eb76e3e8ba4ed3b032afa74b02a67fc0ee4d8eb2a95e978a345eecf3b374fb0",
+        "cohorts.csv": "b7de2b5e59db27423b9c5234e68c19e88c949dccf8dbcfc7f0695f1172165ef5"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_e_policy_equal_delta-0005",
+      "input_sha256": {
+        "summary.json": "ac886c8d45d3baddcd0ff2119394fdf460982c9234410628ba3c352a9c5c546a",
+        "config.yaml": "43ff24a16595af2381574a02b64de2c9f854b0f5a28538d8b9c7e4a1b7ebc6e1",
+        "plants.csv": "da2530ab973951188894be47b2c8ceb0a903fdee4cf9dd865c15249f89f0b240",
+        "cohorts.csv": "11e74d36c6c070ab7f5eb6aecab24cad29266dade68b7e5a6b6130d502512247"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_f_delta_curve_b1-0000",
+      "input_sha256": {
+        "summary.json": "50e6b79fc0d5af0af3230a2f6245996ac710b31662cc714354f31d143e71f1ae",
+        "config.yaml": "81c698383ace3b6f40fc8bae39be97f813db37e2ebdb491a53c3e2cf355c0318",
+        "plants.csv": "36e54d1e5716f4ede67e5590a071d18e7600fd7090542b2bc14eb539ebd6129c",
+        "cohorts.csv": "cb61d4ef0880b764a1d65ade135467fb90159c5e09299ac51cda04259f869b82"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_f_delta_curve_b1-0001",
+      "input_sha256": {
+        "summary.json": "cff3a6b4566283859f700a0b702db8a812afbea304fe7b180dce4cd4a7bdca28",
+        "config.yaml": "72d7cc95cf67dd583a0f100ac4979f067ad2fb24187d5a3b523625f8510bb512",
+        "plants.csv": "b65bde2604f0a16a8e1b0fb4d27dd0baab0160a6549bae45880cfa8c4d210ce9",
+        "cohorts.csv": "af45a6f6e8da2018f87ca27a77bcba978a7ed8af5f2a657e4e194d903527a28f"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_f_delta_curve_b1-0002",
+      "input_sha256": {
+        "summary.json": "bca2896f87008497390f3257d252ac4de6db63df3e7bd08eaab7757f2c609232",
+        "config.yaml": "e8348a0d199bc895c2a72de6f53417b1bf644347db65de533d71619fd992793c",
+        "plants.csv": "1baf69765843dc4d629a88084838d0f87503a501a1aa2bea692ee6490706a6d8",
+        "cohorts.csv": "f0fcaa65f674be59f0b10b9744216ff63809d7db36e949e5b22d034b72a4f810"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_f_delta_curve_b1-0003",
+      "input_sha256": {
+        "summary.json": "678b344b99f201ac09b175cdc04f2ac0a964cefd96e080457d823f12ed9f1b00",
+        "config.yaml": "991c8b150ab83ee5ba4c63504ebab3eca13514b40cc4eaf89a9c2f8a4fe4a70b",
+        "plants.csv": "8b8cb0f02a3e795e28e6137e3b0753f81989b1f1dcda784addf83e90fa272746",
+        "cohorts.csv": "ee431b5592ba00afffd99f2e019dcf9f64175b9cada431244a4b8dd8606dc104"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_f_delta_curve_b2-0000",
+      "input_sha256": {
+        "summary.json": "23a5df6a400464d0cfc06fbc47431c350288bb2976ad799eec9ef3ce9a9fddd2",
+        "config.yaml": "b2c4c6e780996e2793960ebba52ebbb82c3a609a8dcc63ce7bab90537161f402",
+        "plants.csv": "aecfe40ab3103ba378f5ba8434ed0c6e682d698f2fdcde51a0e14296c2822edd",
+        "cohorts.csv": "aa115856c491dafbe2b72a897af9b457517e503eb4a906d265b22a1c3b361e57"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage2_fixed/new_f_delta_curve_b2-0001",
+      "input_sha256": {
+        "summary.json": "d4f8318c4da85554cbca3c5d74e6a886ccb2900a50cc551a5f1243f27834b52d",
+        "config.yaml": "52299ccb25171817be89504bb45294ddbd45146edd53273cfa0137d147a6a72b",
+        "plants.csv": "4356a948adb0df8763ec987d9cbe2a4d451238e756efab3c3d76a98798e097cf",
+        "cohorts.csv": "e1fd93f4f078c3c78b57b9356504ec1046efb5ae9116415f0075b7f7df842239"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage3_l3/new_d_l3_ten_year-0000",
+      "input_sha256": {
+        "summary.json": "9aecccdcda0d4188d2cc067e80f93172f1be9439e1faeaaa31a7d1e73bf65904",
+        "config.yaml": "ecda63deeedbe9ebf88ec37aac09ec07db14fbcc23a1fa25a1c0a818d2ba9da7",
+        "plants.csv": "1fbbfe8079068ee8914739d4f6005b99319a57fddba5dd9396cfb21b03502e29",
+        "cohorts.csv": "da63ecb5b5a11187a0340b0ba1f79a9230e8c07e365a60fef0b41122d8316eeb"
+      }
+    },
+    {
+      "run_dir": "results/rerun_25d_2026-10-22/stage3_l3/new_d_l3_ten_year-0001",
+      "input_sha256": {
+        "summary.json": "f199a07d2a521fed35030113377fb226f537096b0b58f838758290c0b45c1877",
+        "config.yaml": "42b9a883587814b0461b2cff9070c869f876ec9479e51d2b0a566e46ceb89a3e",
+        "plants.csv": "6a48ab56e6454081ce885a7a1c31065831d5e6cf7e8309db203a732b6b399b29",
+        "cohorts.csv": "709295c215c512bf21b34373148f211e915c710f7e9b8c3bd1b98a47858d308e"
+      }
+    }
+  ],
+  "analysis_source_root": ".",
+  "analysis_execution_identity_sha256": "1b50ecc7ca240a0dd510b0c2f0c98e5b1e37159fe1f17eb4a389f8622c562b63",
+  "analysis_execution_identity_end_sha256": "1b50ecc7ca240a0dd510b0c2f0c98e5b1e37159fe1f17eb4a389f8622c562b63",
+  "analysis_source_unchanged": true,
+  "diagnostic_module_sha256": "e7a6df4c6035df4cf1dbe6df7f177348a800804236ff7759b49de36e3ae8bbc0",
+  "script_sha256": "ad9f568a7857f05ff7bc7fe5d81f8fe6945d06da182aae884345d6380ebc1365",
+  "posthoc_script_sha256": "2f2a7ec259f657bfcf5e3b452bca74fc5f708faf5017b0ef423960b46980e915",
+  "set": "new_cases",
+  "base": "results/rerun_25d_2026-10-22/views",
+  "only": null,
+  "code_identity": {
+    "batches": {
+      "new_fixed": {
+        "git_commit": "980ef809d9fbf25e8ec11396e348898ba818f76d",
+        "git_dirty": false,
+        "code_snapshot": null
+      },
+      "new_l3": {
+        "git_commit": "faadfc6d7e5642e35618eb59558ec01e55b4e5b9",
+        "git_dirty": false,
+        "code_snapshot": null
+      }
+    },
+    "batches_ran_from_clean_commits": true,
+    "fingerprint_evidence": {
+      "evidence": "studies/rerun_25d_2026-10-22/postprocess/model_fingerprints.json",
+      "accepted": true,
+      "code_sha256": "0b7d67b8efdfa3bcfb036ca7203e267a2a0b4cc22dc82bcaa6561289cadeff23",
+      "live_code_sha256": "0b7d67b8efdfa3bcfb036ca7203e267a2a0b4cc22dc82bcaa6561289cadeff23",
+      "n_runs": 497,
+      "n_match": 497,
+      "all_match": true,
+      "changed_files": []
+    },
+    "live_code_is_batch_code": true
+  },
+  "accepted_input_replacements": {
+    "config/integrated/base.yaml": {
+      "recorded": [
+        "a25454f336809de121c2519f364d264766213d15f208d49e68536e20f44a55b0"
+      ],
+      "published": "a3a5daf2c20fb1e433b71a94b76be69626e8562820b46e3823aec69830d155ef"
+    },
+    "config/integrated/policy_cases.yaml": {
+      "recorded": [
+        "101f1b21f077832fdba057ed9e8206252fe11e5d296977767063ae7c79dc5702"
+      ],
+      "published": "b94c46512a4d8fd8c6b3c68628a447575d925cb6b980ab82a134518cc3e38647"
+    },
+    "data/inputs/components/INL-RPT-24-77048-R1.xlsx": {
+      "recorded": [
+        "47ad9efdb450507c025760f6ac645c5bfe302dc6f140fdf74ba8de5d40c5089e"
+      ],
+      "published": "84f8f462bfa30045d1bd3e50472ce7694cf6616b261b580c4a56ef47f412b856"
+    },
+    "data/inputs/components/SMR-component-learning-rates-integrated-v1.0.xlsx": {
+      "recorded": [
+        "8c24519bd7da9fac86b0df43708dae77aa7f666b979af4d4464a9b5e9eef92a6"
+      ],
+      "published": "5f7da98a466ff1cebdc1aa1a0ad39834691c527df9351095339540edd66ec46d"
+    },
+    "data/processed/integrated_grouped_2026-09-25d/anchor_demand.parquet": {
+      "recorded": [
+        "099c37895e774a62553fde91c06eb8b044bcb379098cbbffe321981c3b66f6bc"
+      ],
+      "published": "200f21172abbc257e697f70b1c3affa5c3bfbb09ab66c96cf3c01c02ab8ce70a"
+    }
+  },
+  "analysis_data_roots": {
+    "new_fixed": ".",
+    "new_l3": "."
+  },
+  "batch_execution_identity_sha256": {
+    "new_fixed": "e4a9cc4602d8ac4b1507b69f4e766a7d36acb9b0b781776aac7f5acf0ecab08b",
+    "new_l3": "c727ddd5454f50cae180f6d535d12983e4d8d58d31fc82b13849ae58531fbde0"
+  },
+  "workers": 16,
+  "wall_s": 9.8,
+  "no_solver_called": true
+}

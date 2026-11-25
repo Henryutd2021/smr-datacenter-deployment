@@ -1,0 +1,220 @@
+{
+ "description": "As-run files of this batch whose published bytes differ from the files the runs wrote. The only edits are the removal of the absolute repository prefix from recorded paths (they are now relative to the repository root) and the comment edits listed; no number, hash or other value changed. original_sha256 is the sha256 of the file as written by the run; identity_sha256 is the execution-identity digest the run recorded, published_content_sha256 the digest of the published content computed the same way.",
+ "n_files": 26,
+ "files": [
+  {
+   "path": "plans/execution_identity.json",
+   "original_sha256": "92ae3980a689ab613e0774b2116543b4223b828e8a09df143274d254b92f105e",
+   "published_sha256": "0f5b4a7596538682f575d4619f794e6acf50e77ef1b2000bb916a1e3476d2e0f",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ],
+   "identity_sha256": "c462d93369a9125ff7cc1466f961c42c5a85c53769d2209a788577e4049e966e",
+   "published_content_sha256": "b4e72b1e6764f01bd6cae75b04e99d45b9ac6becf89da187b0c0e2e730a31b90"
+  },
+  {
+   "path": "plans/u_plans-0000/run_meta.json",
+   "original_sha256": "e442276f19693728bf35cfe013c47b12bda76c2321ecffb11f215af63eeee1cc",
+   "published_sha256": "b0de3f83c88ca5a038a4f0a4c8d8377b580ec63473b674d65c7da3729ec36563",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "plans/u_plans-0001/run_meta.json",
+   "original_sha256": "5b1a8cfd3aca5b1ec6b48b7a3609b56bda33fb8c8eec99070662ca9749f39d0b",
+   "published_sha256": "68b4869487d99ae99cd57590d6b76c089e8d18513463e86fd1363c4e13dca7c0",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "plans/u_plans-0002/run_meta.json",
+   "original_sha256": "23e64d721cc77a93cf75fe5ad4be15576d2c8d4f96fe6cba0a77b3b3ee36fe53",
+   "published_sha256": "c1bfe748ce53dcab2154855b56844745976a8cd94039840c94730ffc28bce6d3",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "plans/u_plans-0003/run_meta.json",
+   "original_sha256": "55686f1b62bb0e758e29e0b09b173664bb62641350e4f2130866dbb003ad02ab",
+   "published_sha256": "24f9efdfad9e35b25b6164fbf1cfdffd1a6a12ac5b5b01781a0f5538d9c6a861",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/execution_identity.json",
+   "original_sha256": "714ba31d88a2f4d74172af491b1f7da70b1a2b6dde8aa737b024534dcb38e9de",
+   "published_sha256": "a1eb5910a768ad23f670a429fad1614fc96f8c9e30c57df031554f117e4eeab4",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ],
+   "identity_sha256": "ba00d835967fbf1abaab7c6178d711843a55bf709658d2385f37d6b1692f270b",
+   "published_content_sha256": "8c1e61bb15341b36f15ca03512b61242ec9b3686bbdc248a437d9b06eaeef7dd"
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0000/run_meta.json",
+   "original_sha256": "5f4737f4d6a7d62c29288c62cc55d77c195c151c51d24cd3c02e453c59ba2df4",
+   "published_sha256": "f44fab562c9d1e45bc683f907aab6538969b6683c1a6dbf632b43222a0983f05",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0001/run_meta.json",
+   "original_sha256": "298b474fdd782b00d002b04ff47af759bace534609b25d9025f7380a8d18cec3",
+   "published_sha256": "f1696f778e8d8cf1a49d2354f7d2823dd4777893e5a786432429c579239f576b",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0002/run_meta.json",
+   "original_sha256": "577822536ce5093751d70525bd3f17db443ecd820f31dc7517a763946e4f903b",
+   "published_sha256": "f8e39d1caf330b02aaa0fa4c80d8fac4d599f3f39f2826031907e25e3a19ca0f",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0003/run_meta.json",
+   "original_sha256": "fc753f3b68f83db70c5a2fe1a70a52e846727b32da39eb15676fb0e7d354d91f",
+   "published_sha256": "a7659032930153480dd6cc18737cb68e65b803fc832d5af2d45d920bb0b1c2ad",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0004/run_meta.json",
+   "original_sha256": "dd10b63cb915aa2b26a2ce06292bee2838fb15990ca69d0f91c9cc4ef25a79dd",
+   "published_sha256": "4d8388b689958374ab560048dbf559b45f02faad192a04be6dc83a8f582e448f",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0005/run_meta.json",
+   "original_sha256": "8ea2da7a84bcbf896719aa986f3e163ec0ff02d86a7653c00bf6c613a770e624",
+   "published_sha256": "e4fb4e1153d5a44b1954ab694c21505d2643f7682bddb7e51226f4a8f4dfd77a",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0006/run_meta.json",
+   "original_sha256": "99d8dd72881b8b88a4b5328ebeb3157a258d965e58d329d724879a422ce70d92",
+   "published_sha256": "a09dd528624f8c7c302a3e9707d9965e412c2cb51892b15756fe863eedf9ab54",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "frontier_l3/u_frontier_l3-0007/run_meta.json",
+   "original_sha256": "bf2d17d48694f37b947250d7cd21eb3ab5856506a690ae0cdbd70f591aa0586c",
+   "published_sha256": "e193f7eb4b110ddc2c159362724fd5fb9bca7390d7a1cdb62e6017c82c93e505",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/execution_identity.json",
+   "original_sha256": "c0a6b1387a29435cc752b3ede0f0364d425ccc7461342b95c7ea2b374d5dd3b0",
+   "published_sha256": "957aca636331ae7786912393e52456abe15c2db6eb2520b942ed5e6d6a904847",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ],
+   "identity_sha256": "0232d8e28c71df2a1e17907ac801ff32901b15d3d32306c0473ab522e8d9144a",
+   "published_content_sha256": "ce6e608b2cdb53d6cdc4defa7d8a0eb5fe07ba977f997bd0ecf241df2945a9fe"
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0000/run_meta.json",
+   "original_sha256": "92e4d8e6073466637e8cd47bae969d18f76cc8ce37534bf67d0cd6390dcd0578",
+   "published_sha256": "699015fdf8b5a94b7c09390743a6f57ec8d3b3f8efbacc933d2b21ef6fcdaab0",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0001/run_meta.json",
+   "original_sha256": "0c775477ed0470957c265f4e73dd487b7f0360dcc65d4e9ee585db5eb2675189",
+   "published_sha256": "1bf434fa6a45567153c2f0c7aed201a29790d8a6290ca701433fb9eb2ae0ba9b",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0002/run_meta.json",
+   "original_sha256": "840a2137020262ef6d37ac1ad2e113bff154fe0755850025f1249817cf1b1101",
+   "published_sha256": "517e68d634a812912080a4bd57dd5df06869d1ea97cfa66932de8ce782b8822c",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0003/run_meta.json",
+   "original_sha256": "2939f86068a1e5134f3173a467de6244b8e522b3ffd484b76a6d9ee62d0c36fc",
+   "published_sha256": "621a74931339a414a2cc91a8a79efd374eda853d8f178483f712dba9d80dd72b",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0004/run_meta.json",
+   "original_sha256": "419eb775baac0c9f699db54e736f3d2057e669901a9d09ed6a498b81b4d2f92f",
+   "published_sha256": "a835f69513f644e62160f633b95ad25d70c7bbc74cd2f81b3d7980b7af18ef1c",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0005/run_meta.json",
+   "original_sha256": "f2acd6c5ae06bd8aef0b678dec3274ea78626bd4a6e7313536d3af16c89df1a6",
+   "published_sha256": "94576b3c2b807d180d85e8fd67bec6931bcd63e81604f05be2aac7487f21a811",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0006/run_meta.json",
+   "original_sha256": "6928f2288041754affd6c02e84bf3ae8f13d1a091d4841cb1a26244d94f605f4",
+   "published_sha256": "627ebc6ba45ff768d5c0377bc98a395d89da1d9f8678faf0a9c3b58f1a915509",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "l3_paths/u_l3_paths-0007/run_meta.json",
+   "original_sha256": "3dc4aa62addf3ef723af06c0b134affcf681dcf2e87b745f9d9462cd03bbe66c",
+   "published_sha256": "32ee9e9055f948aeab2548fe7025561b52e6885d0874cf8ed5d31c96c2c51abf",
+   "edits": [
+    "absolute repository prefix removed from 1 path string(s)"
+   ]
+  },
+  {
+   "path": "refine_l3/u_frontier_l3-0003/run_meta.json",
+   "original_sha256": "eeb89669cb1c80d5d687e4a02d032034d44254da8d86a2b3893e90ef98e0be3c",
+   "published_sha256": "7604c28366015e017cad26ae1029d1de4a0e799330ff12b4a5632fefc5480eaa",
+   "edits": [
+    "absolute repository prefix removed from 4 path string(s)"
+   ]
+  },
+  {
+   "path": "refine_l3/u_frontier_l3-0005/run_meta.json",
+   "original_sha256": "04d637c67e1a979f7e8c2a255a8468c2c598484da89e8ad0fa0e4b583589a790",
+   "published_sha256": "d281e54350355db668de4bd6642f2b8707578149d5e2c51c3dd0bb4c37cf4587",
+   "edits": [
+    "absolute repository prefix removed from 4 path string(s)"
+   ]
+  },
+  {
+   "path": "refine_l3/u_frontier_l3-0007/run_meta.json",
+   "original_sha256": "844429e88ee19070d50e0d5517bb0ed78332013980fd99fb16daa9218fef70d4",
+   "published_sha256": "a31fe18b016bb644aeb49044550702a9fa825a4042e0e8ebfe3fde9cc95c3ad1",
+   "edits": [
+    "absolute repository prefix removed from 4 path string(s)"
+   ]
+  }
+ ]
+}

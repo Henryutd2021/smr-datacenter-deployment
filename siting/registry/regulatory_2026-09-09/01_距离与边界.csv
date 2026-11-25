@@ -1,0 +1,47 @@
+﻿规则ID,管辖区,适用对象,规则/距离事项,原始数值,单位,折合米（公式）,法律性质,测量或判定口径,例外及不可误用之处,核验/状态,来源ID,原始来源URL
+D01,联邦,Part50/52路径新反应堆,Exclusion Area / EAB 无全国固定半径,,非固定,,性能约束,申请人对排除区拥有必要控制权；依事故后果及气象确定边界,排除区边界≠地产边界≠保安区边界；不得把设计示例当法律退距,A 现行,F100|F50,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-50"
+D02,联邦,Part50/52路径,Low Population Zone 无全国固定半径,,非固定,,性能约束,按人口特征和采取保护措施的可行性确定,LPZ不等于无人区，也不是固定10英里,A 现行,F100,https://www.ecfr.gov/current/title-10/chapter-I/part-100
+D03,联邦,适用10CFR100.21的新建项目,人口中心距离 ≥ 4/3 × LPZ最远外边界距离,1.3333333333333333,比例,,法定几何关系,"反应堆到约超过25,000人的密集人口中心边缘；不是市政府行政边界",不是统一离城市X公里；复杂几何及现有城市增长需专门审查,A 现行,F100,https://www.ecfr.gov/current/title-10/chapter-I/part-100
+D04,联邦,选择Part53路径项目,人口中心4/3关系，允许经接受的替代综合评价,1.3333333333333333,比例,,有条件/替代论证,53.530规定人口、剂量及场地评价路径,不能把替代分析理解为城市内自动获批或没有人口限制,A 生效2026-04-29,F53530|F53FR,"https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.530
+https://www.federalregister.gov/documents/2026/03/30/2026-06048/risk-informed-technology-inclusive-regulatory-framework-for-advanced-reactors"
+D05,联邦,传统大型核电应急规划,烟羽暴露路径EPZ约10英里,10,mi,16093.44,应急规划范围,围绕核电厂结合地理和应急条件确定区域,不是核电厂与居民、道路、城市之间的禁建缓冲带,B 现行官方说明,EPZ,https://www.nrc.gov/about-nrc/emerg-preparedness/about-emerg-preparedness/planning-zones
+D06,联邦,传统大型核电应急规划,摄入路径EPZ约50英里,50,mi,80467.2,应急规划范围,食品、水及农产品保护规划,不是距离饮用水源50英里的禁建规定,B 现行官方说明,EPZ,https://www.nrc.gov/about-nrc/emerg-preparedness/about-emerg-preparedness/planning-zones
+D07,联邦,采用50.160的合格SMR/非轻水堆,EPZ按后果确定，可能止于场地边界,,非固定,,性能约束,场外区域：96小时投影剂量>1rem且需要及时预定保护行动等法定判据,不是所有SMR均无需场外应急计划；多模块共同风险需考虑,A 2023最终规则,SMREP,https://www.federalregister.gov/documents/2023/11/16/2023-25163/emergency-preparedness-for-small-modular-reactors-and-other-new-technologies
+D08,联邦,Part72独立乏燃料等贮存设施,处理/贮存建筑到受控区边界≥100m,100,m,100,法定最小距离,72.106(b)：spent fuel、HLW、reactor-related GTCC处理/贮存建筑→controlled area边界,适用对象是Part72设施，不能套用为所有反应堆距住宅100m,A 现行,P72,https://www.ecfr.gov/current/title-10/chapter-I/part-72/subpart-E
+D09,联邦,人口选址指南,传统筛选参考500人/平方英里,500,人/mi²,,指南/非强制法规,RG4.7传统方法：对不同半径内平均密度及人口增长考察,不是县平均密度硬阈值；Rev.4有先进堆替代方法；本次PDF正文抓取失败，精细算法应复核,B 公告已核；参数方法需复核,RG47|RG47PDF|RGSTATUS,"https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations
+https://www.nrc.gov/docs/ML2334/ML23348A082.pdf
+https://www.nrc.gov/reading-rm/doc-collections/reg-guides/index"
+D10,联邦,人口选址指南,传统人口密度考察半径可至20英里,20,mi,32186.88,指南/研究范围,与D09人口计算方法共同使用,20英里不是无人居住区，也不是一律排除城市的缓冲带,B 指南方法待正文复核,RG47|RG47PDF,"https://www.federalregister.gov/documents/2024/02/29/2024-04223/regulatory-guide-general-site-suitability-for-nuclear-power-stations
+https://www.nrc.gov/docs/ML2334/ML23348A082.pdf"
+D11,联邦/FAA,高构筑物与施工吊车,超过200英尺AGL通常触发FAA通知,200,ft,60.96,申报触发高度,建筑物、冷却塔、烟囱、吊车相对地面高度,不是反应堆距机场200英尺；Part77有附加适用条件及例外,A 现行,FAA|FAAHELP,"https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77
+https://www.faa.gov/air_traffic/publications/atpubs/pham_html/chap5_section_2.html"
+D12,联邦/FAA,长跑道附近构筑物,"100:1申报面覆盖距跑道20,000英尺",20000,ft,6096.0,航空申报评估范围,"至少一条跑道>3,200ft的适用机场；测到最近跑道点及相应坡面",不是6.1km内禁止核电；仍须独立做NRC飞机坠落风险评价,A 现行,FAA,https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77
+D13,联邦/FAA,较短跑道附近构筑物,"50:1申报面覆盖10,000英尺",10000,ft,3048.0,航空申报评估范围,"适用跑道≤3,200ft的机场及77.9条件",不能当3.05km核电强制退距,A 现行,FAA,https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77
+D14,联邦/FAA,直升机场附近构筑物,"25:1申报面覆盖5,000英尺",5000,ft,1524.0,航空申报评估范围,适用直升机场，结合高度坡面判断,不是1.52km核电禁建圈,A 现行,FAA,https://www.ecfr.gov/current/title-14/chapter-I/subchapter-E/part-77
+D15,联邦,河流、湖泊、饮用水取水口,没有所有反应堆通用的距水源X米标准,,非固定,,多许可/逐址论证,水权、取排水、源水保护区、洪水和污染路径分别审查,地方饮用水保护区可能直接限建或禁建；无统一距离≠无约束,A/B 分项法规,F100|CWA401|INTAKE|AKRULE,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.epa.gov/cwa-401/overview-cwa-section-401-certification
+https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-125/subpart-I
+https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300"
+D16,联邦,机场、化工厂、铁路、管道、军用设施,没有统一的核电X公里退距,,非固定,,外部事件风险评价,交通频率、危险品、爆炸火灾毒气、飞机坠落、洪水等情景,文献或SRP中的调查半径不是统一法定禁建圈,A 现行,F100|F53510,"https://www.ecfr.gov/current/title-10/chapter-I/part-100
+https://www.ecfr.gov/current/title-10/chapter-I/part-53/subpart-D/section-53.510"
+D17,Alaska,18AAC87微反应堆设施,反应堆至设施地产边界≥50ft,50,ft,15.24,州法定退距,微反应堆→设施property boundary；水平距离,适用州法microreactor定义；不是全国/所有功率核电规则,A2 正文+官方现行性确认,AKRULE|AKDEC,"https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+https://dec.alaska.gov/commish/regulations/18-aac-87/"
+D18,Alaska,同上,反应堆至公共通行权≥100ft,100,ft,30.48,州法定退距,微反应堆→public right-of-way；水平距离,通行权边界不等于道路中心线,A2 现行,AKRULE|AKDEC,"https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+https://dec.alaska.gov/commish/regulations/18-aac-87/"
+D19,Alaska,同上,"反应堆至最近住宅≥2,700ft",2700,ft,822.96,州法定退距,微反应堆→nearest residence；水平距离,不得改成距住宅地产边界或推广至其他州,A2 现行,AKRULE|AKDEC,"https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+https://dec.alaska.gov/commish/regulations/18-aac-87/"
+D20,Alaska,同上,距已知/疑似/预期侵蚀区≥500ft,500,ft,152.4,州法定退距,考察至少设备/设施生命周期两倍期间可能发生侵蚀的区域,最终规则并不是一律距海岸和百年洪泛区500ft,A2 现行,AKRULE|AKDEC,"https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+https://dec.alaska.gov/commish/regulations/18-aac-87/"
+D21,Alaska,同上,距条文列举保护地/关键栖息地≥300ft,300,ft,91.44,州法定退距,州指定保护区、所列联邦保护地及ESA关键栖息地,适用清单以87.300(e)为准，不能扩展为所有绿地,A2 现行,AKRULE|AKDEC,"https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+https://dec.alaska.gov/commish/regulations/18-aac-87/"
+D22,Alaska,同上,饮用水保护区原则限制，允许证明无不利影响,,区域,,有条件区域限制,18AAC80.015划定的活动公共供水源保护区,存在向DEC证明无不利影响的明确例外，不应无条件GIS删除,A2 现行,AKRULE,https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+D23,Alaska,同上,风暴潮易受影响海岸区不得选址,,区域,,区域禁限建,最终87.300(c)(1)使用受影响区域本身,不是统一海岸线500ft退距；需风暴潮风险图,A2 现行,AKRULE,https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+D24,Alaska,同上,百年洪泛区须证明不被冲走或损坏而形成非放射性危险,100,年重现期,,有条件技术约束,87.300(d)；100年洪水概率口径不是距离,不是百年洪泛区一律禁建，也不是距其500ft,A2 现行,AKRULE,https://www.law.cornell.edu/regulations/alaska/18-AAC-87.300
+D25,Nebraska,70-1012覆盖电力设施/供应者,军事基地10英里内触发设备原产地认证,10,mi,16093.44,设备认证触发区,拟建设施与military installation的距离及供应者资格,不是核电禁建半径；有NERC-CIP合规通知及批准例外,A 现行,NE,https://nebraskalegislature.gov/laws/statutes.php?statute=70-1012
+D26,Iowa / Linn County,未建制区域EU-2核能区,前后侧及转角侧退界均200ft,200,ft,60.96,地方退界,条例定义principal uses及相关活动相对地界,邻接相关用途/现有原核电设备重叠、必要取排水/互联等可减至0,A 2025条例+后续报告,LINN|LINNUPDATE,"https://www.linncountyiowa.gov/DocumentCenter/View/26434/PA25-0001-Exclusive-Use-Two-Ordinance?bidId=
+https://www.linncountyiowa.gov/DocumentCenter/View/26830/Staff-Report-for-NextEra-Nuclear-Rezoning-pdf"
+D27,New Jersey / Lacey,M-100区核电及相关电力设施,前院退界150ft,150,ft,45.72,地方退界,§335-65.1，主用途和附属用途均适用,2021修订后最小地块是5英亩；不能沿用2009的100英亩,A 现行法典,LACEY,https://ecode360.com/5064584
+D28,New Jersey / Lacey,同上,两侧及后院退界各50ft,50,ft,15.24,地方退界,同一M-100用途条款,不是NJ全州核电退距；另需公路9号通达及不透水覆盖≤80%,A 现行法典,LACEY,https://ecode360.com/5064584
+D29,Maine / Saco River Corridor,位于法定河流走廊的开发,"500ft走廊；100年洪泛区可延伸至1,000ft",500,ft,152.4,额外许可辖区,§230-305：河流平均高潮线起算；具体走廊边界结合洪泛区,500/1000ft是辖区范围不是一律禁止施工；Saco另有核电用途禁令,A 现行法典,SACO,https://ecode360.com/38558514
+D30,Virginia / Surry,Emerging Technologies区,退界由获批总图确定，无统一最小数值,,非固定,,项目条件约束,§3-1103的master development plan规定各退界,最小500连续英亩是园区规模要求，不是全国每台SMR占地要求,A 2024已通过,SURRY,https://www.surrycountyva.gov/DocumentCenter/View/1528

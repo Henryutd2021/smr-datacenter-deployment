@@ -1,0 +1,92 @@
+# Shared supply-transition defaults inherited by the current national_demand.yaml.
+# These are structural sensitivity inputs, NOT observed site/contract estimates.
+# Required tables are loaded by runner: supply_cohorts and outside_price_paths.
+# Cohorts sum to actual 2026 stock, then retain their shares of annual stock.
+# Unknown contracts are locked; set unknown_contract_case: open or turnover
+# explicitly to test alternatives. Never fill an unknown observed expiry date.
+model:
+  existing_load_turnover:
+    case: evidence
+    base_load_year: 2026
+    unknown_contract_case: locked
+    turnover_years: 10
+  supply_paths:
+    enabled: true
+    evidence_status: structural_assumption
+    # Incumbent grid connection sized for the largest demand up to the first year a new connection ordered at
+    # model start can be online (2034: initial_capacity_lead_years below). start_year_demand_no_smr_counterfactual (2030 demand
+    # only) forces unserved energy in 2031-2033 by construction, before any new connection can be online. Both are
+    # assumed operating capacity, not observed connection limits.
+    initial_capacity_basis: demand_through_first_connection_year_no_smr_counterfactual
+    # Years after the start year the incumbent covers (the base grid lead time). Fixed here so that lead-time
+    # sensitivities (experiment L grid_delay7) slow new connections without enlarging the free incumbent.
+    initial_capacity_lead_years: 4
+    initial_capacity_technology: grid
+    initial_capacity_technology_by_cluster: {}
+    price_path_extrapolation: hold_last  # explicit constant-real-price tail after the last supplied year
+    # Annual gross NEW nameplate build budgets (MW/year); commissioned capacity accumulates.
+    national_new_capacity_mw_by_kind: {grid: 20000, onsite: 10000}
+    new_capacity_mw_by_cluster_by_kind: {grid: {}, onsite: {}} # source-invariant shares allocated BEFORE cluster filtering
+    national_active_new_capacity_mw_by_kind: {} # optional cumulative active NEW nameplate MW cap, distinct from build budgets
+    active_new_capacity_mw_by_cluster_by_kind: {grid: {}, onsite: {}}
+    grid_connection_capacity_mw_by_node: {} # node -> MW or year -> MW; shared across grid and CFE
+    technologies:
+      grid: &grid
+        kind: grid
+        evidence_status: structural_assumption
+        capacity_evidence_status: stock_proxy_and_assumed_connection_limit
+        cost_evidence_status: structural_assumption
+        lead_time_evidence_status: structural_assumption
+        available_from_year: 2030
+        connection_start_year: 2030
+        lead_years: 4
+        lifetime_years: 30
+        existing_remaining_lifetime_years: 30
+        existing_capacity_from_cohorts: true
+        existing_capacity_mw: 0
+        existing_capacity_mw_by_cluster: {} # parent: existing stock + known online pipeline at model start; overrides cohort proxy
+        max_new_capacity_mw: 500          # per cluster per build year; grid/CFE share the kind build budget
+        max_new_capacity_mw_by_cluster: {} # replace with sourced connection constraints when available
+        capex_usd_per_kw: 150
+        lease_usd_per_kw_yr: 0
+        fixed_om_usd_per_kw_yr: 2
+        variable_om_usd_per_mwh: 0
+        fuel_usd_per_mwh: 0              # energy from annual outside_price_paths, not free power
+        early_exit_cost_usd_per_kw: 20
+        retirement_cost_usd_per_kw: 0
+        residual_value_fraction: 0
+        firm_capacity_fraction: 1
+        clean_firm: false
+        emission_t_per_mwh: 0.35
+      grid_cfe_247:
+        <<: *grid
+        existing_capacity_from_cohorts: false
+        existing_capacity_mw_by_cluster: {}
+        clean_firm: true
+        emission_t_per_mwh: 0.05
+      onsite_gas:
+        kind: onsite
+        evidence_status: structural_assumption
+        capacity_evidence_status: assumed_capacity_limit
+        cost_evidence_status: structural_assumption
+        lead_time_evidence_status: structural_assumption
+        available_from_year: 2030
+        connection_start_year: 2030
+        lead_years: 3
+        lifetime_years: 20
+        existing_remaining_lifetime_years: 20
+        existing_capacity_mw: 0
+        existing_capacity_mw_by_cluster: {}
+        max_new_capacity_mw: 200
+        max_new_capacity_mw_by_cluster: {}
+        capex_usd_per_kw: 1100
+        lease_usd_per_kw_yr: 0
+        fixed_om_usd_per_kw_yr: 20
+        variable_om_usd_per_mwh: 5
+        fuel_usd_per_mwh: 75
+        early_exit_cost_usd_per_kw: 50
+        retirement_cost_usd_per_kw: 25
+        residual_value_fraction: 0.2
+        firm_capacity_fraction: 0.9
+        clean_firm: false
+        emission_t_per_mwh: 0.45

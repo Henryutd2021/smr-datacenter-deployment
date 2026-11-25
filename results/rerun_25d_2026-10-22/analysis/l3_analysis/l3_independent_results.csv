@@ -1,0 +1,10 @@
+run_id,evidence_path,status,uplift_below_usd_per_mwh,required_uplift_usd_per_mwh,bracket_width_usd_per_mwh,bracket_proven,lower_bound_proven_infeasible,upper_bound_proven_feasible,original_bracket,n_probes,n_window_solves,n_stray_unlogged,wall_s,updated_utc
+frontier_l3-0020,results/rerun_25d_2026-10-22/refine_l3/frontier_l3-0020,completed,72.65625,73.828125,1.171875,True,True,True,"[70.3125, 75.0]",2,7,15,581.1066449801438,2026-10-23T01:09:51.785749+00:00
+frontier_l3-0022,results/rerun_25d_2026-10-22/refine_l3/frontier_l3-0022,completed,121.875,123.046875,1.171875,True,True,True,"[112.5, 131.25]",4,52,16,6098.241662167944,2026-10-23T02:41:48.922845+00:00
+frontier_l3-0024,results/rerun_25d_2026-10-22/refine_l3/frontier_l3-0024,completed,33.984375,35.15625,1.171875,True,True,True,"[32.8125, 35.15625]",1,1,0,550.763342177961,2026-10-23T01:09:21.436107+00:00
+frontier_l3-0028,results/rerun_25d_2026-10-22/refine_l3/frontier_l3-0028,completed,93.75,94.921875,1.171875,True,True,True,"[75.0, 112.5]",5,69,16,1031.230570581276,2026-10-23T01:17:21.906938+00:00
+frontier_l3-0032,results/rerun_25d_2026-10-22/refine_l3/frontier_l3-0032,completed,39.84375,41.015625,1.171875,True,True,True,"[37.5, 42.1875]",2,8,15,1145.5657104230486,2026-10-23T01:19:16.240214+00:00
+frontier_l3-0034,results/rerun_25d_2026-10-22/refine_l3/frontier_l3-0034,completed,72.65625,73.828125,1.171875,True,True,True,"[65.625, 75.0]",3,29,15,4785.365411400329,2026-10-23T02:19:56.040527+00:00
+floor_absolute_l3-0000,results/rerun_25d_2026-10-22/refine_l3/floor_absolute_l3-0000,completed,29.296875,30.46875,1.171875,True,True,True,"[28.125, 30.46875]",1,1,0,741.63973038923,2026-10-23T01:12:32.311508+00:00
+floor_absolute_l3-0001,results/rerun_25d_2026-10-22/refine_l3/floor_absolute_l3-0001,completed,38.671875,39.84375,1.171875,True,True,True,"[37.5, 39.84375]",1,1,0,613.1386985080317,2026-10-23T01:10:23.815123+00:00
+floor_absolute_l3-0002,results/rerun_25d_2026-10-22/refine_l3/floor_absolute_l3-0002,completed,62.109375,63.28125,1.171875,True,True,True,"[56.25, 65.625]",3,43,0,2070.2675672071055,2026-10-23T01:34:40.943792+00:00

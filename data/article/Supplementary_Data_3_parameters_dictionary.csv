@@ -1,0 +1,7 @@
+Column,Unit,Definition
+Group,Text,"Parameter category, for example Study design, Cost, Learning or Policy."
+Parameter,Text,Descriptive name of the parameter.
+Value,As specified in Unit,"Numerical value, schedule or categorical setting of the reference case."
+Unit,Text,Measurement unit or dimensionless convention applicable to Value.
+Basis,Text,"Published source, or authors' assumption, used to set this parameter."
+Sensitivity comparison,Text,Alternative values tested in the analysis; Held fixed denotes a parameter that is not varied.

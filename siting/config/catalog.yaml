@@ -1,0 +1,307 @@
+# Data source catalogue for the CONUS SMR siting GIS. `status`: retrieved | partial | pending | not_obtained.
+# Raw files live under data/raw/siting/<dir>/ (gitignored); sha256 of every archive is in data/raw/siting/manifest.json (copy: data/provenance/siting_raw_manifest.json).
+sources:
+  nlcd_2024:
+    provider: USGS EROS, Annual NLCD Collection 1 (Land Cover, CONUS, 2024, C1V1)
+    url: https://www.mrlc.gov/downloads/sciweb1/shared/mrlc/data-bundles/Annual_NLCD_LndCov_2024_CU_C1V1.zip
+    method: http file; retrieved 2026-09-09
+    dir: nlcd
+    resolution: 30 m; 160,000 x 105,000 cells; Albers (WGS84)
+    license: public domain (USGS)
+    role: land cover majority and fractions; residence/structure proxy; grid definition
+    status: retrieved
+  usgs_padus_4_1:
+    provider: USGS Gap Analysis Project, PAD-US 4.1 Raster Analysis (CONUS, 30 m) and Full Inventory geodatabase
+    url: https://www.sciencebase.gov/catalog/item/6759b67ed34edfeb8710a3db ; https://www.sciencebase.gov/catalog/item/652d4fc5d34e44db0e2ee45e
+    method: http file; retrieved 2026-09-09
+    dir: padus
+    license: public domain (USGS)
+    role: GAP status, designation type, manager type, easements, military and tribal fractions
+    status: retrieved
+  tiger_2024:
+    provider: US Census Bureau TIGER/Line 2024 (state, county, urban areas 2020, primary roads, rails, military, AIANNH) + 2020 Urban Area list (ua_list_all.txt)
+    url: https://www2.census.gov/geo/tiger/TIGER2024/ ; https://www2.census.gov/geo/docs/reference/ua/ua_list_all.txt
+    method: http files; retrieved 2026-09-09
+    dir: tiger
+    license: public domain
+    role: jurisdiction rasters, CONUS mask, urban areas (population-centre proxy), roads, rail, military, tribal
+    status: retrieved
+  census_2020_blocks:
+    provider: US Census Bureau TIGERweb Census2020 blocks (POP100, internal points), cached 2026-09-08 (all states, 5.8 M populated blocks)
+    url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/tigerWMS_Census2020/MapServer/10
+    method: ArcGIS REST paged query (cached; no fetch script in this repository); read from data/raw/smr_siting_2026-09-08/population
+    license: public domain
+    role: population within radii (450 m grid, FFT disk sums)
+    status: retrieved
+  usgs_nhd_2026-09-08:
+    provider: USGS National Map NHD MapServer (medium-resolution flowlines with drainage >= 1,000 km2, lakes >= 1 km2, coast), cached 2026-09-08
+    url: https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer
+    method: ArcGIS REST paged query (cached; no fetch script in this repository); read from data/raw/smr_siting_2026-09-08/water
+    license: public domain
+    role: distance to major rivers, lakes, coast; mean annual flow classes (NHDPlus QE_MA where present)
+    status: retrieved
+    caveat: NHD is no longer maintained (3DHP successor); distances describe mapped water, not withdrawable supply
+  usgs_3dep_1arcsec:
+    provider: USGS 3D Elevation Program, 1 arc-second seamless DEM tiles (TNM staged products)
+    url: https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1/TIFF/current/
+    method: S3 tile download (1,168 CONUS tiles, 51 GB); retrieved 2026-09-09
+    dir: 3dep
+    license: public domain
+    role: elevation, slope (max/mean of 30 m slopes per 90 m cell)
+    status: retrieved
+  usgs_nshm_2023:
+    provider: USGS 2023 50-State National Seismic Hazard Model, uniform-hazard PGA contours (2/5/10 % in 50 yr, BC site class)
+    url: https://www.sciencebase.gov/catalog/item/64ff886dd34ed30c2057b4d9
+    method: http file; retrieved 2026-09-09
+    dir: nshm
+    license: public domain
+    role: PGA 2 % in 50 yr class raster
+    status: retrieved
+  usgs_qfaults:
+    provider: USGS Quaternary Fault and Fold Database (GIS shapefiles, 2020 release)
+    url: https://earthquake.usgs.gov/static/lfs/nshm/qfaults/Qfaults_GIS.zip
+    method: http file; retrieved 2026-09-09
+    dir: qfaults
+    license: public domain
+    role: distance to active / late-Quaternary / any fault traces
+    status: retrieved
+  fema_nfhl:
+    provider: FEMA National Flood Hazard Layer MapServer (layer 28 Flood Hazard Zones, layer 0 availability)
+    url: https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer
+    method: server-side rendering at 9 m (4,050 px tiles, two-class SFHA_TF renderer) because layer 28 only draws below 1:36,112; availability rendered at 90 m; 6,395 / 6,395 tiles ok as of 2026-09-16
+    dir: fema_nfhl
+    license: public domain
+    role: SFHA fraction per 90 m cell; NFHL coverage status
+    status: retrieved
+    caveat: NFHL is not a nuclear design-basis flood analysis
+  usace_nid:
+    provider: USACE National Inventory of Dams (national GeoPackage)
+    url: https://nid.sec.usace.army.mil/api/nation/gpkg
+    method: http file; retrieved 2026-09-09
+    dir: nid
+    license: public domain
+    role: distance to high/significant-hazard dams and large-storage dams
+    status: retrieved
+  usfws_nwi:
+    provider: USFWS National Wetlands Inventory, state geodatabases (48 states + DC)
+    url: https://documentst.ecosphere.fws.gov/wetlands/data/State-Downloads/
+    method: http files (49 zips, 31 GB); retrieved 2026-09-09
+    dir: nwi
+    license: public domain
+    role: wetland and deepwater fractions (30 m rasterisation)
+    status: retrieved  # rasterisation is memory-heavy; run when the machine is free
+  usfws_critical_habitat:
+    provider: USFWS ECOS critical habitat (all species, polygons)
+    url: https://ecos.fws.gov/docs/crithab/crithab_all/crithab_all_layers.zip
+    method: http file; retrieved 2026-09-09
+    dir: crithab
+    license: public domain
+    role: critical habitat mask
+    status: retrieved
+  nps_nrhp:
+    provider: National Park Service, National Register of Historic Places locations (polygons 19,476; points 72,668)
+    url: https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer
+    method: ArcGIS REST paged query; retrieved 2026-09-09
+    dir: nps_nrhp_polygons, nps_nrhp_points
+    license: public domain
+    role: NRHP mask (polygons + 100 m point buffers)
+    status: retrieved
+  faa_airports:
+    provider: FAA Aeronautical Data Delivery Service (Airports 19,535; Runways 23,368)
+    url: https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/US_Airport/FeatureServer/0 ; .../Runways/FeatureServer/0
+    method: ArcGIS REST paged query; retrieved 2026-09-09
+    dir: faa_airports, faa_runways
+    license: public domain (FAA)
+    role: airport classes by longest runway (14 CFR 77 notice geometry), heliports
+    status: retrieved
+  hifld_transmission_archive:
+    provider: HIFLD "U.S. Electric Power Transmission Lines" archive copy (Federal_User_Community, 94,619 lines) — HIFLD Open retired 2025-08
+    url: https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0
+    method: ArcGIS REST paged query; retrieved 2026-09-09
+    dir: hifld_transmission
+    license: public (HIFLD Open licence); archive snapshot, date not declared
+    role: distance to transmission (all / >= 100 kV / >= 230 kV)
+    status: retrieved
+    caveat: 32 % of lines have no voltage; this is geometry / voltage-class evidence, not hosting capacity; substations are handled separately through a public HIFLD copy
+  hifld_pipelines_archive:
+    provider: HIFLD archive copies of natural gas (32,892), crude (236), HGL (133) and petroleum product (329) pipelines
+    url: https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/
+    method: ArcGIS REST paged query; retrieved 2026-09-09
+    dir: hifld_gas_pipelines, hifld_crude_pipelines, hifld_hgl_pipelines, hifld_product_pipelines
+    license: public (HIFLD Open licence)
+    role: distance to pipelines (external hazard screen)
+    status: retrieved
+  eia860_2024:
+    provider: EIA Form 860 2024 final (Plant, Generator operable / proposed / retired)
+    url: https://www.eia.gov/electricity/data/eia860/xls/eia8602024.zip
+    method: http file; retrieved 2026-09-09
+    dir: eia860
+    license: public domain
+    role: operating/retired coal, nuclear, >= 100 MW plants; brownfield candidates table
+    status: retrieved
+  epa_frs:
+    provider: EPA Facility Registry Service national single file (2.7 GB CSV)
+    url: https://ordsext.epa.gov/FLA/www3/state_files/national_single.zip
+    method: http file; retrieved 2026-09-09; siting/scripts/extract_frs_hazardous.py keeps TRI reporters and five NAICS hazard classes (RMP program facilities are not in the public file)
+    dir: frs
+    license: public domain
+    role: distance to TRI facilities (dist_haz_facility, TRI rows only; industrial hazard proxy) and to NAICS hazard classes (environment step)
+    status: retrieved
+  repo_datacenter_tables_2026-09-09:
+    provider: this repository (national clean table 4,706 sites; PNNL atlas 1,379 sites)
+    url: data/processed/datacenter_analysis_2026-09-09/sites_national.csv ; sites_pnnl.csv
+    role: distance to data centers (demand proximity)
+    status: retrieved
+  registry_2026-09-09:
+    provider: compiled US nuclear siting regulatory registry (30 distance/boundary items, 23 federal safety, 23 environmental, 50-state index, 19 state gates, 9 local cases, 108 sources)
+    url: siting/registry/regulatory_2026-09-09/
+    role: rule provenance (registry_ids in rules.yaml), state gate classes
+    status: retrieved
+    caveat: not an exhaustive local-ordinance survey; verification levels A/A2/B/C recorded per item
+  usgs_landslide_2024:
+    provider: USGS Belair et al. 2024, Slope-Relief Threshold Landslide Susceptibility Models for the US and Puerto Rico (n10 index and lw model, 90 m, NAD83)
+    url: https://www.sciencebase.gov/catalog/item/65ccea5bd34ef4b119cb3bac (doi 10.5066/P13KAGU3)
+    method: http files (n10_susc.zip 588 MB, lw_susc.zip 565 MB); retrieved 2026-09-10
+    dir: landslide
+    license: public domain
+    role: landslide susceptibility classes (OR-SAGE moderate/high exclusion analogue)
+    status: retrieved
+  epa_greenbook_naa:
+    provider: EPA Green Book nonattainment area shapefiles (ozone 2015/2008, PM2.5 2012/2006, PM10 1987, SO2 2010, lead 2008, CO 1971)
+    url: https://www3.epa.gov/airquality/greenbook/shapefile/
+    method: http files; retrieved 2026-09-10
+    dir: epa_naa
+    license: public domain
+    role: count of nonattainment designations per cell (GRIDCERF optional constraint; Clean Air Act permitting burden)
+    status: retrieved
+  bts_ntad_waterway:
+    provider: USDOT BTS National Transportation Atlas Database, National Waterway Network lines and nodes
+    url: https://services7.arcgis.com/n1YM8pTrFmm7L4hs/ArcGIS/rest/services/Waterway_Networks/FeatureServer
+    method: ArcGIS REST paged query; retrieved 2026-09-10
+    dir: bts_waterway_lines, bts_waterway_nodes
+    license: public domain
+    role: distance to navigable waterways (GRIDCERF heavy-haul / barge access)
+    status: retrieved
+  ornl_orsage:
+    provider: ORNL OR-SAGE methodology and results (Omitaomu et al. 2012 Applied Energy; Belles et al. 2012 ORNL/TM-2012/403; Belles et al. 2013 Pub51810; Omitaomu et al. 2022 PNE; ORNL-SPR-2024-3483; INL/RPT-22-67964)
+    url: https://orsage.ornl.gov
+    role: literature criteria reproduced in scenarios S4-S6 and the 50-acre aggregation metric; no OR-SAGE data layers are redistributed
+    status: retrieved (documents only)
+  nric_stand:
+    provider: NRIC/INL Siting Tool for Advanced Nuclear Development (STAND) tech talk and OSTI presentation
+    url: https://nric.inl.gov/stand-tool/ ; https://www.osti.gov/biblio/1995791
+    role: hazard buffers (airport 10 mi, military 1 mi, chemical/energy 5 mi) and the socioeconomic criteria list (not implemented)
+    status: retrieved (documents only)
+  gridcerf_2023:
+    provider: Vernon et al. 2023 GRIDCERF (Scientific Data 10:786; Zenodo 10.5281/zenodo.10041918; code IMMM-SFA/vernon-etal_2023_scidata)
+    url: https://zenodo.org/records/10041918
+    method: Zenodo API record reachable 2026-09-16; gridcerf.zip is 1,542,744,966 bytes, md5 a04ad1c571ade7f1580afaa4fa6d269b; the data package was not downloaded in full
+    role: layer list and validation method reproduced; the 1 km data package is optional cross-validation, not a dependency of the 90 m siting screen
+    status: partial
+  usa_structures:
+    provider: ORNL / FEMA USA Structures (building footprints with occupancy class, per-state file geodatabases, deliverables 2023-05 to 2025-06)
+    url: https://disasters.geoplatform.gov/USA_Structures/ (files at https://fema-femadata.s3.amazonaws.com/Partners/ORNL/USA_Structures/<State>/Deliverable<date><ST>.zip)
+    method: http files (48 CONUS states + DC, ~30 GB); retrieved 2026-09-15
+    dir: usa_structures
+    license: public domain (FEMA/ORNL)
+    role: residential-building distance (replaces the NLCD developed-land residence proxy); any-building cell mask
+    status: retrieved
+    caveat: automated extraction from 2012-2021 imagery; OCC_CLS is model-assigned (Unclassified ~5 %); no construction date
+  usgs_uswtdb:
+    provider: USGS / LBNL United States Wind Turbine Database v9.0 (2026-06-26)
+    url: https://eerscmap.usgs.gov/uswtdb/assets/data/uswtdbGeoJSON.zip
+    method: http file; retrieved 2026-09-15
+    dir: uswtdb
+    license: public domain
+    role: wind-turbine cells (occupied) and turbine distance (300 m analyst screen)
+    status: retrieved
+  usgs_uspvdb:
+    provider: USGS / LBNL United States Large-Scale Solar Photovoltaic Database v4.0 (2026-04-14)
+    url: https://energy.usgs.gov/uspvdb/assets/data/uspvdbGeoJSON.zip
+    method: http file; retrieved 2026-09-15
+    dir: uspvdb
+    license: public domain
+    role: PV array footprint mask (occupied land)
+    status: retrieved
+  usgs_karst_2014:
+    provider: USGS Open-File Report 2014-1156, Karst in the United States - a digital map compilation and database (Weary & Doctor 2014)
+    url: https://pubs.usgs.gov/of/2014/1156/downloads/USKarstMap.zip
+    method: http file (282 MB); retrieved 2026-09-15
+    dir: karst
+    license: public domain
+    role: karst / potential karst masks (carbonate and evaporite rocks; Exposure E = exposed)
+    status: retrieved
+  usgs_vs30_global:
+    provider: USGS global slope-based Vs30 map (30 arc-second netCDF, Wald & Allen 2007 method; ShakeMap geodata)
+    url: https://apps.usgs.gov/shakemap_geodata/vs30/global_vs30.grd
+    method: http file (610 MB); retrieved 2026-09-15
+    dir: vs30
+    license: public domain
+    role: Vs30 m/s at 90 m (bilinear); NEHRP site-class proxy for soft soil / liquefaction screening
+    status: retrieved
+    caveat: topographic-slope proxy, not measured Vs30; coastal plains and basins are class D/E by construction
+  netl_edx_coal_mining:
+    provider: NETL EDX hosted layers - underground coal mining polygons (abandoned before 1977 known / partially known, current, past)
+    url: https://arcgis.netl.doe.gov/server/rest/services/Hosted/Coal_Mining_Underground_*/FeatureServer/0
+    method: ArcGIS REST paged query; retrieved 2026-09-15
+    dir: netl_mine_ug_abandoned_known, netl_mine_ug_abandoned_partial, netl_mine_ug_current, netl_mine_ug_past
+    license: public (DOE)
+    role: underground mine (subsidence) mask
+    status: retrieved
+    caveat: coal basins only; no national inventory of non-coal underground mines was found
+  netl_energy_communities_2024:
+    provider: NETL / IRA Energy Community Interagency Working Group 2024 layers (coal-closure tracts; MSA / non-MSA fossil-employment areas)
+    url: https://arcgis.netl.doe.gov/server/rest/services/Hosted/2024_Coal_Closure_Energy_Communities/FeatureServer/0 ; .../2024_MSAs_NonMSAs_that_are_Energy_Communities/FeatureServer/0
+    method: ArcGIS REST paged query; retrieved 2026-09-15
+    dir: netl_ec_coal_closure, netl_ec_msa
+    license: public (DOE)
+    role: 48E energy-community bonus flag (informational)
+    status: retrieved
+  hifld_substations_copy:
+    provider: HIFLD Open "Electric Substations" (75,328 points; MAX_VOLT, MIN_VOLT, LINES, STATUS) - public ArcGIS Online copy (owner NDanby_senate), HIFLD Open itself retired 2025-08
+    url: https://services1.arcgis.com/PMShNXB1carltgVf/arcgis/rest/services/Electric_Substations/FeatureServer/0
+    method: ArcGIS REST paged query; retrieved 2026-09-15
+    dir: hifld_substations_copy
+    license: public (HIFLD Open licence); copy date not declared
+    role: substation distances (all / >= 100 kV / >= 230 kV); grid-access proxy
+    status: retrieved
+    caveat: voltage unknown for part of the records; no hosting-capacity attribute exists in any public national layer
+  peeringdb:
+    provider: PeeringDB facilities API (US colocation / interconnection facilities with network and IX counts)
+    url: https://www.peeringdb.com/api/fac?country=US
+    method: REST API paged; retrieved 2026-09-15 (1,376 facilities, 1,353 with coordinates)
+    dir: peeringdb
+    license: PeeringDB data licence (CC0-like, attribution requested)
+    role: fibre-rich location proxy (distance to interconnection facilities)
+    status: retrieved
+    caveat: no public national fibre-route dataset exists (TeleGeography / FiberLocator are commercial); FCC BDC needs an account
+  hauer_county_ssp_osf:
+    provider: Mathew E. Hauer / OSF, county-level SSP population projections
+    url: https://osf.io/9ynfc/ ; https://osf.io/download/uh5sj/
+    method: OSF API/download; retrieved 2026-09-16
+    dir: ssp_population_hauer_osf
+    license: CC BY 3.0 data licence per project README
+    role: county-level population projections by SSP, county, year, age, sex, and race for future siting / demand-sensitivity checks
+    status: retrieved
+    caveat: raw file is a long age-sex-race-county-year table; aggregate to county-year totals before use; use as sensitivity input, not a central hard exclusion
+  usfs_whp:
+    provider: USFS RMRS Wildfire Hazard Potential (classified, 270 m) - IIPP image service USFS_EDW_RMRS_WildfireHazardPotentialClassified
+    url: https://imagery.geoplatform.gov/iipp/rest/services/Fire_Aviation/USFS_EDW_RMRS_WildfireHazardPotentialClassified/ImageServer
+    method: exportImage tiles at 270 m in EPSG:5070; retrieved 2026-09-15
+    dir: wildfire
+    license: public domain (USFS)
+    role: wildfire hazard class 1-5 (very low to very high) at 90 m (nearest)
+    status: retrieved
+  not_obtained:
+    - {id: national_parcels, reason: "no licence-free national parcel dataset (Regrid/LightBox are commercial); Lopez et al. used HSIP LightBox"}
+    - {id: nced_easements, reason: "National Conservation Easement Database not pulled; PAD-US 4.1 includes NCED easements"}
+    - {id: epa_rmp_locations, reason: "RMP facility coordinates are not published in FRS national file"}
+    - {id: sole_source_aquifers, reason: "EPA feature service requires a token"}
+    - {id: usgs_7q10_low_flow, reason: "no national 7-day/10-year low-flow dataset; OR-SAGE built its own from ~12,000 gauges; mean annual flow (NHDPlus EROM) used as proxy"}
+    - {id: landscan_usa_daytime_population, reason: "ORNL LandScan USA requires registration; only 2020 resident population used"}
+    - {id: ssp_gridded_population_projections, reason: "Hauer 2019 county SSP projections are retrieved; GRIDCERF/Zoraghein-O'Neill gridded SSP rasters are not pulled and are optional cross-checks"}
+    - {id: fcc_bdc_fibre, reason: "FCC Broadband Data Collection downloads need an account; no public national fibre-route layer"}
+    - {id: osm_power, reason: "Overpass API refused bulk substation queries (406 / rate limit); HIFLD copy is used for the national layer, with Geofabrik state PBF extracts as an optional targeted supplement"}
+    - {id: hosting_capacity, reason: "utility hosting-capacity maps are per utility and not national; substation voltage / line count used as proxy"}
+    - {id: gridcerf_data_package, reason: "Zenodo record 10041918 is reachable as of 2026-09-16, but the 1.54 GB zip was not downloaded in full"}
+    - {id: nrc_rg_4_7_rev4_pdf, reason: "reference document, not redistributed: NRC Regulatory Guide 4.7 Rev. 4 (2024), https://www.nrc.gov/docs/ML2334/ML23348A082.pdf"}

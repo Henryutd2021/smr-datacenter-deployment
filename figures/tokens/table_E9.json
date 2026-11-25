@@ -1,0 +1,116 @@
+{
+  "_doc": "Shared role table: for each figure, the colour family each piece of content uses in the cells -> the role it takes. Roles: P primary, K contrast, A1 accent, A2 second accent, A3 rare fifth (#9B77CB), N neutral grey. Fixed in every figure: comp (component learning) = P, sys (system learning) = K, ctx (references, guides, no change, non-focus) = N.",
+  "figures": {
+    "fig1": {
+      "_note": "Learning pair = P/K (cost glyph, reactor row, loop, learning card). Buyer side as one meaning = A1: demand card and arrow, buyers' band in the break-even glyph, first-purchase window, renewal, 'Additional revenue' pill, both phase brackets. Land card and factory bars = A2. ITC band and the carbon/credit pills = N (labelled in place). 'Otherwise another supplier' band -> ctx (set in fig1/build_fig1.js). Bottom key reduced to component learning, system learning, references and context.",
+      "comp": "P",
+      "sys": "K",
+      "demand": "A1",
+      "time": "A1",
+      "supply": "A2",
+      "support": "N",
+      "carbon": "N",
+      "renewal": "LI"
+    },
+    "fig2": {
+      "_note": "No learning pair: the subject (candidate load: map circles, bars, clean-energy dots) = P; plant positions, brownfield sites and the capacity/load column = A2; first-purchase segment = A1; national guide -> ctx.",
+      "demand": "P",
+      "time": "A1",
+      "supply": "A2",
+      "renewal": "LI"
+    },
+    "fig3": {
+      "_note": "Buyers' price = ice blue A1; finance rows of 3d as neutral arrows (only system learning keeps colour).",
+      "comp": "P",
+      "sys": "K",
+      "demand": "A1"
+    },
+    "fig4": {
+      "_note": "First purchases light blue (A1 at its M tier) as the first-purchase window of Figs 1b and 2b; renewals lilac as in Figs 1b and 2b; orders purple; factory output and positions blue; ITC grey.",
+      "comp": "P",
+      "time": "A1",
+      "demand": "LI",
+      "supply": "A2",
+      "support": "N"
+    },
+    "fig5": {
+      "_note": "Carbon price teal-grey A3 (lilac LI would read as the component-learning purple of Figs 3, 5b, 6 and ED4-7, ED9, ED10); the reference-ITC strip in 5a is drawn in the neutral grey of Figs 1b and 4 (set in cells/fig5.py). Support mist blue (area, paths, ribbons); pair lavender/orchid.",
+      "comp": "P",
+      "sys": "K",
+      "support": "A2",
+      "carbon": "A3"
+    },
+    "fig6": {
+      "_note": "Only learning keeps colour (reference and learning plans lavender, system-learning triangle orchid); demand, sites and policy neutral, so the figure's one message reads at a glance.",
+      "comp": "P",
+      "sys": "K",
+      "demand": "N",
+      "supply": "N",
+      "support": "N",
+      "carbon": "N"
+    },
+    "ed1": {
+      "_note": "ED1 takes role PE (lavender).",
+      "demand": "PE",
+      "supply": {
+        "role": "A2",
+        "tiers": {
+          "M": "D"
+        }
+      }
+    },
+    "ed2": {
+      "_note": "Sites blue (A2), as the plant positions of Fig. 2a and Fig. 4c.",
+      "supply": "A2"
+    },
+    "ed3": {
+      "_note": "Candidate load lilac; orders lavender; private-wire reach and plant-position capacity mist blue.",
+      "comp": "P",
+      "demand": "LI",
+      "supply": "A2"
+    },
+    "ed4": {
+      "_note": "Pair only (P/K); 100 GW guide -> ctx. Lines only: no filled area to colour.",
+      "comp": "P",
+      "sys": "K"
+    },
+    "ed5": {
+      "_note": "Pair only (P/K). Dots and stems only: no filled area to colour.",
+      "comp": "P",
+      "sys": "K"
+    },
+    "ed6": {
+      "_note": "Pair = P/K; the x<0 strip ('0 = buyers' price') = A1 at full fill (opacity 1, set in cells/ed6.py), as the buyers' price strip of Fig. 3d.",
+      "comp": "P",
+      "sys": "K",
+      "demand": "A1"
+    },
+    "ed7": {
+      "_note": "Pair = P/K; the buyer-value (sensitivity) group band = A1 light tier; +-1 search-step band -> ctx. A full A1 band would hide the bars.",
+      "comp": "P",
+      "sys": "K",
+      "demand": "A1"
+    },
+    "ed8": {
+      "_note": "Revenue levels = P ramp (fill -> deep); factory-ramp band = A2 light tier; candidate-load guide -> ctx.",
+      "comp": "P",
+      "supply": "A2"
+    },
+    "ed9": {
+      "_note": "Pair only (P/K); time-limit shading stays the neutral grid grey.",
+      "comp": "P",
+      "sys": "K"
+    },
+    "ed10": {
+      "_note": "The above-ceiling bands = N at fill tier (L->F, light neutral grey), so light blue keeps one meaning (buyers' price, ED6 and Fig. 3d).",
+      "comp": "P",
+      "sys": "K",
+      "demand": {
+        "role": "N",
+        "tiers": {
+          "L": "F"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "available",
+  "reason": null,
+  "run_dir": "results/rerun_25d_2026-10-22/stage1_main/null_table-0005",
+  "plan_status": "optimal",
+  "model_fingerprint": "da1870d77c0f813f",
+  "whole_plan": true,
+  "funding": {
+    "peak_deficit_usd": 0.0,
+    "peak_deficit_year": null,
+    "payback_year": null
+  },
+  "funding_convention": "Exact summary.json copy: peak_deficit_usd is the nonpositive minimum cumulative undiscounted cash, in 2024 USD; no financing constraint",
+  "manufacturing": {
+    "peak_utilization": 0.0,
+    "peak_utilization_year": null,
+    "exceedance_years": []
+  },
+  "fuel": {
+    "repo": {
+      "peak_demand_thm": 0.0,
+      "peak_demand_year": null,
+      "max_supply_ratio": 0.0,
+      "first_exceedance_year": null,
+      "exceedance_years": [],
+      "max_excess_thm": 0.0
+    },
+    "larsen": {
+      "peak_demand_thm": 0.0,
+      "peak_demand_year": null,
+      "max_supply_ratio": 0.0,
+      "first_exceedance_year": null,
+      "exceedance_years": [],
+      "max_excess_thm": 0.0
+    }
+  },
+  "grid_delivery": {
+    "capacity_limit_evaluated": false,
+    "units": "MW nameplate delivered in calendar year",
+    "interpretation": "Quantity only; no regional grid headroom or throughput limit is tested",
+    "year_source": "no_grid_plants"
+  },
+  "fuel_supply": {
+    "source_file": "config/integrated/base.yaml",
+    "sha256": "a3a5daf2c20fb1e433b71a94b76be69626e8562820b46e3823aec69830d155ef",
+    "source": "assumption: SMR-dedicated LEU/LEU+ fabrication build-out",
+    "evidence_status": "structural_assumption",
+    "capacity_limit_enforced": false,
+    "anchors_thm_per_year": {
+      "2030": 100.0,
+      "2035": 400.0,
+      "2040": 1000.0,
+      "2050": 2500.0
+    },
+    "interpolation": "linear; first/last anchor held outside anchor years",
+    "interpretation": "Assumed SMR-dedicated LEU fabrication supply, not observed US net available capacity"
+  },
+  "fuel_coefficients": {
+    "repo": {
+      "first_core_thm_per_module": 9.24,
+      "reload_thm_per_module_year": 1.694,
+      "source": "src/smr_dc_learning/learning/designs.py: ARCHETYPES.ipwr77.ops"
+    },
+    "larsen": {
+      "first_core_thm_per_module": 9.1,
+      "reload_thm_per_module_year": 2.05,
+      "source": "Larsen et al., Energy Strategy Reviews 62, 101876 (2025), Table 6",
+      "doi": "10.1016/j.esr.2025.101876",
+      "url": "https://www.osti.gov/servlets/purl/2999032"
+    }
+  },
+  "timing": {
+    "physical_cod": "order_year + construction_years + construction_delay_years",
+    "first_core": "once at physical COD; no reload in the same year",
+    "reload": "annual average in COD+1,...,COD+economic_life_years-1",
+    "retirement": "COD+economic_life_years, exclusive of fuel use; grid delay does not extend life",
+    "caveat": "Timing proxy: annual fleet-average reloads include idle/partially sold capacity, not actual burnup; physical initial loading and discrete refuelling schedules require validation"
+  },
+  "units": {
+    "fuel": "tHM/year of fabricated LEU product; not natural uranium, U3O8, or SWU",
+    "grid": "MW nameplate, without capacity-factor or contract-fill discounts",
+    "manufacturing": "modules and whole plants by order year"
+  },
+  "references": {
+    "nuscale": "https://www.nuscalepower.com/products/nuscale-power-module",
+    "larsen": "https://doi.org/10.1016/j.esr.2025.101876"
+  },
+  "annual_layout": "National rows hold fuel/manufacturing and grid totals; region rows only break down grid totals. Never sum both scopes.",
+  "report_years": {
+    "first": 2030,
+    "last": 2060
+  }
+}

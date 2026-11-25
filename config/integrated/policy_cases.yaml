@@ -1,0 +1,76 @@
+# Policy cases (each instrument enters the economics once). Each case is a set of overrides
+# applied on top of the base model policy. ITC and PTC are mutually exclusive unless allow_itc_and_ptc is true.
+# itc_schedule is keyed by the construction-start (order) year; values are simplified scenario fractions of the 48E
+# credit (30 % with wage / apprenticeship conditions; 100 / 75 / 50 % of it for starts in 2033 / 2034 / 2035), received
+# at placed-in-service. dollar_year states the money basis of ptc / grant / premium / carbon values (default 2024);
+# public_budget_dollar_year, when given, states that of public_budget_usd. Both are converted to model.cost_basis_year.
+default_case: P0_48e
+cases:
+  P0_48e:
+    label: central 48E ITC schedule by order year (0.30 to 2033, 0.225 in 2034, 0.15 in 2035)
+    itc_schedule: {2030: 0.30, 2031: 0.30, 2032: 0.30, 2033: 0.30, 2034: 0.225, 2035: 0.15}
+    support_sunset_year: 2035
+  P1_no_support:
+    label: no support / expired support baseline
+    itc_schedule: null
+    support_sunset_year: 2029
+  P2_itc_extended:
+    label: 30 % ITC extended through 2050
+    itc_schedule: {start: 2030, end: 2050, value: 0.30}
+    support_sunset_year: 2050
+  P3_ptc:
+    label: 45Y-style PTC 31 USD/MWh (2026 dollars) for 10 years from COD, no ITC; 75 / 50 % of it for starts in 2034 / 2035
+    itc_schedule: null
+    dollar_year: 2026
+    ptc_usd_per_mwh: 31.0
+    ptc_years: 10
+    ptc_order_years: [2030, 2035]
+    ptc_phase_down: {2034: 0.75, 2035: 0.50}   # 45Y(d): the same construction-start phase-down as 48E
+    support_sunset_year: 2035
+  P4_carbon190:
+    label: carbon-only counterfactual, 190 USD/t (2020 dollars, EPA SC-CO2) applied to every outside option's own emissions; no ITC
+    itc_schedule: null
+    dollar_year: 2020
+    carbon_price_usd_per_t: 190.0
+    support_sunset_year: 2029
+  P4b_48e_plus_carbon190:
+    label: central 48E schedule plus the 190 USD/t carbon price
+    itc_schedule: {2030: 0.30, 2031: 0.30, 2032: 0.30, 2033: 0.30, 2034: 0.225, 2035: 0.15}
+    dollar_year: 2020
+    carbon_price_usd_per_t: 190.0
+    support_sunset_year: 2035
+  P5_clean_firm_premium:
+    label: buyer-premium-only case, 40 USD/MWh mandated clean-firm premium paid by buyers (tariff / procurement mandate), no ITC
+    itc_schedule: null
+    dollar_year: 2024
+    clean_firm_premium_usd_per_mwh: 40.0
+    support_sunset_year: 2029
+  P6_loan_guarantee:
+    label: loan guarantee lowering the project WACC by 2 percentage points, 48E schedule kept
+    itc_schedule: {2030: 0.30, 2031: 0.30, 2032: 0.30, 2033: 0.30, 2034: 0.225, 2035: 0.15}
+    wacc_reduction: 0.02
+    support_sunset_year: 2035
+  P7_grant_pool:
+    label: direct capital grant 1,500 USD/kW (2024 dollars) from a 10 billion USD pool (Vanatta et al. 2025 scale, 2020 dollars), no ITC
+    itc_schedule: null
+    dollar_year: 2024
+    grant_usd_per_kw: 1500.0
+    public_budget_dollar_year: 2020
+    public_budget_usd: 10000000000.0
+    support_sunset_year: 2040
+  P8_state_gate_delay:
+    label: regulatory delay sensitivity (class-1 gate states +10 years, class-2 +4), 48E schedule
+    itc_schedule: {2030: 0.30, 2031: 0.30, 2032: 0.30, 2033: 0.30, 2034: 0.225, 2035: 0.15}
+    state_gate_delay_years: {1: 10, 2: 4, 3: 0}
+    support_sunset_year: 2035
+  P9_accelerated_interconnection:
+    label: interconnection lead times halved (public procurement / fast-track), 48E schedule
+    itc_schedule: {2030: 0.30, 2031: 0.30, 2032: 0.30, 2033: 0.30, 2034: 0.225, 2035: 0.15}
+    lead_time_factor: 0.5
+    support_sunset_year: 2035
+  P10_combined_package:
+    label: extended ITC + loan guarantee + accelerated interconnection
+    itc_schedule: {start: 2030, end: 2045, value: 0.30}
+    wacc_reduction: 0.02
+    lead_time_factor: 0.5
+    support_sunset_year: 2045

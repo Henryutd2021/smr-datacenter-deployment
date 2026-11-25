@@ -1,0 +1,1672 @@
+{
+ "sha256": "7477b5647e009b01593027ca63eb5d125f46da880e3ff6ec6939ac8a932ad5a1",
+ "version": 1,
+ "configs": [
+  {
+   "lens": "platform",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "mid",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "component",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.1,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 1.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 105.546875,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 2
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 1.0
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P0_48e"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  },
+  {
+   "lens": "platform",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "mid",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "component",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.1,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 1.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 150.0,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 2
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 1.0
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P0_48e"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  },
+  {
+   "lens": "platform",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "mid",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "component",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.1,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 1.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 105.546875,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 0
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 100.0
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P0_48e"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  },
+  {
+   "lens": "platform",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "mid",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "component",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.1,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 1.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 150.0,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 0
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 100.0
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P0_48e"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  },
+  {
+   "lens": "platform",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "mid",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "component",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.1,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 1.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 105.546875,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 0
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 0.5
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P0_48e"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  },
+  {
+   "lens": "platform",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "mid",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "component",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.1,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 1.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 150.0,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 0
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 0.5
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P0_48e"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  },
+  {
+   "lens": "market",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "mid",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "component",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.1,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 0.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 0.0,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 0
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 1.0
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P4_carbon190"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  },
+  {
+   "lens": "market",
+   "inputs": {
+    "processed_dir": "data/processed/integrated_grouped_2026-09-25d",
+    "frozen_manifest": "config/commercialization/frozen_inputs_2026-09-25d.yaml",
+    "integrated_base": "config/integrated/base.yaml",
+    "policy_cases": "config/integrated/policy_cases.yaml",
+    "integrated_config": "config/integrated/national_demand.yaml"
+   },
+   "horizon": {
+    "base_year": 2030,
+    "first_order_year": 2030,
+    "last_order_year": 2060,
+    "last_demand_year": 2070
+   },
+   "plant": {
+    "design": "ipwr77",
+    "module_mwe": 77.0,
+    "modules_per_plant": 6,
+    "availability": 0.93,
+    "construction_years": 5,
+    "construction_delay_years": 0,
+    "economic_life_years": 30,
+    "min_fill": 0.2
+   },
+   "cost": {
+    "tier": "low",
+    "tier_multipliers": {
+     "very_low": 0.6,
+     "low": 0.75,
+     "mid": 1.0,
+     "high": 1.5
+    },
+    "learning": {
+     "form": "system_lr",
+     "case": "base",
+     "factory_lr_multiplier": 1.0,
+     "onsite_lr_multiplier": 1.0,
+     "onsite_clock": "plant",
+     "onsite_transfer": 1.0,
+     "onsite_index_cap": null,
+     "contingency_follows_learning": false,
+     "indirect_learning_rate": 0.0,
+     "noak_premium_learning_rate": 0.0,
+     "two_bucket": {
+      "factory_lr": 0.16,
+      "onsite_lr": 0.05
+     },
+     "system_lr": {
+      "learning_rate": 0.2,
+      "floor_share": 0.2,
+      "clock": "module"
+     },
+     "background_multiplier": 0.0,
+     "component_rates": {},
+     "breakpoints": {
+      "max_relative_error": 0.0001,
+      "max_increment_error": 0.005
+     }
+    }
+   },
+   "finance": {
+    "wacc": 0.07,
+    "contract_years": 20,
+    "tail_price_factor": 0.8,
+    "max_merchant_share": 0.2,
+    "spend_profile": "level",
+    "standby_usd_per_kw_yr": 50.0,
+    "standby_dollar_year": 2022
+   },
+   "demand": {
+    "unannounced_share": 0.0,
+    "existing_turnover_per_year": 0.0,
+    "existing_turnover_start_year": 2030,
+    "unknown_ba": "assign_candidates",
+    "reference_price_basis": "wholesale_plus_adders",
+    "noniso_capacity_value_usd_per_mwh": 6.3,
+    "capacity_value_mode": "as_built",
+    "reference_delivery_adder_usd_per_mwh": 8.0,
+    "eligibility": "model_eligible",
+    "price_bin_usd_per_mwh": 10.0,
+    "arrival_first_year": 2027,
+    "colocation_share_multiplier": 0.0,
+    "min_segment_mw": 0.5,
+    "clean_buyer_tiers": [
+     "H",
+     "H-AI"
+    ]
+   },
+   "wtp": {
+    "clean_value_usd_per_mwh": {
+     "clean_buyer": 15.0,
+     "other": 0.0
+    },
+    "speed_value_usd_per_mwh": 0.0,
+    "uplift_usd_per_mwh": 0.0,
+    "grid_emission_t_per_mwh": 0.35,
+    "cfe": {
+     "enabled": true,
+     "premium_usd_per_mwh": 25.0,
+     "emission_t_per_mwh": 0.05,
+     "available_year": 2034
+    },
+    "window": {
+     "early_years": 1,
+     "wait_years": 1,
+     "lock_years": 15,
+     "recontract": "cyclic",
+     "extend_years": 0
+    }
+   },
+   "delivery": {
+    "grid": {
+     "adder_usd_per_mwh": 8.0,
+     "upgrade_usd_per_kw": 300.0,
+     "haircut": 1.0,
+     "lead_tier": "T2",
+     "noniso_pooling": "ba"
+    },
+    "colo": {
+     "adder_usd_per_mwh": 2.0,
+     "upgrade_usd_per_kw": 150.0,
+     "haircut": 1.0,
+     "pooling": "t1_components",
+     "bypass_value_usd_per_mwh": 0.0
+    },
+    "fallback_lead_years": 4.0
+   },
+   "siting": {
+    "scenario": "S2_screen_strict",
+    "earliest_order_year_shift": 0,
+    "slot_multiplier": 1.0
+   },
+   "manufacturing": {
+    "modules_per_year_first": 12,
+    "growth": 0.2,
+    "national_cap_mwe_per_yr": {
+     "2030": 1500,
+     "2035": 3000,
+     "2040": 6000,
+     "2050": 12000
+    }
+   },
+   "market": {
+    "entry_rule": "sequential"
+   },
+   "policy": {
+    "case": "P4_carbon190"
+   },
+   "public_support": {
+    "sunset_year": 2035
+   },
+   "criterion": {
+    "line_modules_per_year": 12,
+    "consecutive_years": 5
+   },
+   "solver": {
+    "threads": 1,
+    "mip_gap": 0.001,
+    "time_limit_s": 300,
+    "l3_workers": 1
+   }
+  }
+ ],
+ "files": {
+  "config/commercialization/base.yaml": "c9d1241dc66c83f17c8b0d25861d0501645843b657021ac1498a21858236b63c",
+  "config/commercialization/frozen_inputs.yaml": "8f0348c559a201d318ec43dabdf6c714e2aaae853b9c1225ac8ce2f295039399",
+  "config/commercialization/frozen_inputs_2026-09-25c.yaml": "cf79a3dc4c11b6ca74a79919c9b40c54fbd07cdbf92af65bd8698c23609e76b7",
+  "config/commercialization/frozen_inputs_2026-09-25d.yaml": "b771a847d2d53159e69bf124b626f45f7889ece666efb3e64e59b61d5f990ef9",
+  "config/commercialization/scenarios.yaml": "41487d4e6cd7121573e6152e1f806c02a2b503d8fc40c2bcd84a733c2b8020f7",
+  "config/data_layer.yaml": "c0ba214cc5a3369ba3279839ea3c9e428054ae012855d9601497085db149a981",
+  "config/integrated/base.yaml": "a25454f336809de121c2519f364d264766213d15f208d49e68536e20f44a55b0",
+  "config/integrated/demand_forecasts.yaml": "a795c3136a2ebbeea4403f119efae16b57fd41453b86727b36e4face9834e842",
+  "config/integrated/experiments.yaml": "31b3661c383aafa128ddbea8f51ea613645ce16e0f8f5bcf617670cdfe7f85a9",
+  "config/integrated/experiments_national.yaml": "af5982dc8640a213b23debe8d1585d89421c2bb1100ccd8f43d08901098a5a04",
+  "config/integrated/mc_national.yaml": "cc11b20ad3ac63dcfcffaceca14d7a50103a4a6ca1be30f5145a30b4684da897",
+  "config/integrated/migration_cases.yaml": "5d96333266b75ffb902bbfa7eb5c780a6f84ea82e72ed2d9167e51137391af99",
+  "config/integrated/mn_current_law.yaml": "d6f3079761a6ab730cc355a3194996f08710da7e862dbe6e626dd3b81f63f942",
+  "config/integrated/national_demand.yaml": "60dc5ca7abdbee1a83fc431fd5259ec50459614cfecc97d6707de071bd77b8cc",
+  "config/integrated/policy_cases.yaml": "101f1b21f077832fdba057ed9e8206252fe11e5d296977767063ae7c79dc5702",
+  "config/integrated/priors.yaml": "9aa6ebe462b8536c1e7fdaf0482306a07021c5d39b794d3abd80f90f1f464822",
+  "config/integrated/supply_allocation_blend.yaml": "64154f8f5a1b9c71f8531b1276e46732bc9c67471ff97abebafa7148f478681e",
+  "config/integrated/supply_paths.yaml": "8e23cbb0c06c5c015979af59336b0d5f0b91df6c51846cb9a14228179dd9dbb2",
+  "data/inputs/components/INL-RPT-24-77048-R1.xlsx": "47ad9efdb450507c025760f6ac645c5bfe302dc6f140fdf74ba8de5d40c5089e",
+  "data/inputs/components/SMR-component-learning-rates-integrated-v1.0.xlsx": "8c24519bd7da9fac86b0df43708dae77aa7f666b979af4d4464a9b5e9eef92a6",
+  "data/processed/integrated_grouped_2026-09-25d/anchor_demand.parquet": "099c37895e774a62553fde91c06eb8b044bcb379098cbbffe321981c3b66f6bc",
+  "data/processed/integrated_grouped_2026-09-25d/delivery_edges.parquet": "06546fab6e8f6c2a7e032e5d3ce954432385c2f2ed31b2779d96c2766757fd5a",
+  "data/processed/integrated_grouped_2026-09-25d/outside_price_paths.parquet": "e226b79966fe35b47eb1550dc440da0347ceb05b91786f729a427bff78a64779",
+  "data/processed/integrated_grouped_2026-09-25d/smr_candidate_sites.parquet": "e19308e034d498ff5fa5a101eeba77dcb12c778a56f64d8264d5b65d63ac98a8",
+  "pyproject.toml": "173915835c2b929f4db6fd7984e5cba713eceb4092ff201ab3d5e0c90a41d005",
+  "requirements-lock.txt": "ab54916f56ef204b64d3238ab7b917f620a625dc35e19427cd7128cc1e52bcb3",
+  "scripts/analyze_commercialization_constraints.py": "0988fb52f8a17cd3da2518b98eb3a112627d608c886eb398908974c8e4d3ef9e",
+  "scripts/analyze_learning_mechanism.py": "5ff7c80a359c405961c75fb4d65b9ade779d74b7d30e4f520df3468f36af7fa9",
+  "scripts/audit_demand_groups.py": "84a6467aa8926fa117a28d2ca258dfbef772a1144d0981f0f254faf6766c39e1",
+  "scripts/build_inputs.py": "4bb2fc58703912fd813ff632f8f8691b96486cb7774e443b1912d167e099bfad",
+  "scripts/build_integrated_inputs.py": "1b59b19b3df280f228507753783a9937536fd9547946788799dd5506718bb4ef",
+  "scripts/dc_analyze_geography.py": "cf2670ab2f78486a52a85e4c1031cc9302a16c0ad43abb66e5839a144080462f",
+  "scripts/dc_build_national_table.py": "5932eca86073c1b38da7b920757f6a74e695319d2c14969443f952f9770e61c2",
+  "scripts/dc_build_pnnl_capacity.py": "46e3047b78d50771f3cb57419bf5e5b0fc2691ce0b70fed3a0d9ffb0069fc404",
+  "scripts/dc_fetch_cleanview.py": "6e926f0a0e989e07054c500beedb663451e9236d0687264ee5ce9d751d0a3433",
+  "scripts/fetch_datacenter_forecasts.py": "cddc0184fc2b049c63b3ce65a808c44482299347d8f429b5846a7d8aab84b36b",
+  "scripts/fetch_native_zonal_da_lmp.py": "1fc5831232b9e0d026f2d6875768b3157d74d152a75310952c4249a84a90ace6",
+  "scripts/fetch_pjm_dm2_zonal_da_lmp.py": "e593b185c5aa3ce681a920cbdff20cef65a047d5847d51e30cc2b5fe4d2f9eb6",
+  "scripts/run_commercialization.py": "72b0a8b16d288b5e23798dc4bb48f40d8902fe6e7fe4b09043382c1e9324ea08",
+  "scripts/run_commercialization_experiments.py": "68889aa01cfd2e718a70ac9a322a1c0385e16fa6aefb09a11a130df91be77743",
+  "scripts/run_integrated_demand_mc.py": "990c4e895a925c376661641a25b9fde5bd13351020691307e6d06eb1a1b23d7b",
+  "scripts/run_integrated_experiments.py": "46fb72f79a9c980d6dbd2c656dc2e6f4df9e0499aa25d5e0b4f00553598a85b2",
+  "scripts/run_integrated_mc.py": "5da9dcb53d321e08c124a2075219ef4bafd93cbe434fafbed2f548897f746576",
+  "scripts/run_integrated_model.py": "e483f0441fa5bfad0be09ca4be41626b93ec5132ff5c256b55b2c077335875ee",
+  "scripts/run_integrated_private.py": "1db880fd7f7b8111539c6395e637349b06bc08d55bc1819087f1083c87fc1ff3",
+  "scripts/run_integrated_resource.py": "18298d70e8a558768dc3315c3f0e8a9114dcdff4bf4466f83eb29c5ecb1f64f5",
+  "scripts/summarize_integrated_results.py": "2d9441b472ee21d78f3b0ecc4a885cf206abcb94abc0e48cc16c62dbef482a33",
+  "siting/config/archetypes.yaml": "6c355caaecfdf86a6b6e7fc7f82dcf380eb95d6bd2e95df2b495ee636c69d226",
+  "siting/config/catalog.yaml": "5c4a447ef5458c0f94806f86650de44a050077b9c261518ee40a759b46757e32",
+  "siting/config/grid.yaml": "19c5e19bb8f053a3d1e9d29093e0b1d62c16ec953ab42496be6c2693ae2ad610",
+  "siting/config/rules.yaml": "48953eefbea9d74a90249e02f04f783d10628ab45c63c9551b569f7e33a7230b",
+  "siting/config/scenarios.yaml": "5765ccd707045a006be672de7058729cd64238af0fd1588ad10ca629ab2d74b8",
+  "siting/config/state_gates.yaml": "b34bc1dc7e92e2baa8e56cb2e52b4584da3a77b58689a6c031fed2e38e806a8b",
+  "src/smr_dc_learning/__init__.py": "df193b5b44dcccd2dc663f1888c361ca79708be8614546b6ee83197cc5960464",
+  "src/smr_dc_learning/commercialization/__init__.py": "cffe877dbf1df11f1b87d1643e96558fb5bf7f9ad5132515a1bd56aa54f0a62a",
+  "src/smr_dc_learning/commercialization/assemble.py": "84b212db00c00ca1fd575129857e9aacfa69670957f8d63a4b73802edb8dbcad",
+  "src/smr_dc_learning/commercialization/colo.py": "53866bb1000117e8531d4a61128866268aa566c698ea0663781a9b7da6d52b04",
+  "src/smr_dc_learning/commercialization/config.py": "3c51ebcd12f76eaeb18c269833497b0fefad483070d4a9af9d4b679a1f3afacf",
+  "src/smr_dc_learning/commercialization/costs.py": "5667e9b24fe8ab9a238ded424635e5ef7ec573815a160d4b00918048b6fdd1c0",
+  "src/smr_dc_learning/commercialization/criteria.py": "a8c26465fa2cb62baa38b8bb9efe56c47730da103e047e7190496d6c3fc134ec",
+  "src/smr_dc_learning/commercialization/demand.py": "f5a6c065c6c6bc78dfce63c57f13b3181b628053ebf30b0d0787e884beb0ec97",
+  "src/smr_dc_learning/commercialization/diagnostics.py": "e7a6df4c6035df4cf1dbe6df7f177348a800804236ff7759b49de36e3ae8bbc0",
+  "src/smr_dc_learning/commercialization/economics.py": "a54bd01b3de8ec438ad0f31d83b136119e81bb4a61e69132214ec001087d7cd2",
+  "src/smr_dc_learning/commercialization/experiments.py": "45478aaf9e393d841f3b34b12bd70f5936adfe916e8cb6677b98d03e172570a7",
+  "src/smr_dc_learning/commercialization/frontier.py": "268d3ebf6168c10961138711c60b11e8f592be07235f16e9aaa8fd6aae510d0e",
+  "src/smr_dc_learning/commercialization/inputs.py": "46cf8acb9aaba288794a49ea5df40734941f8c697c3645dea872ccc46a25d965",
+  "src/smr_dc_learning/commercialization/learning_analysis.py": "abcf9cd41fe2b9c7e3942250d619cf03ee03bc5e5f817b3ad3f38c0410833181",
+  "src/smr_dc_learning/commercialization/market.py": "47808ecffad0f21debb5e4584302a7f33e68c8ac15d60b5514e6de422b49a079",
+  "src/smr_dc_learning/commercialization/model.py": "db59bcb9ad98ae1b50a9692b44b69a7158037a04d112934b8a7c44851dfaec56",
+  "src/smr_dc_learning/commercialization/policy.py": "940e8c8754c9b8fe253bd3f7be7ad034bc9d99a0a4386b36e8908e15a35e47c5",
+  "src/smr_dc_learning/commercialization/provenance.py": "f1d1e101fe339c1aa2791bbc474feee9e9557401e3bd0969f18eab9bc44c4b14",
+  "src/smr_dc_learning/commercialization/results.py": "9edd4ca877c606f8baeeb1f98835cf1f188b0c321bbfc8e95f872d89f846689c",
+  "src/smr_dc_learning/commercialization/runner.py": "462541f8298bc4358e88f5de3383a7b272eaa41059e27dc8a8abc7f990018c23",
+  "src/smr_dc_learning/commercialization/schema.py": "7ed7af63fe99a1a84f476ceb5aee26215b231e3ecef38bf873147cda016570b7",
+  "src/smr_dc_learning/commercialization/supply.py": "654973acad4d18fb8d034ee834505b3109fafb65ab7794fdbb83d0ad1f8c2bee",
+  "src/smr_dc_learning/commercialization/wtp.py": "3f7632261b740ebfb925cb53eb38a4e273bd37b1326a282284bff5f5a4ee5acc",
+  "src/smr_dc_learning/data/__init__.py": "0353012ee8ed309dabf3636f68237530d783ec29ee86ccea3705f35ea2024aec",
+  "src/smr_dc_learning/data/atlas.py": "cb243639b855fa617f90b57f1ad4fb0839f4a3c1a8204c6b7dd9f210509c1e78",
+  "src/smr_dc_learning/data/dc_load.py": "0e7760745f7630e3adbb59d8cae88aa96e44473e15a5e95e76d99567241bec3c",
+  "src/smr_dc_learning/data/eia861.py": "6c7b329b624c87fa766f9e8313aff0253feb861ee44ad3f757a41525fba82256",
+  "src/smr_dc_learning/data/lmp.py": "f6649b74e1e0b372264e83f838b5d9e32ebded37fc90d394bc14b422f31cd6ce",
+  "src/smr_dc_learning/data/price_mapping.py": "d40ae646ebc3e9ac6ccb9028aa10ba6e8d71b2a0938b0ab3d8d605438be5ad6e",
+  "src/smr_dc_learning/data/site_inputs.py": "6108f933f759c48e95c484d02513379ca099f9127a3e58f91ec88dc0aac3ce66",
+  "src/smr_dc_learning/data/zone_mapping.py": "ee5de1dee165a93679d8d1cd4dcad6a4ffd10ad028d44888ed3f35fb4088476a",
+  "src/smr_dc_learning/datacenters/__init__.py": "8bfd1b626f336c969b6b14d0cdbe368587133e31779725c3db6a6dde8fb36281",
+  "src/smr_dc_learning/datacenters/analysis.py": "e098ef3cb518ba23aca46f3671a24c07071d14b73ea3a4739467734a5fb5e828",
+  "src/smr_dc_learning/datacenters/estimation.py": "c3f7b43192f3b1cd2a31962eddfdad34a0fe407563d41df30adddd3d6cafc4fe",
+  "src/smr_dc_learning/datacenters/geo.py": "e65d280cd9d78b35769a835054e93b72de8a0d2467d777ad59a23bf4f8975817",
+  "src/smr_dc_learning/datacenters/matching.py": "55a669986da225292ae37e716af3acbf7df9b8b24e7664fe26e98ddcfd9c0e53",
+  "src/smr_dc_learning/datacenters/national.py": "c5d278703392790b1c55b864b952d6ddde7c7430b69ffe198d2de201a11056cb",
+  "src/smr_dc_learning/datacenters/pnnl_table.py": "8a78b2113b506ce41af4e828c9b0bc24c262212502dbff8f94b828c3ce470fa9",
+  "src/smr_dc_learning/datacenters/sources.py": "217910b0ce38d3e390dc5c3859f57fd8794e086071881188a1def6f793f5fdd9",
+  "src/smr_dc_learning/datacenters/text.py": "c855a9f29cfa1f458754b7497ce6f3de3a16ca7511857614daf0a83226a8b468",
+  "src/smr_dc_learning/integrated/__init__.py": "4b01ee3998cab5aa6505dd96fc4446e351a50cd6996436510ac4d5b0af4ef7b4",
+  "src/smr_dc_learning/integrated/ba_identity.py": "cc63c865e6ff8415c98071b3b04be69c5f9b9f2c6c706a2e36136a11c1385e9f",
+  "src/smr_dc_learning/integrated/batch_window.py": "563c70f09a69b59bef469a32d4e39647a877d06236fbd5ae0b13daf6509a8d8d",
+  "src/smr_dc_learning/integrated/candidates.py": "d8ab31f51ca186a553b082a24c8b2342ecef3eb903acd2e41ed908a0fb9afb81",
+  "src/smr_dc_learning/integrated/checkpoint.py": "9c09b4fc6d0509e2d18483a73b7ed389d5a9f9d37b08d8b466fadde5773c3765",
+  "src/smr_dc_learning/integrated/coordination.py": "4ec9fb7d8b6fcbe6074fea21366b418aa6793326a9473f2fe0df1b20ae215e45",
+  "src/smr_dc_learning/integrated/demand.py": "d5a7a8dd69c1d8c2ebdd5b6e3e97ca6cbf6a85e9353e494ec361d54bf05fcfb7",
+  "src/smr_dc_learning/integrated/demand_groups.py": "33573fdec1f884f7ec15bb6e19908aedfa7998f76e8aa312b9c0c96472232f13",
+  "src/smr_dc_learning/integrated/demand_history.py": "154588b9e14bbe2fb44849f6629229a0f7892a0bf34a5424b469c985680d4d8b",
+  "src/smr_dc_learning/integrated/demand_inventory.py": "6478ec20af7742ac328f085592ded8e61e7463bea7d74423ad11338fecef1817",
+  "src/smr_dc_learning/integrated/demand_monte_carlo.py": "5a3c270892c4208645e4c416adcc46171ab25ec83819185be973db1f2085e958",
+  "src/smr_dc_learning/integrated/demand_projection.py": "a78cc59353aa9e6fb73aac425424f35974c215696a86653f03408ca4b67ca382",
+  "src/smr_dc_learning/integrated/edges.py": "9205f3c43ac3158dd2d8c9e0ee59c50fc789f14463dbcb6dc608742e8feb10a2",
+  "src/smr_dc_learning/integrated/evaluator.py": "b70d3be3fec3201d99233a3b3537647519cac7690f8293f1bce19f7f810a9523",
+  "src/smr_dc_learning/integrated/experiments.py": "55bd48ac581c74c5d662549df91dcb089c4cdd39f261a90e5f4fbe04b5037610",
+  "src/smr_dc_learning/integrated/finance.py": "64116178c1da0fa0f28ae10eded02ddb45433c0d8eac18eaf3017c15ae0cc7c2",
+  "src/smr_dc_learning/integrated/geo.py": "46645cff88d143aa7ccad739e29571bdaf0d23be1294f93e1238da7fce2cf921",
+  "src/smr_dc_learning/integrated/group_geometry.py": "803faee3d03f080fb4caf25ec94c2d629212d6553b96520700df31ff9b517960",
+  "src/smr_dc_learning/integrated/group_validation.py": "97358e00ab13661a878fb73fb512b404c56a9bb4aafdf70e0978bb2e76a74d17",
+  "src/smr_dc_learning/integrated/input_provenance.py": "d08b926dd90c13356306a3b61a045b08ac897068f1fdec61f295a467d40ede21",
+  "src/smr_dc_learning/integrated/learning_state.py": "2065aaa84334a3dcfb141e58761e8cec7a35a00b335f884edefa8adbd22cbd32",
+  "src/smr_dc_learning/integrated/ledgers.py": "b8ca14b04ad5a24532f46e9eddcfc36aedb9b62dd5d5d46cdc8ebffa4e2bd285",
+  "src/smr_dc_learning/integrated/macro_demand.py": "901dfd111ccb962b33b8560c6adeee84fc57b1b99eb41b26ab5820d3af038967",
+  "src/smr_dc_learning/integrated/model_backend.py": "514f083c736c9058fe2e6f19292fc1596be0faac3628ad84a62a95e0bd98cadf",
+  "src/smr_dc_learning/integrated/module_costs.py": "d2a555c27e1a9df64fca600fbad2900301af586505cdce45dca9862e78e50bce",
+  "src/smr_dc_learning/integrated/monte_carlo.py": "6388f9b7b2bab074e40750fbe2b05c6bf15dc8883a40459b2c01c7a6d5394aae",
+  "src/smr_dc_learning/integrated/national_inputs.py": "4736e3151dd98bde5e617a846b41150430206892380b30297366bf5117f7c2fb",
+  "src/smr_dc_learning/integrated/outputs.py": "78d19f7ab1f2ea03c551fe97bdc75dfb21674d5a60a7b56bf30a96ebedc4c4bd",
+  "src/smr_dc_learning/integrated/params.py": "3e8dc3f7522c6e465ba080decc767c43fb477c3358cc2b4a025dd56f95f94874",
+  "src/smr_dc_learning/integrated/policy.py": "63f39c7cff41a10dbf7124df18088241392eded36ecc3a98862f2221e259205f",
+  "src/smr_dc_learning/integrated/price_stack.py": "6c4625c56394af92ddeb890169e3b803f0e0382df9e27143088b63310c788aec",
+  "src/smr_dc_learning/integrated/priors.py": "0c4cecaea935965ccdc8cc8841c57bd326004469c7069f54d12f065684cfe3e8",
+  "src/smr_dc_learning/integrated/project_history.py": "f01cf6303b4fd541b7ba0880de8528b4725f4b9fc3af8d49823d3d4785c3619f",
+  "src/smr_dc_learning/integrated/resources.py": "d4b3de9741f1ba2e4b1416c52f9816c1267c77941c4178ad8ecf1ba2cabc9954",
+  "src/smr_dc_learning/integrated/run_cache.py": "392f93ef4c068323985b683c8c7e1a4f0168147cc7ad49e52cb71d9170ff36b0",
+  "src/smr_dc_learning/integrated/runner.py": "6b79fcf5a1d7289857f754773c5f6aca7f3d1c84f1e73076e3cbca0a69cf3562",
+  "src/smr_dc_learning/integrated/schema.py": "d129b8639a59712b78b005195fad607662954caed289c8f0a75b779a05e0e16e",
+  "src/smr_dc_learning/integrated/site_admission.py": "702147f411570565bd781b437730ebe08a58d7e683a2fc025f91a823f2f88172",
+  "src/smr_dc_learning/integrated/smr_reach.py": "b26b66d1b8b855d287fc4d5574fbe2f13f5b317d94c15967167ecaca591ad42a",
+  "src/smr_dc_learning/integrated/solver.py": "787140b558c448e0ee07a972b562872e4dd4e1e9c3df687996d5269e385c4076",
+  "src/smr_dc_learning/integrated/suite.py": "4e398187195953241710c1a26a86511295597cbb0c42b8d02997cfe931d10d16",
+  "src/smr_dc_learning/integrated/suite_catalog.py": "cef46fd959af7471972b4c100cbb4680a7dd57b2622c5af26cbe711b90b2a990",
+  "src/smr_dc_learning/integrated/suite_state.py": "63ccec27de8ee40e3a09775a16ed6c642e823a95c99e3cfc22f911a3ef00cd0b",
+  "src/smr_dc_learning/integrated/summaries.py": "807068274816370d65d6614822e398eee85200c0737e43ea939db5e128256c55",
+  "src/smr_dc_learning/integrated/supply_paths.py": "ac017888e65c7c5590bd832527d4f415e9ad38cf72169699b07cecbe7fbe65b6",
+  "src/smr_dc_learning/integrated/uncertainty_inputs.py": "1e2e0967daa411d959ae9f54d8480667ccf6290472731c6f93b89a2412ae2dec",
+  "src/smr_dc_learning/integrated/window_partition.py": "0945a17dda46039a96210f2e8a2b1d04b098b70b78d9b45b30b18cd9a4f24b50",
+  "src/smr_dc_learning/integrated/window_solution_cache.py": "e568bbc1fe7e1c772586401b34554acc388188120122254b94102e7eefb4db49",
+  "src/smr_dc_learning/learning/__init__.py": "41fec0cc206f2e3042b72dee415e33921b988451a29c5be6d0cb58e1c132d8c7",
+  "src/smr_dc_learning/learning/aggregate.py": "2c4be9dcbf5aebfc69e28e9d3aeccf03ca997b4630b75893c607804b2ab59166",
+  "src/smr_dc_learning/learning/curves.py": "1853cfbaec22867403f87f89c31f68db831864df2bfd588e26eb578baf51a119",
+  "src/smr_dc_learning/learning/designs.py": "f2cbd79ea91f45f9facdfdca1dd930093fbe95b195c417bb99bafb567f5672fb",
+  "src/smr_dc_learning/learning/inl_workbook.py": "0a8a15c9b635fa4e0fa41f6940a92514be0533fef912b7b4466738bc14164151",
+  "src/smr_dc_learning/learning/lr_workbook.py": "ffefdf71d6325ee0e1577ca3dbf8a8de63bf1c70437bfc792cf3328eaeb9513d",
+  "src/smr_dc_learning/siting/__init__.py": "685d7388afacf67d0c49c65949a7df9cdcebcb92c9cb4be856ad79be617d333a",
+  "src/smr_dc_learning/siting/arcgis.py": "def432c6e78ee48b2d56a01221cd22d13cc416222477509c8d3f4069191154f8",
+  "src/smr_dc_learning/siting/compute.py": "6af42b5614c24a1496773e7806310e1d8a255e7f48e9c9987b9f1712b40d7cb6",
+  "src/smr_dc_learning/siting/distance.py": "c220876d6bc2e921f8fa0567f2d55d4c8dfa5f184cdd43964b156a0776143a9c",
+  "src/smr_dc_learning/siting/grid.py": "95048dfb716cac85484ea083977cffd35ee31d7d36617115b3b4c71facf730af",
+  "src/smr_dc_learning/siting/layers/__init__.py": "01ea9b16f92bb7975fbf2c44a0c8c862015174e9fe304742599f87df7a17962a",
+  "src/smr_dc_learning/siting/layers/common.py": "cc2b6585521f2aa6eeb6073b25b8b4ff8e13b1b46ccd256e2f65d9e3bf502832",
+  "src/smr_dc_learning/siting/layers/cooling.py": "b1585325ca0d1ad2fcc32289967706259559b014c3ce495a3a3070bf2908accf",
+  "src/smr_dc_learning/siting/layers/datacenters.py": "748453c01346ccd2cdb783650a86fa93003d31ce807c3ffb02ac9c022b1bfc54",
+  "src/smr_dc_learning/siting/layers/developed.py": "38d7dbae6a952a0ca135fd8462f2e4ed4921a56b4f12f4f9922188459af9fc69",
+  "src/smr_dc_learning/siting/layers/environment.py": "121650c539122d0b29b7ac6540f2c244355906f713d05314ffd803e0fc0a780a",
+  "src/smr_dc_learning/siting/layers/flood.py": "20c67d035ed23eef28a7d1a5f08031b95ecfafb5a55dbfba50d9585ee294a073",
+  "src/smr_dc_learning/siting/layers/gates.py": "aa4ce2c4cacecda6432f525f8632372af3d1dd05555298d66c2be5837818e6fb",
+  "src/smr_dc_learning/siting/layers/geology.py": "41cb1f66af496e8aa5fbffea3a95d0a585ed32a1dc2b12609c03cc250e13284f",
+  "src/smr_dc_learning/siting/layers/incentives.py": "4b46cbba8ed781475e8e83b23021a7c6f4b22a5d2485d26cb416e48ae37d6134",
+  "src/smr_dc_learning/siting/layers/infrastructure.py": "a1d344b6193398834378576d90b7ee1bb18d22dd3ffc8543c5030794b7a43c8e",
+  "src/smr_dc_learning/siting/layers/jurisdiction.py": "d8445e1e1ab29912425c2666f0dd1ed8d9b4df5b6e62d139540641919cacffa7",
+  "src/smr_dc_learning/siting/layers/landcover.py": "267f20dac81a29c688aef94b5844709c5e72ca6421544f8a057a7acfb34a782d",
+  "src/smr_dc_learning/siting/layers/network.py": "bf3da85dfd788b35247aab33efa8adfde6fe41527ae5a7eaa6c30b1acab438b7",
+  "src/smr_dc_learning/siting/layers/population.py": "2fbd54ea885f577d55be5e11f60d3c3ec19ef7c809ee4e5b99c66e69626921e3",
+  "src/smr_dc_learning/siting/layers/protected.py": "e507cad4170292d41e9f9b39f935f6a29ab84572ccc410ae816f03f8ccf73ab3",
+  "src/smr_dc_learning/siting/layers/renewables.py": "91320bd1816f0745cba8b3827430b0e6088b762cc383689afca24465d84923e5",
+  "src/smr_dc_learning/siting/layers/seismic.py": "083a7506aa44c864a1a1a71765700d7033d4b26a0670a8afd99ac2415729f1de",
+  "src/smr_dc_learning/siting/layers/structures.py": "27ef2f8cac6212ce10b6bb5a49b754fab17defed383a030caa20e4f694e070c9",
+  "src/smr_dc_learning/siting/layers/terrain.py": "0502acc596724cc38ba92617750f61961def50a0d5e3dde9f3f07c98003e0890",
+  "src/smr_dc_learning/siting/layers/water.py": "1ad857041117aeeb993198ddabc1df1856481384128012ae2384f1199c65d456",
+  "src/smr_dc_learning/siting/layers/wetlands.py": "c28ed4f784d32fa52baa667b5bc92b71fee643a66f0fa97645ba8ff1f37dc9f7",
+  "src/smr_dc_learning/siting/layers/wildfire.py": "5695eff66c10c56693eea3fa3c6c14590a8ef9237457e1d51995680791313ee2",
+  "src/smr_dc_learning/siting/patches.py": "f92b1000da6d901d813ceb6d388d9832571579c31d5d0b5794b29c5acaee8de2",
+  "src/smr_dc_learning/siting/rules.py": "4fef930eb30c8195056fe8e07fafddee1873ac2b6d7fb94fb275d9571c57df54",
+  "src/smr_dc_learning/siting/scenarios.py": "6aaf2ef6bdff8da1aa684efeddd195b5467b5daeec3e335c96dd750e6a7c5dd3",
+  "src/smr_dc_learning/siting/summary.py": "b285d8cd463377210e6fefe60be71c497b7f8c4fe5668c23dc944d927bd26930",
+  "src/smr_dc_learning/siting/vectors.py": "4e209bddd1f006704cd6143cc5abe8950577ed24a81ebc005ed9363dfb513efd"
+ },
+ "environment": {
+  "python": "3.10.12",
+  "platform": "Linux-6.8.0-60-generic-x86_64-with-glibc2.35",
+  "packages": {
+   "Jinja2": "3.1.6",
+   "MarkupSafe": "3.0.3",
+   "PyYAML": "6.0.3",
+   "Pygments": "2.21.0",
+   "RapidFuzz": "3.14.5",
+   "Send2Trash": "2.1.0",
+   "affine": "3.0.1",
+   "annotated-types": "0.8.0",
+   "anyio": "4.15.0",
+   "argon2-cffi": "25.1.0",
+   "argon2-cffi-bindings": "26.1.0",
+   "arrow": "1.4.0",
+   "asttokens": "3.0.2",
+   "async-lru": "2.3.0",
+   "attrs": "26.1.0",
+   "babel": "2.18.0",
+   "beautifulsoup4": "4.15.0",
+   "bleach": "6.4.0",
+   "branca": "0.8.2",
+   "certifi": "2026.7.22",
+   "cffi": "2.1.1",
+   "charset-normalizer": "3.5.1",
+   "click": "8.5.0",
+   "click-plugins": "1.1.1.2",
+   "cligj": "0.7.2",
+   "cloudpickle": "3.1.2",
+   "comm": "0.2.3",
+   "contourpy": "1.3.2",
+   "cryptography": "50.0.1",
+   "cuda-pathfinder": "1.8.1",
+   "cupy-cuda12x": "14.2.0",
+   "cycler": "0.12.1",
+   "debugpy": "1.8.21",
+   "decorator": "5.3.1",
+   "defusedxml": "0.7.1",
+   "distlib": "0.4.3",
+   "et_xmlfile": "2.0.0",
+   "exceptiongroup": "1.3.1",
+   "executing": "2.2.1",
+   "fastjsonschema": "2.22.2",
+   "filelock": "3.32.7",
+   "folium": "0.20.0",
+   "fonttools": "4.65.0",
+   "fqdn": "1.5.1",
+   "frozendict": "2.4.7",
+   "geopandas": "1.1.4",
+   "gridstatus": "0.30.1",
+   "gurobipy": "13.0.3",
+   "h11": "0.16.0",
+   "highspy": "1.15.1",
+   "httpcore": "1.0.9",
+   "httpx": "0.28.1",
+   "idna": "3.19",
+   "iniconfig": "2.3.0",
+   "ipykernel": "7.3.0",
+   "ipython": "8.39.0",
+   "ipywidgets": "8.1.9",
+   "isoduration": "20.11.0",
+   "jedi": "0.20.0",
+   "joblib": "1.6.0",
+   "json5": "0.15.0",
+   "jsonpointer": "3.1.1",
+   "jsonschema": "4.26.0",
+   "jsonschema-specifications": "2025.9.1",
+   "jupyter": "1.1.1",
+   "jupyter-console": "6.6.3",
+   "jupyter-events": "0.12.1",
+   "jupyter-lsp": "2.3.1",
+   "jupyter_builder": "1.2.3",
+   "jupyter_client": "8.10.0",
+   "jupyter_core": "5.9.1",
+   "jupyter_server": "2.21.0",
+   "jupyter_server_terminals": "0.5.4",
+   "jupyterlab": "4.6.3",
+   "jupyterlab_pygments": "0.3.0",
+   "jupyterlab_server": "2.28.0",
+   "jupyterlab_widgets": "3.0.17",
+   "kiwisolver": "1.5.1",
+   "lark": "1.3.1",
+   "llvmlite": "0.49.0",
+   "lxml": "6.1.3",
+   "matplotlib": "3.10.9",
+   "matplotlib-inline": "0.2.2",
+   "mistune": "3.3.4",
+   "narwhals": "2.26.0",
+   "nbclient": "0.11.0",
+   "nbconvert": "7.17.1",
+   "nbformat": "5.11.1",
+   "nest-asyncio2": "1.7.2",
+   "notebook": "7.6.2",
+   "notebook_shim": "0.2.4",
+   "numba": "0.67.0",
+   "numpy": "2.2.6",
+   "openpyxl": "3.1.5",
+   "overrides": "7.7.0",
+   "packaging": "26.3",
+   "pandas": "2.3.3",
+   "pandocfilters": "1.5.1",
+   "parso": "0.8.7",
+   "pdfminer.six": "20260107",
+   "pdfplumber": "0.11.10",
+   "pexpect": "4.9.0",
+   "pillow": "12.3.0",
+   "pip": "26.2.1",
+   "platformdirs": "4.11.9",
+   "plotly": "7.1.0",
+   "pluggy": "1.6.0",
+   "prometheus_client": "0.26.0",
+   "prompt_toolkit": "3.0.53",
+   "psutil": "7.2.2",
+   "ptyprocess": "0.7.0",
+   "pure_eval": "0.2.3",
+   "py-spy": "0.4.2",
+   "pyarrow": "25.0.1",
+   "pycparser": "3.0",
+   "pydantic": "2.13.5",
+   "pydantic_core": "2.46.5",
+   "pymupdf": "1.28.2",
+   "pyogrio": "0.13.0",
+   "pyomo": "6.10.1",
+   "pyparsing": "3.3.2",
+   "pypdfium2": "5.13.0",
+   "pyproj": "3.7.1",
+   "pytest": "9.1.1",
+   "python-dateutil": "2.9.0.post0",
+   "python-discovery": "1.6.0",
+   "python-json-logger": "4.2.0",
+   "pytz": "2026.3.post1",
+   "pyzmq": "27.2.0",
+   "rasterio": "1.4.4",
+   "referencing": "0.37.0",
+   "requests": "2.34.2",
+   "rfc3339-validator": "0.1.4",
+   "rfc3986-validator": "0.1.1",
+   "rfc3987-syntax": "1.1.0",
+   "rpds-py": "0.30.0",
+   "ruff": "0.16.6",
+   "scikit-learn": "1.7.2",
+   "scipy": "1.15.3",
+   "setuptools": "84.0.0",
+   "shapely": "2.1.2",
+   "six": "1.17.0",
+   "smr-dc-learning": "0.0.1",
+   "soupsieve": "2.9.2",
+   "stack-data": "0.6.3",
+   "tabulate": "0.10.0",
+   "termcolor": "3.3.0",
+   "terminado": "0.18.1",
+   "threadpoolctl": "3.6.0",
+   "tinycss2": "1.5.1",
+   "tomli": "2.4.1",
+   "tornado": "6.5.8",
+   "tqdm": "4.70.1",
+   "traitlets": "5.16.1",
+   "typing-inspection": "0.4.4",
+   "typing_extensions": "4.16.0",
+   "tzdata": "2026.4",
+   "uri-template": "1.3.0",
+   "urllib3": "2.8.0",
+   "virtualenv": "21.7.10",
+   "wcwidth": "0.8.3",
+   "webcolors": "25.10.0",
+   "webencodings": "0.6.1",
+   "websocket-client": "1.9.2",
+   "widgetsnbextension": "4.0.16",
+   "xlrd": "2.0.2",
+   "xlsxwriter": "3.2.9",
+   "xmltodict": "1.0.4",
+   "xyzservices": "2026.9.1",
+   "zipp": "4.1.0"
+  }
+ },
+ "ambient_solver_config": {
+  "path": "gurobi.env",
+  "sha256": null
+ }
+}

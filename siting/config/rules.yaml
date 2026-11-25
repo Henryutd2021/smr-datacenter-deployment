@@ -1,0 +1,248 @@
+# Machine-readable siting rules evaluated on the 90 m grid.
+# rule_type: hard_exclusion | fixed_setback | conditional_approval | performance_based | planning_zone |
+#            screening_guidance | info_only
+# registry_ids point to the 2026-09-09 registry (siting/registry/regulatory_2026-09-09/*.csv). A rule's
+# legal_status/verification_level are those of the registry entry it derives from; "analyst" marks
+# thresholds chosen for this study (no legal force). Distances are metres from the cell centre to the nearest
+# cell touched by the feature (measurement_geometry), fractions are percent of the 90 m cell.
+rules:
+  # ---------------- physical / land-cover non-starters ----------------
+  - {id: X_WATER, label: "open water (>= 50 % of cell)", rule_type: hard_exclusion, layer: frac_water, operator: ">=", value: 50, unit: percent,
+     jurisdiction: physical, legal_status: n/a, verification_level: analyst, measurement_geometry: NLCD 30 m cells within the 90 m cell,
+     sources: [nlcd_2024], notes: "Lopez et al. 2023 baseline excludes waterbodies"}
+  - {id: X_WETLAND_NLCD, label: "wetland cover (NLCD >= 50 %)", rule_type: hard_exclusion, layer: frac_wetland, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal, registry_ids: [E07], legal_status: "CWA 404 permit required for fill; not an absolute ban", verification_level: analyst,
+     measurement_geometry: NLCD woody/emergent wetland cells, exceptions: "404 permits with mitigation exist; screening treats majority-wetland cells as unavailable", sources: [nlcd_2024]}
+  - {id: X_WETLAND_NWI, label: "wetland cover (NWI >= 50 %)", rule_type: hard_exclusion, layer: frac_nwi_wetland, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal, registry_ids: [E07], legal_status: "CWA 404 permit required for fill", verification_level: analyst,
+     measurement_geometry: NWI polygons rasterised at 30 m, exceptions: "NWI mapping is not a jurisdictional determination", sources: [usfws_nwi]}
+  - {id: X_DEVELOPED_MH, label: "built-up land (developed medium/high >= 50 %)", rule_type: hard_exclusion, layer: frac_developed_mh, operator: ">=", value: 50, unit: percent,
+     jurisdiction: physical, legal_status: n/a, verification_level: analyst, measurement_geometry: NLCD classes 23-24, sources: [nlcd_2024]}
+  - {id: X_SNOW, label: "perennial ice/snow", rule_type: hard_exclusion, layer: frac_snow, operator: ">=", value: 50, unit: percent,
+     jurisdiction: physical, legal_status: n/a, verification_level: analyst, sources: [nlcd_2024]}
+  - {id: X_SLOPE15, label: "mean slope > 15 %", rule_type: performance_based, layer: slope_mean_pct, operator: ">", value: 15, unit: percent,
+     jurisdiction: engineering, legal_status: "10 CFR 100.23 site geology/foundation evaluation (no numeric slope limit)", verification_level: analyst,
+     measurement_geometry: mean of 30 m slopes in the cell, sources: [usgs_3dep_1arcsec], notes: "reV uses 5 % (solar) / 20 % (wind)"}
+  - {id: X_SLOPE10, label: "mean slope > 10 %", rule_type: performance_based, layer: slope_mean_pct, operator: ">", value: 10, unit: percent,
+     jurisdiction: engineering, legal_status: as X_SLOPE15, verification_level: analyst, sources: [usgs_3dep_1arcsec]}
+  # ---------------- protected / administratively unavailable land ----------------
+  - {id: X_GAP12, label: "PAD-US GAP 1-2 (biodiversity management)", rule_type: hard_exclusion, layer: frac_gap12, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal/state/local, legal_status: "managed for biodiversity; development inconsistent with mandate", verification_level: A,
+     measurement_geometry: PAD-US 4.1 30 m raster, sources: [usgs_padus_4_1], notes: "Lopez et al. baseline"}
+  - {id: X_PADUS_STRICT, label: "parks, wilderness, refuges, monuments, WSR, state parks", rule_type: hard_exclusion, layer: frac_padus_strict, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal/state, legal_status: statutory designations, verification_level: A, sources: [usgs_padus_4_1]}
+  - {id: X_GAP3, label: "PAD-US GAP 3 (multiple-use public land)", rule_type: conditional_approval, layer: frac_gap3, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal/state, legal_status: "land-use authorisation (e.g. BLM ROW/lease) required", verification_level: A, sources: [usgs_padus_4_1],
+     exceptions: "DOE/INL-type federal sites host reactors; treated as conditional"}
+  - {id: X_EASEMENT, label: "conservation easement", rule_type: hard_exclusion, layer: frac_easement, operator: ">=", value: 50, unit: percent,
+     jurisdiction: private/NGO, legal_status: "deed restriction", verification_level: A, sources: [usgs_padus_4_1]}
+  - {id: X_MILITARY, label: "military installation (TIGER)", rule_type: hard_exclusion, layer: mask_military, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, legal_status: "DOD land; separate DOD siting programme", verification_level: A, sources: [tiger_2024]}
+  - {id: X_MIL_PADUS, label: "military land (PAD-US DOD >= 50 %)", rule_type: hard_exclusion, layer: frac_padus_military, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal, legal_status: as X_MILITARY, verification_level: A, sources: [usgs_padus_4_1]}
+  - {id: X_CRITHAB, label: "designated/proposed critical habitat", rule_type: conditional_approval, layer: mask_crithab, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, registry_ids: [E12], legal_status: "ESA s.7 consultation; adverse modification prohibited", verification_level: A, sources: [usfws_critical_habitat]}
+  - {id: X_NRHP, label: "National Register historic place", rule_type: conditional_approval, layer: mask_nrhp, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, registry_ids: [E13], legal_status: "NHPA s.106 consultation", verification_level: A, sources: [nps_nrhp]}
+  - {id: X_TRIBAL, label: "American Indian reservation / trust land", rule_type: conditional_approval, layer: mask_tribal, operator: "==", value: 1, unit: mask,
+     jurisdiction: tribal/federal, registry_ids: [E16, E17], legal_status: "tribal consent, BIA lease/ROW", verification_level: A, sources: [tiger_2024]}
+  # ---------------- flood ----------------
+  - {id: X_SFHA, label: "FEMA Special Flood Hazard Area (>= 50 %)", rule_type: performance_based, layer: frac_sfha, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal, registry_ids: [F08, D24], legal_status: "NFHL is not the design-basis flood; 10 CFR 100.20(c) requires site flood analysis", verification_level: analyst,
+     measurement_geometry: NFHL layer 28 SFHA_TF rendered at 9 m, exceptions: "cells without NFHL coverage are unknown, not excluded", sources: [fema_nfhl]}
+  - {id: F_SFHA_UNKNOWN, label: "no FEMA NFHL flood mapping at cell", rule_type: info_only, layer: sfha_status, operator: "!=", value: 1, unit: code,
+     jurisdiction: federal, legal_status: n/a, verification_level: analyst, sources: [fema_nfhl]}
+  - {id: X_DAM_1KM, label: "high/significant-hazard dam within 1 km", rule_type: performance_based, layer: dist_dam_high_sig, operator: "<", value: 1000, unit: m,
+     jurisdiction: federal, registry_ids: [F08], legal_status: "dam-failure flooding is a 10 CFR 100.20 site hazard to be analysed", verification_level: analyst, sources: [usace_nid]}
+  # ---------------- seismic ----------------
+  - {id: X_PGA_050, label: "PGA (2 % in 50 yr) >= 0.5 g", rule_type: performance_based, layer: pga_2in50_bc_cg, operator: ">=", value: 0.5, unit: g,
+     jurisdiction: federal, registry_ids: [F05], legal_status: "10 CFR 100.23 / Part 50 App. S: site-specific SSE; no regulatory PGA cutoff", verification_level: analyst,
+     sources: [usgs_nshm_2023], notes: "screen for very high hazard; design can accommodate up to ~0.3-0.5 g with cost"}
+  - {id: X_PGA_030, label: "PGA (2 % in 50 yr) >= 0.3 g", rule_type: performance_based, layer: pga_2in50_bc_cg, operator: ">=", value: 0.3, unit: g,
+     jurisdiction: federal, registry_ids: [F05], legal_status: as X_PGA_050, verification_level: analyst, sources: [usgs_nshm_2023]}
+  - {id: X_QFAULT_ACTIVE_5KM, label: "historic/latest-Quaternary fault within 5 km", rule_type: performance_based, layer: dist_qfault_active, operator: "<", value: 5000, unit: m,
+     jurisdiction: federal, registry_ids: [F05], legal_status: "capable-fault evaluation (10 CFR 100.23, RG 1.208)", verification_level: analyst, sources: [usgs_qfaults]}
+  - {id: F_QFAULT_ACTIVE_25KM, label: "active fault within 25 km", rule_type: info_only, layer: dist_qfault_active, operator: "<", value: 25000, unit: m,
+     jurisdiction: federal, legal_status: n/a, verification_level: analyst, sources: [usgs_qfaults]}
+  # ---------------- population ----------------
+  - {id: X_POP_R10K_500, label: "population density > 500/mi2 within 10 km", rule_type: screening_guidance, layer: pop_r10000, operator: ">", density_per_km2: 193.05, radius_m: 10000, unit: persons,
+     jurisdiction: federal, registry_ids: [D09, D10], legal_status: "RG 4.7 Rev.4 preferred value, not a regulation; Part 53 §53.530 alternatives", verification_level: B,
+     measurement_geometry: 2020 block population within a 10 km disk of the cell centre / disk area, sources: [census_2020_blocks, nrc_rg_4_7_rev4]}
+  - {id: X_POP_R2K_500, label: "population density > 500/mi2 within 2 km", rule_type: screening_guidance, layer: pop_r2000, operator: ">", density_per_km2: 193.05, radius_m: 2000, unit: persons,
+     jurisdiction: federal, registry_ids: [D09], legal_status: as X_POP_R10K_500, verification_level: B, sources: [census_2020_blocks, nrc_rg_4_7_rev4]}
+  - {id: X_POP_R32K_500, label: "population density > 500/mi2 within 20 mi", rule_type: screening_guidance, layer: pop_r32187, operator: ">", density_per_km2: 193.05, radius_m: 32187, unit: persons,
+     jurisdiction: federal, registry_ids: [D09, D10], legal_status: as X_POP_R10K_500, verification_level: B, sources: [census_2020_blocks, nrc_rg_4_7_rev4]}
+  - {id: F_POP_R5K_500, label: "population density > 500/mi2 within 5 km", rule_type: screening_guidance, layer: pop_r5000, operator: ">", density_per_km2: 193.05, radius_m: 5000, unit: persons,
+     jurisdiction: federal, registry_ids: [D09], legal_status: as X_POP_R10K_500, verification_level: B, sources: [census_2020_blocks, nrc_rg_4_7_rev4]}
+  - {id: X_UA25K_8KM, label: "Urban Area >= 25,000 within 8 km", rule_type: performance_based, layer: dist_ua_ge25k, operator: "<", value: 8000, unit: m,
+     jurisdiction: federal, registry_ids: [D03, D04], legal_status: "10 CFR 100.21(b) population-centre distance >= 4/3 LPZ radius (geometry, not a fixed km); Part 53 alternative", verification_level: A,
+     measurement_geometry: "distance to Census 2020 Urban Area boundary (population >= 25,000) as population-centre proxy", sources: [census_ua_2020],
+     notes: "8 km ~ 4/3 x 6 km LPZ; analyst assumption for the strict scenario"}
+  - {id: F_UA25K_8KM, label: "Urban Area >= 25,000 within 8 km (flag)", rule_type: performance_based, layer: dist_ua_ge25k, operator: "<", value: 8000, unit: m,
+     jurisdiction: federal, registry_ids: [D03, D04], legal_status: as X_UA25K_8KM, verification_level: A, sources: [census_ua_2020]}
+  - {id: F_UA25K_16KM, label: "Urban Area >= 25,000 within 10 mi", rule_type: info_only, layer: dist_ua_ge25k, operator: "<", value: 16093, unit: m,
+     jurisdiction: federal, registry_ids: [D05], legal_status: "10 mi plume EPZ is a planning zone, not a setback", verification_level: B, sources: [census_ua_2020]}
+  # ---------------- structures / residences proxy ----------------
+  - {id: X_DEVELOPED25, label: "developed land >= 25 % of cell", rule_type: hard_exclusion, layer: frac_developed, operator: ">=", value: 25, unit: percent,
+     jurisdiction: physical, legal_status: n/a, verification_level: analyst, sources: [nlcd_2024], notes: "existing structures, roads, yards"}
+  - {id: X_RESIDENCE_250, label: "residential building within 250 m", rule_type: fixed_setback, layer: dist_structure_res, operator: "<", value: 250, unit: m,
+     jurisdiction: analyst, registry_ids: [D26, D27], legal_status: "local setbacks 45-61 m (Lacey NJ, Linn IA) exist; 250 m is a screening value", verification_level: analyst,
+     measurement_geometry: "distance to nearest 90 m cell holding a USA Structures building of occupancy class Residential (single/multi-family, manufactured homes)",
+     sources: [usa_structures], notes: "uses USA Structures buildings instead of the NLCD developed-land proxy, which also hits roads, yards and industrial land and fragments every rural corridor"}
+  - {id: X_RESIDENCE_823, label: "residential building within 823 m (2,700 ft Alaska micro rule)", rule_type: fixed_setback, layer: dist_structure_res, operator: "<", value: 823, unit: m,
+     jurisdiction: "US-AK (Alaska only; outside the CONUS grid, so a flag in S2 and an exclusion only in S8)", registry_ids: [D19], legal_status: "18 AAC 87.300 microreactor setback to nearest residence (Alaska only)", verification_level: A2,
+     measurement_geometry: "distance to nearest 90 m cell holding a USA Structures residential building", sources: [usa_structures, ak_18aac87]}
+  - {id: X_STRUCTURE_CELL, label: "cell occupied by an existing building (any use)", rule_type: hard_exclusion, layer: mask_structure_any, operator: "==", value: 1, unit: mask,
+     jurisdiction: physical, legal_status: n/a, verification_level: analyst, sources: [usa_structures],
+     measurement_geometry: "90 m cell holding a building centroid, or touched by a footprint > 4,000 m2 (USA Structures, all occupancy classes incl. agricultural, industrial, commercial)",
+     notes: "existing buildings occupy the cell; redevelopment scenarios (S7) drop this rule"}
+  - {id: F_DEVELOPED_250, label: "NLCD developed cell within 250 m (developed-land proxy, kept for comparison)", rule_type: info_only, layer: dist_developed_lmh, operator: "<", value: 250, unit: m,
+     jurisdiction: analyst, verification_level: analyst, measurement_geometry: distance to nearest 90 m cell with >= 34 % developed low/medium/high cover, sources: [nlcd_2024]}
+  # ---------------- ground / coastal hazards and access ----------------
+  - {id: X_KARST, label: "karst terrain (exposed carbonate / evaporite rocks)", rule_type: performance_based, layer: mask_karst_exposed, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, registry_ids: [F05], legal_status: "10 CFR 100.23 requires site-specific geologic / geotechnical investigation of dissolution and subsidence; karst is not a prohibition", verification_level: analyst,
+     measurement_geometry: "USGS OFR 2014-1156 karst map polygons with Exposure E (at or near the surface)", sources: [usgs_karst_2014]}
+  - {id: F_KARST_BURIED, label: "carbonate / evaporite rocks incl. buried (< 300 ft cover)", rule_type: info_only, layer: mask_karst_any, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, verification_level: analyst, sources: [usgs_karst_2014]}
+  - {id: X_VS30_SOFT, label: "soft soil, Vs30 < 240 m/s (flattest class of the USGS slope proxy, lower NEHRP D / E; liquefaction / amplification screen)", rule_type: performance_based, layer: vs30_ms, operator: "<", value: 240, unit: m/s,
+     jurisdiction: federal, registry_ids: [F05], legal_status: "10 CFR 100.23(d)(4) liquefaction and soil stability are site-specific analyses; the USGS slope-based Vs30 is a proxy", verification_level: analyst,
+     sources: [usgs_vs30_global], notes: "the slope proxy floors at ~180-240 m/s on flat ground, so class E (< 180) covers only 0.2 % of land; < 240 marks the flattest 7 % (coastal plains, floodplains, basins)"}
+  - {id: X_MINE_UNDERGROUND, label: "mapped underground coal mine beneath the cell (subsidence)", rule_type: performance_based, layer: mask_mine_underground, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, registry_ids: [F05], legal_status: "10 CFR 100.23 subsidence / collapse investigation; NETL EDX polygons cover the coal basins only", verification_level: analyst,
+     sources: [netl_edx_coal_mining]}
+  - {id: X_COASTAL_LOWLYING, label: "coastal low-lying land (elevation <= 3 m within 20 km of the coast)", rule_type: performance_based, layer: mask_coastal_lowlying, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, registry_ids: [F06], legal_status: "storm surge and sea-level rise enter the design-basis flood (RG 1.59 / NUREG/CR-7046); analyst screening proxy, not a surge model", verification_level: analyst,
+     sources: [usgs_3dep_1arcsec, usgs_nhd_2026-09-08]}
+  - {id: F_SUBSTATION_230_10KM, label: ">= 230 kV substation within 10 km", rule_type: info_only, layer: dist_substation_ge230kv, operator: "<", value: 10000, unit: m,
+     jurisdiction: n/a, verification_level: analyst, sources: [hifld_substations_copy], notes: "grid access proxy; voltage class is not hosting capacity"}
+  - {id: F_SUBSTATION_100_10KM, label: ">= 100 kV substation within 10 km", rule_type: info_only, layer: dist_substation_ge100kv, operator: "<", value: 10000, unit: m,
+     jurisdiction: n/a, verification_level: analyst, sources: [hifld_substations_copy]}
+  - {id: F_IX_50KM, label: "PeeringDB interconnection facility within 50 km (fibre-rich site proxy)", rule_type: info_only, layer: dist_ix_facility, operator: "<", value: 50000, unit: m,
+     jurisdiction: n/a, verification_level: analyst, sources: [peeringdb], notes: "no public national fibre-route dataset; colocation / IX facilities mark fibre-dense locations"}
+  - {id: F_ENERGY_COMMUNITY, label: "IRA energy community (48E +10 % bonus credit)", rule_type: info_only, layer: mask_energy_community, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, legal_status: "IRC 48E(a)(3)(A)(iii) energy-community bonus; 2024 IWG/NETL designations", verification_level: A, sources: [netl_energy_communities_2024]}
+  - {id: F_EC_COAL_CLOSURE, label: "coal-closure energy-community tract", rule_type: info_only, layer: mask_ec_coal_closure, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, verification_level: A, sources: [netl_energy_communities_2024]}
+  - {id: X_WILDFIRE_VHIGH, label: "wildfire hazard potential very high (USFS WHP class 5)", rule_type: performance_based, layer: whp_class, operator: "==", value: 5, unit: class,
+     jurisdiction: federal, legal_status: "external fire is a site-specific hazard analysis (RG 1.189 scope); WHP is a landscape screen", verification_level: analyst, sources: [usfs_whp]}
+  - {id: F_WILDFIRE_HIGH, label: "wildfire hazard potential high or very high (USFS WHP classes 4-5)", rule_type: info_only, layer: whp_class, operator: "in", value: [4, 5], unit: class,
+     jurisdiction: federal, verification_level: analyst, sources: [usfs_whp]}
+  # ---------------- transport / infrastructure corridors ----------------
+  - {id: X_ROAD_ROW, label: "cell occupied by a primary road", rule_type: fixed_setback, layer: mask_road_primary, operator: "==", value: 1, unit: mask,
+     jurisdiction: analyst, registry_ids: [D18], legal_status: "the right-of-way itself cannot be built on; adjacent land can (roads are an access asset for a plant, unlike wind/solar setbacks)",
+     measurement_geometry: 90 m cells touched by a TIGER primary road line, verification_level: analyst, sources: [tiger_2024]}
+  - {id: X_PV_ARRAY, label: "cell occupied by a utility-scale PV array", rule_type: hard_exclusion, layer: mask_pv_array, operator: "==", value: 1, unit: mask,
+     jurisdiction: physical, legal_status: n/a (existing generation asset), verification_level: analyst, sources: [usgs_uspvdb],
+     measurement_geometry: 90 m cells touched by a USPVDB array footprint polygon (ground-mounted >= 1 MW)}
+  - {id: X_WIND_TURBINE, label: "cell occupied by a wind turbine", rule_type: hard_exclusion, layer: mask_wind_turbine, operator: "==", value: 1, unit: mask,
+     jurisdiction: physical, legal_status: n/a (existing generation asset), verification_level: analyst, sources: [usgs_uswtdb],
+     measurement_geometry: 90 m cell holding a USWTDB turbine point}
+  - {id: X_WIND_TURBINE_300, label: "wind turbine within 300 m (tower-collapse / blade-throw screening distance)", rule_type: performance_based, layer: dist_wind_turbine, operator: "<", value: 300, unit: m,
+     jurisdiction: analyst, legal_status: "no statutory distance; ~1.5 x the median total turbine height (USWTDB) as an analyst screen; land between turbines stays available", verification_level: analyst,
+     sources: [usgs_uswtdb]}
+  - {id: X_RAIL_ROW, label: "cell occupied by a railway", rule_type: fixed_setback, layer: mask_rail, operator: "==", value: 1, unit: mask,
+     jurisdiction: analyst, legal_status: "ROW only; rail access is an asset for module delivery (OR-SAGE rail overlay). Hazardous-cargo risk (10 CFR 100.21(e)) is a separate site analysis",
+     verification_level: analyst, sources: [tiger_2024]}
+  - {id: X_TX_ROW, label: "cell occupied by a transmission line", rule_type: fixed_setback, layer: mask_tx_any, operator: "==", value: 1, unit: mask,
+     jurisdiction: analyst, legal_status: "utility ROW only; proximity to transmission is an asset for a generator", verification_level: analyst, sources: [hifld_transmission_archive]}
+  - {id: X_PIPELINE_200, label: "pipeline within 200 m", rule_type: performance_based, layer: dist_pipeline, operator: "<", value: 200, unit: m,
+     jurisdiction: federal, registry_ids: [F10, D16], legal_status: "nearby-hazard evaluation (10 CFR 100.21(e)); no fixed distance", verification_level: analyst, sources: [hifld_pipelines_archive]}
+  - {id: X_HAZ_1KM, label: "any TRI-reporting facility within 1 km (broad industrial proximity)", rule_type: performance_based, layer: dist_haz_facility, operator: "<", value: 1000, unit: m,
+     jurisdiction: federal, registry_ids: [F10, D16], legal_status: "10 CFR 100.21(e) external-hazard evaluation; RG 1.78 (toxic gas) and RG 1.91 (explosions) concern specific chemical, explosive and fuel hazards, not every TRI reporter. TRI includes power plants, foundries and food processors, so this rule is a broad industrial-proximity flag, not a hazard determination", verification_level: analyst, sources: [epa_frs]}
+  - {id: X_HAZ_2KM, label: "any TRI-reporting facility within 2 km (broad industrial proximity)", rule_type: performance_based, layer: dist_haz_facility, operator: "<", value: 2000, unit: m,
+     jurisdiction: federal, registry_ids: [F10, D16], legal_status: as X_HAZ_1KM, verification_level: analyst, sources: [epa_frs]}
+  # ---------------- aviation ----------------
+  - {id: X_AIRPORT_LONG_6096, label: "airport (runway > 3,200 ft) within 20,000 ft", rule_type: planning_zone, layer: dist_airport_long, operator: "<", value: 6096, unit: m,
+     jurisdiction: federal, registry_ids: [D12, F11], legal_status: "14 CFR 77.9 notice geometry (100:1 surface) + NRC aircraft-hazard evaluation; not a prohibition", verification_level: A,
+     measurement_geometry: distance to airport reference point (not runway end), sources: [faa_airports]}
+  - {id: X_AIRPORT_SHORT_3048, label: "airport (runway <= 3,200 ft) within 10,000 ft", rule_type: planning_zone, layer: dist_airport_short, operator: "<", value: 3048, unit: m,
+     jurisdiction: federal, registry_ids: [D13], legal_status: as X_AIRPORT_LONG_6096, verification_level: A, sources: [faa_airports]}
+  - {id: X_HELIPORT_1524, label: "heliport within 5,000 ft", rule_type: planning_zone, layer: dist_heliport, operator: "<", value: 1524, unit: m,
+     jurisdiction: federal, registry_ids: [D14], legal_status: as X_AIRPORT_LONG_6096, verification_level: A, sources: [faa_airports]}
+  # ---------------- state policy gates ----------------
+  - {id: X_STATE_GATE, label: "statewide legislative/referendum/waste gate", rule_type: conditional_approval, layer: state_gate, operator: "==", value: 1, unit: class,
+     jurisdiction: state, registry_ids: [S01, S02, S04, S05, S08, S09, S10], legal_status: "statutory preconditions (see state_gates.yaml)", verification_level: A/A2, sources: [registry_2026-09-09]}
+  - {id: F_STATE_GATE_PARTIAL, label: "partial / owner-specific state gate", rule_type: info_only, layer: state_gate, operator: "==", value: 2, unit: class,
+     jurisdiction: state, registry_ids: [S06, S07, S11, S15], legal_status: see state_gates.yaml, verification_level: A, sources: [registry_2026-09-09]}
+  # ---------------- informational flags (never exclusions) ----------------
+  - {id: F_WATER_10KM, label: "major river/lake/coast beyond 10 km (wet cooling needs conveyance)", rule_type: info_only, layer: dist_river_major, operator: ">=", value: 10000, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [usgs_nhd_2026-09-08]}
+  - {id: F_RIVER_Q1000_10KM, label: "river with mean flow >= 1,000 cfs within 10 km", rule_type: info_only, layer: dist_river_q1000cfs, operator: "<", value: 10000, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [usgs_nhd_2026-09-08]}
+  - {id: F_TX230_10KM, label: ">= 230 kV transmission within 10 km", rule_type: info_only, layer: dist_tx_ge230kv, operator: "<", value: 10000, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [hifld_transmission_archive]}
+  - {id: F_COAL_RETIRED_5KM, label: "retired coal plant within 5 km (brownfield opportunity)", rule_type: info_only, layer: dist_plant_coal_retired, operator: "<", value: 5000, unit: m,
+     jurisdiction: analyst, registry_ids: [S16, S19], legal_status: "IN/WY prefer but do not require coal sites", verification_level: A2, sources: [eia860_2024]}
+  - {id: F_DATACENTER_50KM, label: "existing/planned data center within 50 km", rule_type: info_only, layer: dist_datacenter, operator: "<", value: 50000, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [repo_datacenter_tables_2026-09-09]}
+  - {id: F_NUCLEAR_10KM, label: "operating nuclear plant within 10 km", rule_type: info_only, layer: dist_plant_nuclear, operator: "<", value: 10000, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [eia860_2024]}
+  - {id: F_WETLAND10, label: "wetland cover 10-50 % of cell", rule_type: conditional_approval, layer: frac_wetland, operator: ">=", value: 10, unit: percent,
+     jurisdiction: federal, registry_ids: [E07], legal_status: "CWA 404", verification_level: analyst, sources: [nlcd_2024]}
+  - {id: X_WETLAND10, label: "wetland cover >= 10 % of cell", rule_type: conditional_approval, layer: frac_wetland, operator: ">=", value: 10, unit: percent,
+     jurisdiction: federal, registry_ids: [E07], legal_status: "CWA 404", verification_level: analyst, sources: [nlcd_2024]}
+  - {id: F_FEDERAL, label: "federally managed land", rule_type: conditional_approval, layer: frac_federal, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal, registry_ids: [E16], legal_status: "federal land-use authorisation required (BLM/USFS/DOE)", verification_level: A, sources: [usgs_padus_4_1]}
+  - {id: F_SLOPE_MAX15, label: "max 30 m slope > 15 % somewhere in cell", rule_type: info_only, layer: slope_max_pct, operator: ">", value: 15, unit: percent,
+     jurisdiction: engineering, legal_status: n/a, verification_level: analyst, sources: [usgs_3dep_1arcsec]}
+  # ================= rules from the literature review: OR-SAGE / GRIDCERF / STAND / C2N =================
+  # --- population ring method (OR-SAGE: cell excluded if the cumulative density exceeds 500 ppsm at any radius up to R) ---
+  - {id: X_POPRING_20MI, label: "OR-SAGE ring density > 500 ppsm within 20 mi (large LWR)", rule_type: screening_guidance, layer: popdens_max_20mi, operator: ">", value: 500, unit: persons/mi2,
+     jurisdiction: federal, registry_ids: [D09, D10], legal_status: "RG 4.7 / EPRI 2002 screening value used by OR-SAGE (ORNL/TM-2011/157/R1)", verification_level: B, sources: [census_2020_blocks, ornl_orsage]}
+  - {id: X_POPRING_10MI, label: "OR-SAGE ring density > 500 ppsm within 10 mi (LWR-based SMR)", rule_type: screening_guidance, layer: popdens_max_10mi, operator: ">", value: 500, unit: persons/mi2,
+     jurisdiction: federal, registry_ids: [D09], legal_status: "ORNL/TM-2012/403 SMR study; ORNL-SPR-2024-3483 Table 3", verification_level: B, sources: [census_2020_blocks, ornl_orsage]}
+  - {id: X_POPRING_4MI, label: "OR-SAGE ring density > 500 ppsm within 4 mi (non-LWR advanced)", rule_type: screening_guidance, layer: popdens_max_4mi, operator: ">", value: 500, unit: persons/mi2,
+     jurisdiction: federal, registry_ids: [D09], legal_status: "ORNL-SPR-2024-3483 Table 3 (NRC 2020 staff position on advanced-reactor population)", verification_level: B, sources: [census_2020_blocks, ornl_orsage]}
+  - {id: X_POPRING_2MI, label: "ring density > 500 ppsm within 2 mi (microreactor sensitivity)", rule_type: screening_guidance, layer: popdens_max_2mi, operator: ">", value: 500, unit: persons/mi2,
+     jurisdiction: analyst, registry_ids: [D09], legal_status: "Omitaomu et al. 2022 2-mile sensitivity", verification_level: analyst, sources: [census_2020_blocks, ornl_orsage]}
+  # --- terrain / geology ---
+  - {id: X_SLOPE18, label: "mean slope > 18 % (OR-SAGE SMR)", rule_type: performance_based, layer: slope_mean_pct, operator: ">", value: 18, unit: percent,
+     jurisdiction: engineering, legal_status: "ORNL/TM-2012/403 (18 % ~ 10 deg for SMR; 12 % for large LWR per EPRI 2002)", verification_level: analyst, sources: [usgs_3dep_1arcsec, ornl_orsage]}
+  - {id: X_SLOPE12, label: "mean slope > 12 % (OR-SAGE / GRIDCERF large plant)", rule_type: performance_based, layer: slope_mean_pct, operator: ">", value: 12, unit: percent,
+     jurisdiction: engineering, legal_status: "EPRI 2002 siting guide value used by OR-SAGE and GRIDCERF", verification_level: analyst, sources: [usgs_3dep_1arcsec, ornl_orsage, gridcerf_2023]}
+  - {id: X_LANDSLIDE_MODHIGH, label: "landslide-susceptible over most of the cell (>= 41 of 81 sub-cells)", rule_type: performance_based, layer: landslide_n10, operator: ">=", value: 41, unit: n10 index,
+     jurisdiction: federal, registry_ids: [F05], legal_status: "OR-SAGE excludes moderate/high USGS landslide susceptibility. The 2024 USGS slope-relief product marks far more terrain as susceptible than the 1982 map OR-SAGE used (27 % of CONUS has at least one susceptible sub-cell), so the majority rule is the analyst analogue of moderate/high", verification_level: analyst, sources: [usgs_landslide_2024, ornl_orsage]}
+  - {id: F_LANDSLIDE_HIGH, label: "landslide-susceptible over >= 80 % of the cell", rule_type: performance_based, layer: landslide_n10, operator: ">=", value: 65, unit: n10 index,
+     jurisdiction: federal, legal_status: as X_LANDSLIDE_MODHIGH, verification_level: analyst, sources: [usgs_landslide_2024]}
+  - {id: F_LANDSLIDE_ANY, label: "any landslide-susceptible terrain in the cell", rule_type: info_only, layer: landslide_n10, operator: ">=", value: 1, unit: n10 index,
+     jurisdiction: federal, legal_status: "USGS 2024 slope-relief model; informational", verification_level: analyst, sources: [usgs_landslide_2024]}
+  - {id: X_FAULT_STANDOFF, label: "within length-dependent standoff of an active fault (< 15 ka)", rule_type: performance_based, layer: mask_fault_standoff, operator: "==", value: 1, unit: mask,
+     jurisdiction: federal, registry_ids: [F05], legal_status: "10 CFR 100 App. A Table 1 defines investigation zones by fault length (1/5/10/20/40 mi); standoffs of 0.25-2 mi by total length of faults with < 15 ka movement are analyst values calibrated toward the OR-SAGE 2012 fault-only exclusion (0.6 % of CONUS)", verification_level: analyst, sources: [usgs_qfaults, ornl_orsage]}
+  # --- protected land (OR-SAGE / GRIDCERF treat USFS and state lands as protected) ---
+  - {id: X_NATIONAL_FOREST, label: "National Forest / Grassland / roadless area (>= 50 %)", rule_type: conditional_approval, layer: frac_national_forest, operator: ">=", value: 50, unit: percent,
+     jurisdiction: federal, legal_status: "USFS special-use authorisation; OR-SAGE excludes national forests, GRIDCERF excludes USFS administrative boundaries", verification_level: A, sources: [usgs_padus_4_1, ornl_orsage, gridcerf_2023]}
+  - {id: F_STATE_PROTECTED, label: "state-managed protected land, GAP 1-3 (>= 50 %)", rule_type: conditional_approval, layer: frac_state_protected, operator: ">=", value: 50, unit: percent,
+     jurisdiction: state, legal_status: "GRIDCERF 'U.S. State Protected Lands' common constraint", verification_level: A, sources: [usgs_padus_4_1, gridcerf_2023]}
+  # --- hazards (OR-SAGE / STAND buffers) ---
+  - {id: X_AIRPORT_LONG_5MI, label: "airport (runway > 3,200 ft) within 5 mi (OR-SAGE 2012)", rule_type: performance_based, layer: dist_airport_long, operator: "<", value: 8047, unit: m,
+     jurisdiction: federal, registry_ids: [F11], legal_status: "ORNL/TM-2012/403 hazardous-operations layer (commercial airports 5 mi); RG 4.7 / NUREG-0800 3.5.1.6 aircraft hazard", verification_level: analyst, sources: [faa_airports, ornl_orsage]}
+  - {id: F_AIRPORT_LONG_10MI, label: "airport (runway > 3,200 ft) within 10 mi (STAND / GRIDCERF)", rule_type: performance_based, layer: dist_airport_long, operator: "<", value: 16093, unit: m,
+     jurisdiction: federal, registry_ids: [F11], legal_status: "STAND commercial-airport 10-mile buffer; GRIDCERF 10-mile airport layer", verification_level: analyst, sources: [faa_airports, nric_stand]}
+  - {id: X_REFINERY_1MI, label: "petroleum refinery within 1 mi", rule_type: performance_based, layer: dist_haz_refinery, operator: "<", value: 1609, unit: m,
+     jurisdiction: federal, registry_ids: [F10, D16], legal_status: "ORNL/TM-2012/403 hazardous-operations layer (oil refineries 1 mi); RG 1.91 explosion distance is site-specific", verification_level: analyst, sources: [epa_frs, ornl_orsage]}
+  - {id: F_CHEMICAL_5MI, label: "chemical / explosives manufacturing within 5 mi (STAND chemical hazard)", rule_type: performance_based, layer: dist_haz_chemical, operator: "<", value: 8047, unit: m,
+     jurisdiction: federal, registry_ids: [F10], legal_status: "STAND / OR-SAGE chemical-hazard 5-mile flag (RG 1.78 toxic-gas evaluation required)", verification_level: analyst, sources: [epa_frs, nric_stand]}
+  - {id: F_EXPLOSIVES_5MI, label: "explosives manufacturing within 5 mi", rule_type: performance_based, layer: dist_haz_explosives, operator: "<", value: 8047, unit: m,
+     jurisdiction: federal, registry_ids: [F10], legal_status: "STAND chemical-hazard example (explosives manufacturing)", verification_level: analyst, sources: [epa_frs, nric_stand]}
+  - {id: F_GAS_FACILITY_5MI, label: "gas processing / compressor / distribution facility within 5 mi (STAND energy hazard)", rule_type: performance_based, layer: dist_haz_gas_processing, operator: "<", value: 8047, unit: m,
+     jurisdiction: federal, registry_ids: [F10], legal_status: "STAND energy-hazard 5-mile flag (e.g. gas compressor stations)", verification_level: analyst, sources: [epa_frs, nric_stand]}
+  - {id: F_PETROLEUM_TERMINAL_1MI, label: "bulk petroleum terminal within 1 mi", rule_type: performance_based, layer: dist_haz_petroleum_terminal, operator: "<", value: 1609, unit: m,
+     jurisdiction: federal, registry_ids: [F10], legal_status: "analyst analogue of the refinery buffer", verification_level: analyst, sources: [epa_frs]}
+  - {id: F_MILITARY_1MI, label: "military installation within 1 mi (STAND buffer)", rule_type: performance_based, layer: dist_military, operator: "<", value: 1609, unit: m,
+     jurisdiction: federal, legal_status: "STAND / EPRI military-base 1-mile buffer; OR-SAGE 2012 dropped military bases for SMRs (DOD interest)", verification_level: analyst, sources: [tiger_2024, nric_stand]}
+  # --- cooling water availability (OR-SAGE: adequate stream flow within 20 miles; GRIDCERF: MAF bins buffered 20 km) ---
+  - {id: X_WATER_LWRSMR_20MI, label: "no >= 1,500 cfs river, >= 1 km2 lake or coast within 20 mi (65,000 gpm SMR makeup)", rule_type: performance_based, layer: dist_cooling_source_smr, operator: ">=", value: 32187, unit: m,
+     jurisdiction: analyst, registry_ids: [E02, E03], legal_status: "ORNL/TM-2012/403: 65,000 gpm within 20 miles, plant limited to 10 % of stream flow; mean annual flow used here instead of 7Q10", verification_level: analyst, sources: [usgs_nhd_2026-09-08, ornl_orsage]}
+  - {id: X_WATER_LARGE_20MI, label: "no >= 4,500 cfs river, >= 1 km2 lake or coast within 20 mi (200,000 gpm large LWR makeup)", rule_type: performance_based, layer: dist_cooling_source_large, operator: ">=", value: 32187, unit: m,
+     jurisdiction: analyst, registry_ids: [E02, E03], legal_status: "EPRI 2012 / OR-SAGE large-LWR stream-flow requirement (200,000 gpm)", verification_level: analyst, sources: [usgs_nhd_2026-09-08, ornl_orsage]}
+  - {id: F_WATER_SMALL_20MI, label: "no >= 250 cfs river, lake or coast within 20 mi (10,000 gpm small-SMR makeup)", rule_type: info_only, layer: dist_cooling_source_small, operator: ">=", value: 32187, unit: m,
+     jurisdiction: analyst, legal_status: "ORNL/TM-2012/403 10,000 gpm sensitivity", verification_level: analyst, sources: [usgs_nhd_2026-09-08, ornl_orsage]}
+  # --- logistics / permitting flags (GRIDCERF, OR-SAGE rail and transmission overlays) ---
+  - {id: F_RAIL_10MI, label: "rail line beyond 10 mi (module delivery, OR-SAGE overlay)", rule_type: info_only, layer: dist_rail, operator: ">=", value: 16093, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [tiger_2024, ornl_orsage]}
+  - {id: F_WATERWAY_5KM, label: "navigable waterway within 5 km (GRIDCERF heavy-haul access)", rule_type: info_only, layer: dist_waterway, operator: "<", value: 5000, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [bts_ntad_waterway, gridcerf_2023]}
+  - {id: F_TX_10MI, label: "no >= 100 kV transmission within 10 mi (OR-SAGE overlay)", rule_type: info_only, layer: dist_tx_ge100kv, operator: ">=", value: 16093, unit: m,
+     jurisdiction: analyst, legal_status: n/a, verification_level: analyst, sources: [hifld_transmission_archive, ornl_orsage]}
+  - {id: F_NONATTAINMENT, label: "EPA nonattainment area (any NAAQS)", rule_type: conditional_approval, layer: naa_count, operator: ">=", value: 1, unit: count,
+     jurisdiction: federal/state, legal_status: "Clean Air Act NSR/offset requirements for construction and backup diesel; GRIDCERF optional layer", verification_level: A, sources: [epa_greenbook_naa, gridcerf_2023]}

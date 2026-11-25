@@ -1,0 +1,69 @@
+# derived on 25d: L3 thresholds {'low20_s2035': 24.609375, 'low20_s2040': 16.40625, 'low15_s2035': 35.15625, 'high20_s2035': 75.0}
+experiments:
+  l3_min_support:
+    lens:
+    - public_min_support
+    base:
+      policy:
+        case: P1_no_support
+      solver:
+        l3_workers: 16
+        time_limit_s: 300
+    cells:
+    - cost: &id001
+        tier: low
+        learning:
+          form: system_lr
+          system_lr:
+            learning_rate: 0.2
+      public_support:
+        sunset_year: 2035
+      wtp:
+        uplift_usd_per_mwh: 29.609375
+    - cost: *id001
+      public_support:
+        sunset_year: 2040
+      wtp:
+        uplift_usd_per_mwh: 21.40625
+    - cost: &id002
+        tier: low
+        learning:
+          form: system_lr
+          system_lr:
+            learning_rate: 0.15
+      public_support:
+        sunset_year: 2035
+      wtp:
+        uplift_usd_per_mwh: 40.15625
+    - cost:
+        tier: high
+        learning:
+          form: system_lr
+          system_lr:
+            learning_rate: 0.2
+      public_support:
+        sunset_year: 2035
+      wtp:
+        uplift_usd_per_mwh: 80.0
+  new_d_l3_ten_year:
+    lens:
+    - public_min_support
+    base:
+      policy:
+        case: P1_no_support
+      solver:
+        l3_workers: 16
+        time_limit_s: 300
+      criterion:
+        consecutive_years: 10
+    cells:
+    - cost: *id001
+      public_support:
+        sunset_year: 2035
+      wtp:
+        uplift_usd_per_mwh: 29.609375
+    - cost: *id002
+      public_support:
+        sunset_year: 2035
+      wtp:
+        uplift_usd_per_mwh: 40.15625

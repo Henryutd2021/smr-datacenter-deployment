@@ -1,0 +1,70 @@
+# Stage 4 of the 25d rerun (2026-10-22, after the batch): groups A and B as specified, the optional space-halving
+# control, and the minimum-support runs whose 300 s solves stopped at the time limit, again with 1800 s per solve.
+# Fixed-price cases repeat the stage-2 base (B1: mid FOAK, component learning, P0 ITC, platform, growth 0.20, cap x1) at
+# T1 + 20 = 105.546875 and 150 USD/MWh; minimum-support prices repeat stage 3 (L3 upper end + 5).
+experiments:
+  new_a2_window_extend:            # A: every procurement window closes 2 years later, its opening year and the cycle kept
+    lens: [platform]
+    base:
+      cost: {tier: mid, learning: {form: component, case: base}}
+      solver: {time_limit_s: 300}
+      wtp: {window: {extend_years: 2}}
+    cells:
+      - wtp: {uplift_usd_per_mwh: 105.546875}
+      - wtp: {uplift_usd_per_mwh: 150.0}
+  new_b2_slots_relaxed:            # B: region and private-wire plant-slot caps x100 (fully relaxed); sites and years kept
+    lens: [platform]
+    base:
+      cost: {tier: mid, learning: {form: component, case: base}}
+      solver: {time_limit_s: 300}
+      siting: {slot_multiplier: 100.0}
+    cells:
+      - wtp: {uplift_usd_per_mwh: 105.546875}
+      - wtp: {uplift_usd_per_mwh: 150.0}
+  new_b3_slots_halved:             # optional control: every slot cap halved
+    lens: [platform]
+    base:
+      cost: {tier: mid, learning: {form: component, case: base}}
+      solver: {time_limit_s: 300}
+      siting: {slot_multiplier: 0.5}
+    cells:
+      - wtp: {uplift_usd_per_mwh: 105.546875}
+      - wtp: {uplift_usd_per_mwh: 150.0}
+  l3_min_support_long:             # the four stage-3 l3_min_support cells, 1800 s per solve (stage 3: 300 s)
+    lens: [public_min_support]
+    base:
+      policy: {case: P1_no_support}
+      solver: {l3_workers: 6, time_limit_s: 1800}
+    cells:
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+        public_support: {sunset_year: 2035}
+        wtp: {uplift_usd_per_mwh: 29.609375}
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+        public_support: {sunset_year: 2040}
+        wtp: {uplift_usd_per_mwh: 21.40625}
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.15}}}
+        public_support: {sunset_year: 2035}
+        wtp: {uplift_usd_per_mwh: 40.15625}
+      - cost: {tier: high, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+        public_support: {sunset_year: 2035}
+        wtp: {uplift_usd_per_mwh: 80.0}
+  new_d_l3_ten_year_long:          # D on low/sys15 (stage 3 stopped at 26 % gap), 1800 s per solve
+    lens: [public_min_support]
+    base:
+      policy: {case: P1_no_support}
+      solver: {l3_workers: 6, time_limit_s: 1800}
+      criterion: {consecutive_years: 10}
+    cells:
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.15}}}
+        public_support: {sunset_year: 2035}
+        wtp: {uplift_usd_per_mwh: 40.15625}
+  diag_p4_no_colo:                 # diagnostic of the P4 market frontiers: the two P4 market frontiers without private wire
+    lens: [market]
+    frontier: {target: deploy, hi: 150.0, tol: 2.0, report_plan: true}
+    base:
+      solver: {time_limit_s: 300}
+      policy: {case: P4_carbon190}
+      demand: {colocation_share_multiplier: 0.0}
+    cells:
+      - cost: {tier: mid, learning: {form: component, case: base}}
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}

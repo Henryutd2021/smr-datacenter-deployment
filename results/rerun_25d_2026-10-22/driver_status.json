@@ -1,0 +1,71 @@
+{
+ "status": {
+  "stage1_main": {
+   "exit": 0,
+   "wall_s": 1337,
+   "n_runs": 298,
+   "n_done": 298,
+   "n_error": 0,
+   "meta_status": "done",
+   "workers": 22
+  },
+  "stage2_fixed": {
+   "exit": 0,
+   "wall_s": 620,
+   "n_runs": 44,
+   "n_done": 44,
+   "n_error": 0,
+   "meta_status": "done",
+   "workers": 22
+  },
+  "stage1_l3": {
+   "exit": 0,
+   "wall_s": 6817,
+   "n_runs": 40,
+   "n_done": 40,
+   "n_error": 0,
+   "meta_status": "done",
+   "workers": 40
+  },
+  "stage3_l3": {
+   "exit": 0,
+   "wall_s": 2425,
+   "n_runs": 6,
+   "n_done": 6,
+   "n_error": 0,
+   "meta_status": "done",
+   "workers": 4
+  }
+ },
+ "prices": {
+  "platform_deploy_P0": {
+   "B1": 85.546875,
+   "B1_proven": true,
+   "B2": 30.46875,
+   "B2_proven": true
+  },
+  "l3_frontier": {
+   "low20_s2035": {
+    "required": 24.609375,
+    "proven": true,
+    "uplift_used": 29.609375
+   },
+   "low20_s2040": {
+    "required": 16.40625,
+    "proven": true,
+    "uplift_used": 21.40625
+   },
+   "low15_s2035": {
+    "required": 35.15625,
+    "proven": false,
+    "uplift_used": 40.15625
+   },
+   "high20_s2035": {
+    "required": 75.0,
+    "proven": false,
+    "uplift_used": 80.0
+   }
+  }
+ },
+ "finished": "2026-10-22 19:32:34"
+}

@@ -1,0 +1,18 @@
+seed: 20260916
+n_draws: 128
+sampler: latin_hypercube
+common_random_numbers: true
+correlation_case: moderate
+policy_cases: [P0_48e, P1_no_support]
+migration_case: M0
+stage: full
+workers: 1                      # sequential by default; explicit fan-out is admitted against the provisional memory budget
+solver_threads: null            # null = admitted workers share the physical cores
+quantiles: [0.1, 0.5, 0.9]
+success_metric: commercialization_success_no_project_support
+sensitivity_method: spearman
+convergence:
+  min_draws: 128
+  relative_tolerance: 0.05
+  absolute_tolerance: 0.01
+  metrics: [envelope_gw_last, realized_anchor_demand_gw_last, existing_load_replaced_gw_last]

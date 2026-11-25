@@ -1,0 +1,22 @@
+# State-level gates on new nuclear generation, from the 2026-09-09 registry (05_州级特别门槛.csv, verification
+# levels as recorded there). Class 1 gates are statewide preconditions that do not depend on the parcel;
+# class 2 gates apply to part of the state or to particular owners; class 3 marks restrictions lifted in 2023–2026.
+# None of these is a geographic prohibition; scenario S3 treats class 1 as an exclusion only as a sensitivity.
+classes:
+  1: "statewide legislative approval, referendum or permanent waste-disposal precondition (registry: legislative/referendum/waste gate)"
+  2: "partial or owner/area-specific (LIPA service area in NY; Delaware Coastal Zone; Minnesota CON scope; Alaska micro rule)"
+  3: "former restriction lifted (Illinois 2026, Wyoming 2022, New Jersey CAFRA 2026) - informational"
+states:
+  - {state: CA, fips: 6, gate_class: 1, registry_id: S01, basis: "PRC 25524.1/.2 waste-disposal precondition", verification: A2}
+  - {state: CT, fips: 9, gate_class: 1, registry_id: S02, basis: "CGS 22a-136 + PA 25-173 municipal consent incl. EPZ towns", verification: A2/B}
+  - {state: ME, fips: 23, gate_class: 1, registry_id: S04, basis: "35-A MRSA ch. 43 statewide referendum + waste precondition", verification: A}
+  - {state: MA, fips: 25, gate_class: 1, registry_id: S05, basis: "1982 c.503 s.3 legislative finding + statewide vote; 2026 repeal bill status unverified", verification: A/C}
+  - {state: MN, fips: 27, gate_class: 2, registry_id: S06, basis: "Minn. Stat. 216B.243 subd. 3b CON ineligibility for large energy facilities (scope test needed)", verification: A}
+  - {state: NY, fips: 36, gate_class: 2, registry_id: S07, basis: "PAL 1020-t LIPA-only restriction; not statewide", verification: A}
+  - {state: OR, fips: 41, gate_class: 1, registry_id: S08, basis: "ORS 469.595/.597 waste precondition + statewide vote", verification: A}
+  - {state: RI, fips: 44, gate_class: 1, registry_id: S09, basis: "RIGL 42-64-14.1 General Assembly approval of siting", verification: A}
+  - {state: VT, fips: 50, gate_class: 1, registry_id: S10, basis: "30 VSA 248(e)(1) General Assembly approval before CPG", verification: A}
+  - {state: DE, fips: 10, gate_class: 2, registry_id: S15, basis: "Coastal Zone Act heavy-industry restriction (coastal zone only)", verification: A}
+  - {state: IL, fips: 17, gate_class: 3, registry_id: S12, basis: "2026 removal of remaining new-nuclear barriers", verification: A/B}
+  - {state: WY, fips: 56, gate_class: 3, registry_id: S19, basis: "2022 HB0131 removed coal-site-only siting limit", verification: A2/A}
+  - {state: NJ, fips: 34, gate_class: 3, registry_id: S13, basis: "2026-04-08 CAFRA amendment accepts NRC-approved storage", verification: B}

@@ -1,0 +1,135 @@
+# Current national demand and supply-transition model. Base and supply files provide shared defaults.
+extends: [base.yaml, supply_paths.yaml]
+release_date: 2026-09-25
+output:
+  processed_dir: data/processed/integrated_grouped_2026-09-25d
+edges:
+  retained_tiers: [T1, T2, T3]  # enable T4 explicitly and rebuild for financial-contract comparisons
+demand:
+  years: [2026, 2070]
+  inventory:
+    source: national
+    radius_km: 50
+    geography: us
+    include_pnnl_supplement: true
+    identity_candidates:
+      # Candidate utility::BA::ISO records per member. A city-centroid record takes every
+      # service territory within this plausible-location circle (assumption, not a footprint).
+      centroid_area_radius_km: 25
+  grouping:
+    enabled: true
+    # Fixed spatial groups; exact price/service subloads remain in the planner.
+    # Same BA + utility + service-territory evidence is a conditional proxy,
+    # not a verified common substation. Other identities are handled by evidence class (model.smr_eligibility);
+    # only units without usable evidence, and small single units, are accounting pools.
+    core_radius_km: 50
+    max_radius_km: 100
+    max_pairwise_km: 200
+    # 150 km exceptions are not enabled without additional electrical evidence.
+    screening_start_year: 2035  # screening assumption, not a site-specific COD
+    screening_end_year: 2050
+    sustained_years: 5
+    background_below_avg_mw: 50
+    watchlist_min_avg_mw: 75
+    explicit_min_avg_mw: 100
+    standalone_min_avg_mw: 150
+    priority_min_avg_mw: 300
+    large_group_audit_mw: 900  # flag only; never split by reactor nameplate size
+    # Single-facility units whose sustained nominal envelope (stock + full announced load + residual)
+    # stays below this level can never pass the 150 MW standalone screen; they are pooled for
+    # accounting only (size compression, the unit's evidence class is kept in the mapping).
+    pool_single_units_below_nominal_mw: 50
+    # Merging must not remove delivery reachability a node had on its own: a union is refused when no
+    # supply point of the central siting scenario (candidates.patches.scenario: its feasible patches and the
+    # plant sites it admits) lies within this distance of every member while one part still had such a point.
+    # 100 km = the T2 reach; stricter siting scenarios are not protected.
+    merge_reachability_km: 100
+  macro:
+    forecasts_config: config/integrated/demand_forecasts.yaml
+    scenario: reference
+  projection:
+    # sequential_deferral: announced records keep their configured priors; where the macro path leaves no room
+    # in a year, the latest-starting records are deferred year by year until they fit (hard evidence is never
+    # deferred). condition_odds (optional) instead scales every record by one common national odds factor.
+    reconciliation: sequential_deferral
+    # null: an announcement may be deferred for as long as the macro path needs (central case). A positive integer caps the
+    # deferral; a record that would move further is cancelled within the horizon and its room becomes unannounced demand
+    # (experiment P_deferral_cap). On integrated_grouped_2026-09-24b, 11 % of the 2050 candidate pipeline comes from
+    # announcements deferred more than five years and 39 % from ones deferred one to five years (demand_deferral_summary).
+    max_deferral_years: null
+    realization_mode: events  # deterministic/reference runs use expected shares; explicit nonzero MC draw IDs sample projects
+    probability_evidence: scenario_prior_not_empirical_fit
+    ramp_years: 3
+    ramp_method: annual_integral  # Jan 1 service date; exact annual mean of continuous linear ramp
+    stock_retirement_rate: 0.0
+    stock_efficiency_rate: 0.0
+    stock_activity_growth_rate: 0.0
+    unannounced_flexible_share: 0.0
+    market_event_correlation: 0.15
+    campus_event_correlation: 0.65
+    max_conditional_attempts: 1000
+    seed: 20260916
+  history:
+    snapshots: null
+    complete_history: false
+    min_projects: 20
+    min_followup_years: 1.0
+  future_allocation:
+    method: regional_fibre
+    # Allocation is a spatial scenario, not a list of observed future projects.
+    regional_nodes: true
+    # state_ba: split each state's residual across the balancing authorities of its
+    # resolved-identity inventory load, so a residual unit carries one BA/ISO identity.
+    regional_units: state_ba
+  price_projection:
+    source_case: counterfactual_baseline
+    sector: commercial
+    link_macro_high_case: true
+    index_base_year: 2025
+    level_alignment: hold_2024_real_level_to_2025  # explicit one-year proxy, not observed change
+    # Capacity-auction adder of the LMP outside price (cases in config/data_layer.yaml price_stack). The input build
+    # records its case; runs that select another case (experiment R_capacity_price) swap the adder at run time.
+    capacity_price_case: C_recent_auctions
+model:
+  decision_years: 21  # report the 2050 state explicitly; 2030 through 2050 inclusive
+  existing_load_turnover:
+    case: cohort
+    unknown_contract_case: locked
+  demand_basis: expected
+  # Evidence-recovered central case (M1): every class with deterministic evidence may hold
+  # SMR edges; identity scenarios and the regional residual stay closed. The strict lower
+  # bound (M0) and the residual scenarios (M3) are experiment cells in experiments_national.yaml.
+  smr_eligibility:
+    evidence_classes: [territory_proxy, ba_proxy, iso_proxy, location_only, ba_area, iso_area]
+    identity_scenarios: none
+    regional_residual_share: 0.0
+  supply_paths:
+    # Annual build budgets split by each cluster's 2050 demand level. The incumbent connection covers demand through
+    # the first new-connection year (supply_paths.initial_capacity_basis); level shares can still leave fast-growing
+    # units short in some years. national_demand_growth_shares (budget by 2030-2050 growth) is available, but gives
+    # clusters without growth no budget in any year, so they cannot replace the incumbent when it retires in 2060
+    # inside the valuation tail.
+    capacity_allocation: national_2050_demand_shares
+uncertainty:
+  additional_gaps:
+    - {gap_id: NATIONAL_MACRO_SCOPE, item: "2030+ facility electricity forecast", status: scenario_not_measurement, importance: high,
+       treatment: "Verified source scopes; LBNL anchor + EIA server growth index; EPRI crypto-inclusive evidence is not scope-equivalent; flat 2050+ reference tail and structural sensitivity", prior_ids: [macro_demand_quantile]}
+    - {gap_id: PROJECT_TRANSITION_HISTORY, item: "Comparable dated project histories including cancellations", status: missing, importance: high,
+       treatment: "Competing-event fit/holdout diagnostics only when supported; otherwise labelled stage priors and event/ramp scenarios, never claimed empirical", prior_ids: [demand_realization_under_construction, demand_realization_planned, demand_realization_gw_scale, demand_ramp_years_multiplier]}
+    - {gap_id: INCUMBENT_CONTRACTS, item: "Supply type, expiration, exit and conversion costs", status: missing, importance: high,
+       treatment: "Undated cohorts; locked/open/turnover bounds; optimized economic choice; zero switching-cost lower bound explicitly tagged", prior_ids: []}
+    - {gap_id: BRIDGE_ASSETS, item: "Load connection capacity and onsite generation contracts", status: structural_assumption, importance: high,
+       treatment: "Explicit finite investment/lead-time/lifetime/cost/exit scenarios with shared capacity constraints; no observed hosting-capacity claim", prior_ids: []}
+    - {gap_id: FUTURE_LOCATION, item: "Unannounced and unresolved project locations", status: unidentified, importance: high,
+       treatment: "Regional fibre proxy vs existing-share allocation sensitivity; future proxies cannot use T1; AK/HI retained in national totals only; state x BA residual units open T2/T3 only under an explicit regional_residual_share scenario", prior_ids: []}
+    - {gap_id: ELECTRICAL_IDENTITY, item: "Utility / BA of facilities in overlapping service territories and city-centroid records", status: candidate_set, importance: high,
+       treatment: "Candidate utility::BA::ISO sets; a shared BA/ISO opens T2/T3, a precise point opens T1, a utility is never guessed; remaining ambiguity is an identity scenario sampled only in MC draws", prior_ids: []}
+  correlation_groups:
+    national_demand: {rho: 0.5, note: "assumed common demand/ramp factor, not fitted"}
+  additional_priors:
+    - {parameter_id: macro_demand_quantile, object_type: demand, distribution: uniform, low: 0.0, high: 1.0, bounds: [0, 1],
+       correlation_group: national_demand, apply: absolute, scenario_overrides: {},
+       source: "LBNL endpoints plus indexed EIA scenarios; analyst-defined path interpolation", notes: "scenario sampling coordinate, NOT a statistical confidence percentile"}
+    - {parameter_id: demand_ramp_years_multiplier, object_type: demand, distribution: triangular, low: 0.5, mode: 1.0, high: 2.0, bounds: [0.25, 3],
+       correlation_group: national_demand, factor_loading: -1.0, apply: multiplier, scenario_overrides: {},
+       source: "uncalibrated commissioning/ramp sensitivity", notes: "multiplies explicit project ramp years; higher demand factor associates with faster ramp"}

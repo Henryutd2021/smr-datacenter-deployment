@@ -1,0 +1,46 @@
+# Supplementary 25d runs, 2026-11-24: does unannounced data-center growth change orders and continuity?
+# Each cell copies the overrides of the frozen 25d run named in its comment and adds only demand.unannounced_share.
+experiments:
+  u_plans:                         # reference plans of Fig. 4b (stage2_fixed fixed_b1_threshold_plus20-0000, fixed_b1_delta150-0000)
+    lens: [platform]
+    base:
+      cost: {tier: mid, learning: {form: component, case: base}}
+      solver: {time_limit_s: 300}
+      manufacturing: {growth: 0.2, national_cap_mwe_per_yr: {2030: 1500, 2035: 3000, 2040: 6000, 2050: 12000}}
+    grid:
+      wtp.uplift_usd_per_mwh: [105.546875, 150.0]
+      demand.unannounced_share: [0.5, 1.0]
+  u_l3_paths:                      # Fig. 5c paths (stage4_l3 l3_min_support_long-0000..0003), same additional revenue
+    lens: [public_min_support]
+    base:
+      policy: {case: P1_no_support}
+      solver: {l3_workers: 6, time_limit_s: 1800}
+    grid:
+      demand.unannounced_share: [0.5, 1.0]
+    cells:
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+        public_support: {sunset_year: 2035}
+        wtp: {uplift_usd_per_mwh: 29.609375}
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+        public_support: {sunset_year: 2040}
+        wtp: {uplift_usd_per_mwh: 21.40625}
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.15}}}
+        public_support: {sunset_year: 2035}
+        wtp: {uplift_usd_per_mwh: 40.15625}
+      - cost: {tier: high, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+        public_support: {sunset_year: 2035}
+        wtp: {uplift_usd_per_mwh: 80.0}
+  u_frontier_l3:                   # continuity thresholds (stage1_l3 frontier_l3-0002, -0032, -0030, -0034)
+    lens: [public_min_support]
+    frontier: {target: l3, hi: 150.0, tol: 2.0}
+    base:
+      policy: {case: P1_no_support}
+      solver: {time_limit_s: 120}
+      public_support: {sunset_year: 2035}
+    grid:
+      demand.unannounced_share: [0.5, 1.0]
+    cells:
+      - cost: {tier: mid, learning: {form: component, case: base}}
+      - cost: {tier: mid, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+      - cost: {tier: low, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}
+      - cost: {tier: high, learning: {form: system_lr, system_lr: {learning_rate: 0.20}}}

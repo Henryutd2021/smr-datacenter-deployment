@@ -1,0 +1,67 @@
+{
+  "source_file": "data/raw/lmp_reference/gridstatus_representative_da_lmp_2022_2025.parquet",
+  "sha256": "f2cdf8b1003812d7639695d76e420ee68c700afb8ccb26f91df7a496f33ff0d1",
+  "imported_from": "GridStatus reference series retrieved for an earlier project of the authors (not redistributed)",
+  "import_date": "2026-09-21",
+  "purpose": "Project-local snapshot of the GridStatus reference price input; values copied without transformation.",
+  "series": {
+    "interval": "hourly, interval_start_utc 2022-01-01T00:00 to 2025-12-31T23:00 (35,064 hours per location)",
+    "market": "day_ahead",
+    "locations": {
+      "caiso_lmp_day_ahead_hourly": [
+        "TH_NP15_GEN-APND",
+        "TH_SP15_GEN-APND",
+        "TH_ZP26_GEN-APND"
+      ],
+      "ercot_spp_day_ahead_hourly": [
+        "HB_HOUSTON",
+        "HB_HUBAVG",
+        "HB_NORTH",
+        "HB_SOUTH",
+        "HB_WEST"
+      ],
+      "isone_lmp_day_ahead_hourly": [
+        ".H.INTERNAL_HUB",
+        ".Z.CONNECTICUT",
+        ".Z.MAINE",
+        ".Z.NEMASSBOST"
+      ],
+      "miso_lmp_day_ahead_hourly": [
+        "ARKANSAS.HUB",
+        "ILLINOIS.HUB",
+        "INDIANA.HUB",
+        "LOUISIANA.HUB",
+        "MINN.HUB"
+      ],
+      "nyiso_lmp_day_ahead_hourly": [
+        "HUD VL",
+        "N.Y.C.",
+        "NORTH",
+        "WEST"
+      ],
+      "pjm_lmp_day_ahead_hourly": [
+        "DOMINION HUB",
+        "WESTERN HUB"
+      ],
+      "spp_lmp_day_ahead_hourly": [
+        "SPPNORTH_HUB"
+      ]
+    },
+    "columns": [
+      "iso",
+      "market",
+      "dataset",
+      "location",
+      "interval_start_utc",
+      "interval_end_utc",
+      "price_usd_per_mwh",
+      "energy",
+      "congestion",
+      "loss",
+      "ghg",
+      "location_type",
+      "year",
+      "source_path"
+    ]
+  }
+}

@@ -1,0 +1,109 @@
+Group,Parameter,Value,Unit,Basis,Sensitivity comparison
+Study design,Modules per plant,6,Modules,Idaho National Laboratory advanced-reactor cost assessment (2024),Held fixed
+Study design,Module capacity,77,MW,Idaho National Laboratory advanced-reactor cost assessment (2024),Held fixed
+Study design,Plant availability,0.93,Fraction,Authors' assumption for the reference deployment design,Held fixed
+Study design,Construction duration,5,Years,Authors' assumption for the reference deployment design,Held fixed
+Study design,Operating lifetime,30,Years,Authors' assumption,Held fixed
+Study design,First order year,2030,Year,Authors' assumption,Held fixed
+Study design,Last order year,2060,Year,Authors' assumption,Held fixed
+Study design,Price horizon,"Real price index to 2050, constant thereafter",Text,Energy Information Administration Annual Energy Outlook real commercial price index; authors' assumption after 2050,Held fixed
+Study design,Currency year,2024,Year,Bureau of Economic Analysis GDP price deflator,Held fixed
+Study design,"Entry criterion, coordinated deployment",20,Million USD of plan value,Authors' assumption,Held fixed
+Study design,Continuity criterion,At least 2 plants a year in 5 consecutive years after support ends; every later batch has non-negative lifetime value,Text,Authors' assumption,10 consecutive years
+Cost,First-plant cost,10627.420079137119,USD per kW,Idaho National Laboratory advanced-reactor cost assessment (2024); conversion of USD 10000 per kW in 2022 dollars,Low-cost multiplier 0.75; high-cost multiplier 1.5; very low-cost multiplier 0.6
+Finance,Real cost of capital,0.07,Fraction,Authors' assumption,0.05 and 0.09
+Finance,Contract duration,20,Years,Authors' assumption,10 and 30
+Finance,Construction annual spending share,0.2,Fraction,Authors' assumption,Held fixed
+Finance,Post-contract revenue factor,0.8,Fraction,Authors' assumption,Held fixed
+Finance,Merchant output maximum share,0.2,Fraction,Authors' assumption,0 and 0.5
+Finance,Minimum output allocation,0.2,Fraction,Authors' assumption,0
+Operating cost,Fixed operation and maintenance,144.5329130763,USD per kW per year,Idaho National Laboratory advanced-reactor cost assessment (2024); cross-design median and currency conversion,Held fixed
+Operating cost,Variable operation and maintenance,2.7631292206,USD per MWh,Idaho National Laboratory advanced-reactor cost assessment (2024); cross-design median and currency conversion,Held fixed
+Operating cost,Fuel,11.6901620871,USD per MWh,Idaho National Laboratory advanced-reactor cost assessment (2024); cross-design median and currency conversion,Held fixed
+Delivery,Grid delivery cost,8,USD per MWh,Authors' assumption,12
+Delivery,Private-wire delivery cost,2,USD per MWh,Authors' assumption,Held fixed
+Delivery,Grid connection cost,300,USD per kW,Authors' assumption,150 and 450
+Delivery,Private-wire connection cost,150,USD per kW,Authors' assumption,Held fixed
+Delivery,Grid delivered-output fraction,1,Fraction,Authors' assumption,0.85
+Delivery,Private-wire delivered-output fraction,1,Fraction,Authors' assumption,Held fixed
+Delivery,Avoided private-wire delivery value,0,USD per MWh,Authors' assumption,20
+Delivery,Standby reserve charge,8.8561833993,USD per contracted kW per year,"Authors' assumption; USD 50 per kW per year in 2022 dollars, converted and divided by 6 modules",Held fixed
+Delivery,Private-wire connection distance,15,km,Authors' assumption,Held fixed
+Delivery,Private-wire pools,Connected groups of sites and loads,Text,Authors' assumption,One pool per region
+Delivery,Delivery regions outside organized markets,Balancing authorities,Text,Authors' assumption,Pooled into broad regions
+Buyer conditions,Hyperscale clean-energy value,15,USD per MWh,Authors' assumption,0 and 30
+Buyer conditions,Other-buyer clean-energy value,0,USD per MWh,Authors' assumption,Held fixed
+Buyer conditions,First-purchase speed value,0,USD per MWh,Authors' assumption,50
+Buyer conditions,Competing clean supply arrival,2034,Year,Authors' assumption,2040 and 2045
+Buyer conditions,Competing clean supply price above grid price,25,USD per MWh,Authors' assumption,10
+Buyer conditions,Competing clean supply emissions,0.05,metric tons of carbon dioxide per MWh,Authors' assumption,Held fixed
+Buyer conditions,Grid emissions,0.35,metric tons of carbon dioxide per MWh,Authors' assumption,Held fixed
+Buyer conditions,Baseline price basis,Wholesale-based,Text,Authors' assumption,Retail prices outside organized markets; retail prices for all buyers
+Buyer conditions,"Capacity value, PJM Interconnection",13.8,USD per MWh,PJM capacity-auction results converted with a 0.9 load factor,6.3 in all regions
+Buyer conditions,"Capacity value, ISO New England",4.1,USD per MWh,ISO New England capacity-auction results converted with a 0.9 load factor,6.3 in all regions
+Buyer conditions,"Capacity value, other organized markets",0,USD per MWh,Authors' assumption,6.3 in all regions
+Buyer conditions,Capacity value outside organized markets,6.3,USD per MWh,Authors' assumption,6.3 in all regions
+Buyer conditions,Buyer delivery charge,8.0; 8.23 in ERCOT,USD per MWh,Authors' assumption; ERCOT transmission charges,Held fixed
+Procurement,First-purchase early allowance,1,Years,Authors' assumption,Held fixed
+Procurement,First-purchase waiting allowance,1,Years,Authors' assumption,2 and 3
+Procurement,Initial competing contract lock,15,Years,Authors' assumption,"5, 10 and 20; no renewal; renewal always open"
+Procurement,Purchase-window closing-date extension,0,Years,Authors' assumption,"2: the first-purchase window and every renewal window close two years later, opening years and renewal cycle unchanged (purchase windows two years longer)"
+Procurement,Unannounced demand share,0,Fraction,Authors' assumption,0.5 and 1
+Procurement,Operating demand turnover,0,Fraction per year,Authors' assumption,0.05
+Procurement,Price-bin width,10,USD per MWh,Authors' assumption,Held fixed
+Procurement,Minimum demand segment,0.5,MW,Authors' assumption,Held fixed
+Procurement,Demand eligibility,All located positive load increments,Text,Authors' assumption,Stricter eligibility; loads without a resolved balancing authority excluded
+Manufacturing,Initial manufacturing capacity,12,Modules per year,Authors' assumption; prospective industrial ramp,Held fixed
+Manufacturing,Manufacturing annual growth,0.2,Fraction,Authors' assumption; prospective industrial ramp,"0.3 and 0.4, each with national ceilings unchanged or doubled"
+Manufacturing,National annual capacity ceiling 2030,1500,MW per year,"Authors' assumption; prospective industrial ramp; interpolated linearly between anchor years, constant after 2050","Doubled, with each growth rate"
+Manufacturing,National annual capacity ceiling 2035,3000,MW per year,"Authors' assumption; prospective industrial ramp; interpolated linearly between anchor years, constant after 2050","Doubled, with each growth rate"
+Manufacturing,National annual capacity ceiling 2040,6000,MW per year,"Authors' assumption; prospective industrial ramp; interpolated linearly between anchor years, constant after 2050","Doubled, with each growth rate"
+Manufacturing,National annual capacity ceiling 2050,12000,MW per year,"Authors' assumption; prospective industrial ramp; interpolated linearly between anchor years, constant after 2050","Doubled, with each growth rate"
+Policy,Reference ITC through 2033,0.3,Fraction,Authors' assumption; section 48E credit rates and prospective eligibility schedule,Reference ITC versus extended ITC
+Policy,Reference ITC in 2034,0.225,Fraction,Authors' assumption; section 48E credit rates and prospective eligibility schedule,Reference ITC versus extended ITC
+Policy,Reference ITC in 2035,0.15,Fraction,Authors' assumption; section 48E credit rates and prospective eligibility schedule,Reference ITC versus extended ITC
+Policy,Reference ITC from 2036,0,Fraction,Authors' assumption; section 48E credit rates and prospective eligibility schedule,Reference ITC versus extended ITC
+Policy,Extended ITC through 2050,0.3,Fraction,Authors' assumption; section 48E credit rates and prospective eligibility schedule,Reference ITC versus extended ITC
+Policy,Carbon price in 2020 dollars,190,USD per metric ton of carbon dioxide,Environmental Protection Agency social cost of greenhouse gases (2023),Carbon price and combined policies
+Policy,Carbon price in 2024 dollars,226.15,USD per metric ton of carbon dioxide,Currency conversion of the Environmental Protection Agency valuation,Carbon price and combined policies
+Policy,PTC in 2026 dollars,31,USD per MWh,"Internal Revenue Service Notice 2026-47; 29.0 USD per MWh in 2024 dollars; full value for orders in 2030-2033, 75% in 2034 and 50% in 2035, none later; paid for 10 years from completion; replaces the ITC",PTC versus reference ITC
+Policy,PTC duration,10,Years,Section 45Y credit duration,PTC versus reference ITC
+Policy,Loan guarantee reduction in cost of capital,2,Percentage points,"Authors' assumption; orders to 2035, with the reference ITC",Loan guarantee versus reference ITC
+Site readiness,Existing nuclear site-preparation start,2028,Year,Authors' assumption,All site dates shifted three years earlier or later
+Site readiness,Retired-coal site-preparation start,2029,Year,Authors' assumption,All site dates shifted three years earlier or later
+Site readiness,Retiring-coal site-preparation start,2030,Year,Authors' assumption,All site dates shifted three years earlier or later
+Site readiness,New-site site-preparation start,2031,Year,Authors' assumption,All site dates shifted three years earlier or later
+Site readiness,Site-development lead time,2,Years,Authors' assumption,All site dates shifted three years earlier or later
+Site readiness,State-level additional delays,0;2;6,Years,Authors' assumption; state policy classification,All site dates shifted three years earlier or later
+Siting,Siting screen,Reference screen,Text,Authors' assumption; national siting screen,Strict screen
+Siting,Plant-position multiplier,1,Multiple of plant positions,Authors' assumption,"100 and 0.5: cumulative plant positions open to orders in each region and private-wire pool multiplied, sites and opening years unchanged (plant positions x100 and halved)"
+Demand conversion,Construction realization weight,0.9,Fraction,Authors' assumption; expected completion share,Held fixed
+Demand conversion,Planned realization weight,0.5,Fraction,Authors' assumption; expected completion share,Held fixed
+Demand conversion,Large-campus realization weight,0.25,Fraction,Authors' assumption; expected completion share,Held fixed
+Demand conversion,Accelerator hyperscale occupancy,0.9,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Accelerator hyperscale utilization,0.7,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Accelerator hyperscale power usage effectiveness,1.15,Ratio,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Other hyperscale occupancy,0.9,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Other hyperscale utilization,0.65,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Other hyperscale power usage effectiveness,1.15,Ratio,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Wholesale colocation occupancy,0.9,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Wholesale colocation utilization,0.55,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Wholesale colocation power usage effectiveness,1.35,Ratio,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Retail colocation occupancy,0.8,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Retail colocation utilization,0.5,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Retail colocation power usage effectiveness,1.5,Ratio,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Enterprise and public occupancy,0.6,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Enterprise and public utilization,0.35,Fraction,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Enterprise and public power usage effectiveness,1.65,Ratio,Authors' assumption; facility-load conversion,Held fixed
+Demand conversion,Large-campus threshold,2000,MW,Authors' assumption; announced campus capacity,Held fixed
+Demand conversion,Initial ramp,3,Years,Authors' assumption; linear within-year ramp,Held fixed
+Price diagnostic,Standalone post-contract electricity price,44,USD per MWh,Authors' assumption; conventional flat-price diagnostic,Held fixed; the variant with 5% cost of capital and a 30-year contract has no post-contract period
+Learning,System learning floor share,0.2,Fraction,Authors' assumption; common system-learning comparator,"10%, 15% and 20% system learning"
+Learning,Two-group factory rate,0.16,Fraction per doubling,Transferred from Vanatta et al. (2025),Per-site versus fleet-wide site experience
+Learning,Two-group site rate,0.05,Fraction per doubling,Transferred from Vanatta et al. (2025),Per-site versus fleet-wide site experience
+Learning,"Indirect-service learning rate (accounts 31, 32 and 36 and the project-specific part of account 35)",0.03,Fraction per doubling,Authors' assumption; broader learning coverage,Broader learning coverage
+Learning,First-plant to mature-plant cost ratio,1.7814,Ratio,"First-plant cost of 10,000 USD per kW (2022 dollars) divided by the INL six-module mature-plant estimate",First-plant premium learns
+Learning,First-plant premium learning rate,0.095,Fraction per doubling,INL learning rate applied to the first-plant premium,First-plant premium learns
+Learning,Reference national site-experience transfer,1,Fraction,Authors' assumption,0 (site experience not transferred between plants)
+Learning,Capped site-experience index,4,Plants,Authors' scenario; largest number of plants at one site,Two-group learning per site versus fleet-wide
+Learning,External experience multiplier,0,Multiple of domestic orders,Authors' assumption,1 and 3

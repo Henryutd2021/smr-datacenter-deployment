@@ -1,0 +1,7 @@
+# Runtime-only comparison; reuse national_demand's unchanged materialized inputs.
+# MN only: current 77 MWe electric-only design, no documented site exemption.
+# Other states remain unassessed, not certified legal. Baseline stays unchanged.
+extends: national_demand.yaml
+model:
+  site_admission:
+    scenario: mn_current_law_no_documented_exemption

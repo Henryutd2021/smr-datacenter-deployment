@@ -1,0 +1,18 @@
+{
+ "status": "completed",
+ "uplift_below_usd_per_mwh": 62.109375,
+ "required_uplift_usd_per_mwh": 63.28125,
+ "bracket_width_usd_per_mwh": 1.171875,
+ "bracket_proven": true,
+ "lower_bound_proven_infeasible": true,
+ "upper_bound_proven_feasible": true,
+ "original_bracket": [
+  56.25,
+  65.625
+ ],
+ "n_probes": 3,
+ "n_window_solves": 43,
+ "n_stray_unlogged": 0,
+ "wall_s": 2070.2675672071055,
+ "updated_utc": "2026-10-23T01:34:40.943792+00:00"
+}

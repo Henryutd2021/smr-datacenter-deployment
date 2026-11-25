@@ -1,0 +1,10 @@
+Column,Unit,Definition
+Demand segment,Unitless,Sequential identifier of the segment within this table.
+Delivery region,Text,"Organized wholesale market, or, outside organized markets, broad region (Non-ISO West or Non-ISO Southeast) and balancing-authority code of Form EIA-861."
+Buyer class,Text,"Clean-energy buyer (hyperscale and accelerator-focused hyperscale operators, which receive the clean-energy value) or other buyer."
+Arrival year,Year,First year of the persistent load increment that forms the segment.
+Candidate load (MW),MW,"Average load of the segment, counted once across all purchase opportunities."
+Wholesale and capacity price (USD per MWh),2024 USD per MWh,"Load-weighted regional wholesale price plus capacity value, at its initial level before projection with the national real price index."
+Electricity price before clean-energy value (USD per MWh),2024 USD per MWh,"Wholesale and capacity price plus the buyer's delivery charge. This is the grid price at its initial level, without the clean-energy value."
+Arrival-year baseline electricity price (USD per MWh),2024 USD per MWh,"Baseline price in the evaluation year. It is the grid price projected with the national real price index plus the clean-energy value, capped by competing clean supply from 2034, without a carbon price or additional revenue. Weighted by candidate load, its median is 50.9 and its 90th percentile 68.3 USD per MWh."
+Baseline price evaluation year,Year,"Arrival year, or 2030 for segments arriving earlier."

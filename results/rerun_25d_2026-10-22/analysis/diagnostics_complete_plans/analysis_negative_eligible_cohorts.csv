@@ -1,0 +1,10 @@
+run_relative_path,year,ordered_modules,cohort_npv_pv_usd,relative_to_first_order_window,relative_to_first_joint_window
+main/frontier_policy-0000/threshold_plan,2039,6,-173564009.84104586,no_passing_window,no_passing_window
+main/frontier_policy-0000/threshold_plan,2040,18,-195601439.05058384,no_passing_window,no_passing_window
+main/frontier_policy-0004/threshold_plan,2039,6,-214720511.79114366,outside,outside
+main/frontier_policy-0004/threshold_plan,2040,36,-528174111.3169308,inside,outside
+main/frontier_policy-0004/threshold_plan,2041,84,-175647485.09378433,inside,outside
+main/frontier_policy-0007/threshold_plan,2039,6,-902061416.7289112,outside,outside
+main/frontier_policy-0007/threshold_plan,2040,72,-1667726378.007494,inside,outside
+main/frontier_policy-0011/threshold_plan,2039,6,-933646318.5234523,outside,outside
+main/frontier_policy-0011/threshold_plan,2040,72,-2076717691.5870018,inside,outside

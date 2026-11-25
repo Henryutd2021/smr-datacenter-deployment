@@ -1,0 +1,8 @@
+segment_id,region,mode,year,mw
+PJM|clean_buyer|50|2037|announced,PJM,grid,2033,203.22656250000006
+PJM|clean_buyer|50|2038|announced,PJM,grid,2033,112.12499999999994
+PJM|clean_buyer|50|2039|announced,PJM,grid,2033,10.51171875
+PJM|clean_buyer|60|2037|announced,PJM,grid,2033,46.71875
+PJM|clean_buyer|60|2038|announced,PJM,grid,2033,23.359375000001194
+PJM|other|50|2037|announced,PJM,grid,2033,848.5592802197805
+PJM|other|50|2038|announced,PJM,grid,2033,44.47931353021835

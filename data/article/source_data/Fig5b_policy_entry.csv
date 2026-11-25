@@ -1,0 +1,29 @@
+background,decision_perspective,policy,entry_lower_usd_per_mwh,entry_upper_usd_per_mwh,bracket_closed
+Mid-cost component learning,Coordinated deployment,No support,113.672,114.844,True
+Mid-cost component learning,Coordinated deployment,Reference ITC,84.375,85.5469,True
+Mid-cost component learning,Coordinated deployment,Extended ITC,79.6875,80.8594,True
+Mid-cost component learning,Coordinated deployment,PTC,99.6094,100.781,True
+Mid-cost component learning,Coordinated deployment,Carbon price,83.2031,84.375,True
+Mid-cost component learning,Coordinated deployment,ITC + carbon price,55.0781,56.25,True
+Mid-cost component learning,Coordinated deployment,ITC + loan guarantee,59.7656,60.9375,True
+Low-cost 20% system learning,Coordinated deployment,No support,32.8125,33.9844,True
+Low-cost 20% system learning,Coordinated deployment,Reference ITC,29.2969,30.4688,True
+Low-cost 20% system learning,Coordinated deployment,Extended ITC,19.9219,21.0938,True
+Low-cost 20% system learning,Coordinated deployment,PTC,28.125,29.2969,True
+Low-cost 20% system learning,Coordinated deployment,Carbon price,,0,True
+Low-cost 20% system learning,Coordinated deployment,ITC + carbon price,,0,True
+Low-cost 20% system learning,Coordinated deployment,ITC + loan guarantee,19.9219,21.0938,True
+Mid-cost component learning,Sequential entry,No support,124.219,125.391,True
+Mid-cost component learning,Sequential entry,Reference ITC,86.7188,87.8906,True
+Mid-cost component learning,Sequential entry,Extended ITC,86.7188,87.8906,True
+Mid-cost component learning,Sequential entry,PTC,104.297,105.469,True
+Mid-cost component learning,Sequential entry,Carbon price,90.2344,91.4062,True
+Mid-cost component learning,Sequential entry,ITC + carbon price,59.7656,60.9375,True
+Mid-cost component learning,Sequential entry,ITC + loan guarantee,60.9375,62.1094,True
+Low-cost 20% system learning,Sequential entry,No support,85.5469,86.7188,True
+Low-cost 20% system learning,Sequential entry,Reference ITC,58.5938,59.7656,True
+Low-cost 20% system learning,Sequential entry,Extended ITC,58.5938,59.7656,True
+Low-cost 20% system learning,Sequential entry,PTC,66.7969,67.9688,True
+Low-cost 20% system learning,Sequential entry,Carbon price,51.5625,52.7344,True
+Low-cost 20% system learning,Sequential entry,ITC + carbon price,31.6406,32.8125,True
+Low-cost 20% system learning,Sequential entry,ITC + loan guarantee,38.6719,39.8438,True

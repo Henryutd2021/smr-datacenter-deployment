@@ -1,0 +1,37 @@
+learning,first_plant_cost,support_ends,lower_usd_per_mwh,upper_usd_per_mwh,bracket_closed,refined_search
+"Component, reference",Low-cost,2035,75,76.1719,True,False
+"Component, reference",Low-cost,2040,72.6562,73.8281,True,False
+"Component, reference",Mid-cost,2035,108.984,110.156,True,False
+"Component, reference",Mid-cost,2040,105.469,106.641,True,False
+"Component, reference",High-cost,2035,150,,True,False
+"Component, reference",High-cost,2040,150,,True,False
+"Component, high priors",Low-cost,2035,64.4531,65.625,True,False
+"Component, high priors",Low-cost,2040,59.7656,60.9375,True,False
+"Component, high priors",Mid-cost,2035,94.9219,96.0938,True,False
+"Component, high priors",Mid-cost,2040,87.8906,89.0625,True,False
+"Component, high priors",High-cost,2035,150,,True,False
+"Component, high priors",High-cost,2040,145.312,146.484,True,False
+Component + first-plant premium learns,Low-cost,2035,64.4531,65.625,True,False
+Component + first-plant premium learns,Low-cost,2040,58.5938,59.7656,True,False
+Component + first-plant premium learns,Mid-cost,2035,94.9219,96.0938,True,False
+Component + first-plant premium learns,Mid-cost,2040,87.8906,89.0625,True,False
+Component + first-plant premium learns,High-cost,2035,150,,True,False
+Component + first-plant premium learns,High-cost,2040,144.141,145.312,True,False
+System 10%,Low-cost,2035,48.0469,49.2188,True,False
+System 10%,Low-cost,2040,39.8438,41.0156,True,False
+System 10%,Mid-cost,2035,72.6562,73.8281,True,True
+System 10%,Mid-cost,2040,62.1094,63.2812,True,False
+System 10%,High-cost,2035,121.875,123.047,True,True
+System 10%,High-cost,2040,105.469,106.641,True,False
+System 15%,Low-cost,2035,33.9844,35.1562,True,True
+System 15%,Low-cost,2040,24.6094,25.7812,True,False
+System 15%,Mid-cost,2035,53.9062,55.0781,True,False
+System 15%,Mid-cost,2040,42.1875,43.3594,True,False
+System 15%,High-cost,2035,93.75,94.9219,True,True
+System 15%,High-cost,2040,77.3438,78.5156,True,False
+System 20%,Low-cost,2035,23.4375,24.6094,True,False
+System 20%,Low-cost,2040,15.2344,16.4062,True,False
+System 20%,Mid-cost,2035,39.8438,41.0156,True,True
+System 20%,Mid-cost,2040,29.2969,30.4688,True,False
+System 20%,High-cost,2035,72.6562,73.8281,True,True
+System 20%,High-cost,2040,56.25,57.4219,True,False

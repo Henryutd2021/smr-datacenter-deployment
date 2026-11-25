@@ -1,0 +1,258 @@
+{
+ "finished": "2026-11-25 13:40:00",
+ "views": "results/rerun_25d_2026-10-22/views",
+ "workers": 16,
+ "steps": {
+  "make_views": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 0.3,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/make_views.log",
+   "tail": [
+    "{\"view\": \"new_fixed4\", \"built\": true, \"status\": \"done\", \"n_runs\": 6, \"expected\": 6, \"n_error\": 0}",
+    "{\"view\": \"diag4\", \"built\": true, \"status\": \"done\", \"n_runs\": 2, \"expected\": 2, \"n_error\": 0}",
+    "{\"view\": \"min_support_long\", \"built\": true, \"status\": \"done\", \"n_runs\": 5, \"expected\": 5, \"n_error\": 0}"
+   ],
+   "superseded": null,
+   "files_relativized": 0
+  },
+  "summarize_main": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 0.2,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/summarize_main.log",
+   "tail": [
+    "  },",
+    "  \"out\": \"results/rerun_25d_2026-10-22/analysis/main_analysis\"",
+    "}"
+   ],
+   "superseded": null,
+   "files_relativized": 15
+  },
+  "verify_batches": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 4.5,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/verify_batches.log",
+   "tail": [
+    " \"resolved_config_differences\": {},",
+    " \"output\": \"results/rerun_25d_2026-10-22/analysis/final_verification.json\"",
+    "}"
+   ],
+   "superseded": null,
+   "files_relativized": 2
+  },
+  "stage4_check": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 0.7,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/stage4_check.log",
+   "tail": [
+    "{\"passed\": true, \"problems\": [], \"stages\": {\"stage4_fixed\": {\"checks\": {\"done\": true, \"identity_unchanged\": true, \"plan_sha\": true, \"n_runs\": true, \"no_errors\": true, \"clean_commit\": true, \"live_code_is_commit\": true, \"expected_runs\": true}, \"git_commit\": \"969370ac54d61a622a66e8393f82c3f0cde01053\", \"status\": \"done\", \"n_runs\": 8, \"n_done\": 8, \"workers\": 8, \"wall_s\": 314.32945585390553}, \"stage4_l3\": {\"checks\": {\"done\": true, \"identity_unchanged\": true, \"plan_sha\": true, \"n_runs\": true, \"no_errors\": true, \"clean_commit\": true, \"live_code_is_commit\": true, \"expected_runs\": true}, \"git_commit\": \"969370ac54d61a622a66e8393f82c3f0cde01053\", \"status\": \"done\", \"n_runs\": 5, \"n_done\": 5, \"workers\": 5, \"wall_s\": 13621.219509224873}}}"
+   ],
+   "superseded": null,
+   "files_relativized": 0
+  },
+  "derive_min_support": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 1.1,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/derive_min_support.log",
+   "tail": [
+    "{\"case\": \"s2040\", \"frontier\": \"frontier_l3-0031\", \"status\": \"derived\", \"upper\": 16.40625, \"derived\": 21.40625, \"precision\": true, \"driver_match\": true, \"support_checked\": true}",
+    "{\"case\": \"low15_s2035\", \"frontier\": \"frontier_l3-0024\", \"status\": \"derived\", \"upper\": 35.15625, \"derived\": 40.15625, \"precision\": false, \"driver_match\": true, \"support_checked\": true}",
+    "{\"case\": \"high20_s2035\", \"frontier\": \"frontier_l3-0034\", \"status\": \"derived\", \"upper\": 75.0, \"derived\": 80.0, \"precision\": false, \"driver_match\": true, \"support_checked\": true}"
+   ],
+   "superseded": null,
+   "files_relativized": 4
+  },
+  "export_l3": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 9.5,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/export_l3.log",
+   "tail": [
+    "{\"output\": \"results/rerun_25d_2026-10-22/analysis/l3_analysis\", \"n_original\": 36, \"overlay\": [\"frontier_l3-0020\", \"frontier_l3-0022\", \"frontier_l3-0024\", \"frontier_l3-0028\", \"frontier_l3-0032\", \"frontier_l3-0034\"], \"counts\": [{\"evidence_view\": \"original_completed_cells\", \"classification\": \"zero\", \"count\": 0, \"n_results\": 36, \"analysis_final\": true}, {\"evidence_view\": \"original_completed_cells\", \"classification\": \"finite_bracket\", \"count\": 26, \"n_results\": 36, \"analysis_final\": true}, {\"evidence_view\": \"original_completed_cells\", \"classification\": \"above_scan_max\", \"count\": 4, \"n_results\": 36, \"analysis_final\": true}, {\"evidence_view\": \"original_completed_cells\", \"classification\": \"unresolved\", \"count\": 6, \"n_results\": 36, \"analysis_final\": true}, {\"evidence_view\": \"effective36_with_independent_evidence\", \"classification\": \"zero\", \"count\": 0, \"n_results\": 36, \"analysis_final\": true}, {\"evidence_view\": \"effective36_with_independent_evidence\", \"classification\": \"finite_bracket\", \"count\": 32, \"n_results\": 36, \"analysis_final\": true}, {\"evidence_view\": \"effective36_with_independent_evidence\", \"classification\": \"above_scan_max\", \"count\": 4, \"n_results\": 36, \"analysis_final\": true}, {\"evidence_view\": \"effective36_with_independent_evidence\", \"classification\": \"unresolved\", \"count\": 0, \"n_results\": 36, \"analysis_final\": true}], \"summaries\": [{\"evidence_view\": \"original_completed_l3_cells\", \"execution_completed\": true, \"original_l3_batch_status\": \"done\", \"n_results\": 36, \"zero_uplift_proven\": 0, \"finite_brackets_proven_within_2_usd_per_mwh\": 26, \"above_150_usd_per_mwh_proven\": 4, \"threshold_precision_unresolved\": 6, \"proven_finite_feasible_upper_endpoints\": 32}, {\"evidence_view\": \"effective36_with_independent_evidence\", \"execution_completed\": true, \"original_l3_batch_status\": \"done\", \"n_results\": 36, \"zero_uplift_proven\": 0, \"finite_brackets_proven_within_2_usd_per_mwh\": 32, \"above_150_usd_per_mwh_proven\": 4, \"threshold_precision_unresolved\": 0, \"proven_finite_feasible_upper_endpoints\": 32}, {\"evidence_view\": \"anchors\", \"execution_completed\": true, \"original_l3_batch_status\": \"done\", \"n_results\": 4, \"zero_uplift_proven\": 0, \"finite_brackets_proven_within_2_usd_per_mwh\": 4, \"above_150_usd_per_mwh_proven\": 0, \"threshold_precision_unresolved\": 0, \"proven_finite_feasible_upper_endpoints\": 4}, {\"evidence_view\": \"floor_absolute_platform\", \"execution_completed\": true, \"original_l3_batch_status\": \"done\", \"n_results\": 3, \"zero_uplift_proven\": 0, \"finite_brackets_proven_within_2_usd_per_mwh\": 3, \"above_150_usd_per_mwh_proven\": 0, \"threshold_precision_unresolved\": 0, \"proven_finite_feasible_upper_endpoints\": 3}, {\"evidence_view\": \"floor_absolute_l3\", \"execution_completed\": true, \"original_l3_batch_status\": \"done\", \"n_results\": 3, \"zero_uplift_proven\": 0, \"finite_brackets_proven_within_2_usd_per_mwh\": 3, \"above_150_usd_per_mwh_proven\": 0, \"threshold_precision_unresolved\": 0, \"proven_finite_feasible_upper_endpoints\": 3}]}"
+   ],
+   "superseded": null,
+   "files_relativized": 2
+  },
+  "diagnostics_complete_plans": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 22.8,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/diagnostics_complete_plans.log",
+   "tail": [
+    "{\"scanned\": 162, \"completed\": 162, \"errors\": [], \"invalid_inputs\": [], \"criterion_disagreements\": [], \"wall_s\": 22.3}"
+   ],
+   "superseded": null,
+   "files_relativized": 167
+  },
+  "diagnostics_fixed": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 10.5,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/diagnostics_fixed.log",
+   "tail": [
+    "{\"scanned\": 24, \"completed\": 24, \"errors\": [], \"invalid_inputs\": [], \"criterion_disagreements\": [], \"wall_s\": 10.0}"
+   ],
+   "superseded": null,
+   "files_relativized": 29
+  },
+  "diagnostics_min_support": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 5.8,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/diagnostics_min_support.log",
+   "tail": [
+    "{\"scanned\": 4, \"completed\": 4, \"errors\": [], \"invalid_inputs\": [], \"criterion_disagreements\": [], \"wall_s\": 5.3}"
+   ],
+   "superseded": null,
+   "files_relativized": 9
+  },
+  "diagnostics_new_cases": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 10.3,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/diagnostics_new_cases.log",
+   "tail": [
+    "{\"scanned\": 22, \"completed\": 22, \"errors\": [], \"invalid_inputs\": [], \"criterion_disagreements\": [], \"wall_s\": 9.8}"
+   ],
+   "superseded": null,
+   "files_relativized": 27
+  },
+  "diagnostics_stage4": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 5.9,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/diagnostics_stage4.log",
+   "tail": [
+    "{\"scanned\": 6, \"completed\": 6, \"errors\": [], \"invalid_inputs\": [], \"criterion_disagreements\": [], \"wall_s\": 5.4}"
+   ],
+   "superseded": null,
+   "files_relativized": 11
+  },
+  "diagnostics_stage4_l3": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 5.8,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/diagnostics_stage4_l3.log",
+   "tail": [
+    "{\"scanned\": 5, \"completed\": 5, \"errors\": [], \"invalid_inputs\": [], \"criterion_disagreements\": [], \"wall_s\": 5.4}"
+   ],
+   "superseded": null,
+   "files_relativized": 10
+  },
+  "analyze_strata": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 2.9,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/analyze_strata.log",
+   "tail": [
+    "    fixed_manufacturing             repo           fuel_half      24                18          2.579988                   2047      fixed_manufacturing/fixed_b2_delta150-0003                 2039.0                2078.0                 1669.840",
+    "    fixed_manufacturing           larsen                base      24                18          1.384390                   2047      fixed_manufacturing/fixed_b2_delta150-0003                 2045.0                2070.0                  833.600",
+    "    fixed_manufacturing           larsen           fuel_half      24                18          2.768780                   2047      fixed_manufacturing/fixed_b2_delta150-0003                 2039.0                2079.0                 2083.600"
+   ],
+   "superseded": null,
+   "files_relativized": 2
+  },
+  "analyze_fixed_manufacturing": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 1.3,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/analyze_fixed_manufacturing.log",
+   "tail": [
+    "        fixed_b2_delta150-0004 time_limit   2.732004e+11 2.740358e+11            103.950              True                    True",
+    "        fixed_b2_delta150-0005 time_limit   3.110115e+11 3.119914e+11            103.950              True                    True",
+    "Wrote results/rerun_25d_2026-10-22/analysis/fixed_manufacturing"
+   ],
+   "superseded": null,
+   "files_relativized": 5
+  },
+  "plot_fixed_manufacturing": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 1.4,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/plot_fixed_manufacturing.log",
+   "tail": [
+    "Saved two PNG figures under results/rerun_25d_2026-10-22/analysis/fixed_manufacturing"
+   ],
+   "superseded": null,
+   "files_relativized": 1
+  },
+  "finalize_fixed_manufacturing": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 0.1,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/finalize_fixed_manufacturing.log",
+   "tail": [
+    "    \"results/rerun_25d_2026-10-22/derived_prices.json\"",
+    "  ]",
+    "}"
+   ],
+   "superseded": null,
+   "files_relativized": 2
+  },
+  "analyze_collected": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 0.7,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/analyze_collected.log",
+   "tail": [
+    "  \"no_solver_called\": true,",
+    "  \"script_sha256\": \"b8f05f2d4838b8136d6b407650a951dc52238e02d72fddf971c31d0053511cb6\"",
+    "}"
+   ],
+   "superseded": null,
+   "files_relativized": 2
+  },
+  "summarize_support": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 0.3,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/summarize_support.log",
+   "tail": [
+    "{\"created_utc\": \"2026-11-25T19:39:43.363614+00:00\", \"support_cases\": 4, \"support_cases_expected\": 4, \"missing_support_cases\": [], \"support_cases_failing_joint_criterion\": [], \"full_plans\": 166, \"complete_plans\": 162, \"support_plans\": 4, \"positive_plans\": 74, \"joint_criterion_passed\": 39, \"maximum_saved_plan_funding_need_usd\": 418735661717.8777, \"maximum_funding_need_year\": 2046, \"maximum_funding_source\": \"results/rerun_25d_2026-10-22/stage2_fixed/fixed_b1_delta150-0003\", \"maximum_funding_plan_status\": \"time_limit\", \"base\": \"results/rerun_25d_2026-10-22/views\", \"diagnostics\": \"results/rerun_25d_2026-10-22/analysis\", \"derivations\": \"results/rerun_25d_2026-10-22/views/min_support_derivation\", \"script_sha256\": \"29b2a478658c70a9783ab505861252ab34ae1a0aac5d3df357f854cbc86c102b\"}"
+   ],
+   "superseded": null,
+   "files_relativized": 2
+  },
+  "learning": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 14.1,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/learning.log",
+   "tail": [
+    "              L5_system_15pct             True       198.8            127.2            111.6             106.5                105.4                101.3                      2125.5                         77.6           117.8           233.3",
+    "        S_onsite_module_clock             True       198.8            182.5            177.0             174.8                174.4                172.4                      5844.2                        130.6           117.8           233.3",
+    "         S_no_onsite_transfer             True       198.8            187.3            183.6             182.1                181.8                180.5                      7864.9                        159.4           117.8           233.3"
+   ],
+   "superseded": null,
+   "files_relativized": 0
+  },
+  "new_cases": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 0.1,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/new_cases.log",
+   "tail": [
+    "40 runs, 20 pairs, 13 curve points, 2 L3 pairs -> results/rerun_25d_2026-10-22/analysis/new_cases"
+   ],
+   "superseded": null,
+   "files_relativized": 3
+  },
+  "build_evidence": {
+   "result": "ok",
+   "exit": 0,
+   "wall_s": 3.1,
+   "log": "results/rerun_25d_2026-10-22/analysis/logs/build_evidence.log",
+   "tail": [
+    "  \"snapshot_identity\": \"074d01873fbfa6e5bfdf9ccf48dfca47dda048f7c9576535c4b0b675a621d9be\"",
+    "}",
+    "data.json bytes 8327454"
+   ],
+   "superseded": null,
+   "files_relativized": 0
+  }
+ }
+}

@@ -1,0 +1,40 @@
+group,change,additional_revenue,plants,ordered_gw,last_plant_cost_usd_per_kw,curve,time_limited
+Reference,Reference,105.5,13,6.006,9683.46,reference,False
+Reference,Reference,150,187,86.394,9028.45,reference,True
+Demand and land,Half of unannounced load,105.5,13,6.006,9683.46,reference,False
+Demand and land,Half of unannounced load,150,230,106.26,8983.6,reference,True
+Demand and land,All unannounced load,105.5,13,6.006,9683.46,reference,False
+Demand and land,All unannounced load,150,286,132.132,8937.18,reference,True
+Demand and land,Renewal always open,105.5,15,6.93,9644.01,reference,False
+Demand and land,Renewal always open,150,204,94.248,9009.5,reference,True
+Demand and land,Purchase windows 2 years longer,105.5,14,6.468,9662.95,reference,False
+Demand and land,Purchase windows 2 years longer,150,199,91.938,9014.89,reference,True
+Demand and land,Plant positions x100,105.5,13,6.006,9683.46,reference,False
+Demand and land,Plant positions x100,150,187,86.394,9028.45,reference,True
+Demand and land,Plant positions halved,105.5,13,6.006,9683.46,reference,False
+Demand and land,Plant positions halved,150,186,85.932,9029.62,reference,True
+Timing and supply,Strict siting screen,105.5,7,3.234,9861.74,reference,False
+Timing and supply,Strict siting screen,150,185,85.47,9030.8,reference,True
+Timing and supply,Sites ready 3 years later,105.5,3,1.386,10133.3,reference,False
+Timing and supply,Sites ready 3 years later,150,187,86.394,9028.45,reference,True
+Timing and supply,Faster manufacturing ramp,105.5,17,7.854,9609.99,reference,False
+Timing and supply,Faster manufacturing ramp,150,188,86.856,9027.28,reference,True
+Learning,Faster learning,105.5,80,36.96,7985.66,faster,True
+Learning,Faster learning,150,193,89.166,7704.39,faster,True
+Learning,Broader learning coverage,105.5,39,18.018,8741.52,broader,False
+Learning,Broader learning coverage,150,192,88.704,8140.4,broader,True
+Policy,No support,105.5,0,0,,reference,False
+Policy,No support,150,187,86.394,9028.45,reference,True
+Policy,Extended ITC,105.5,136,62.832,9098.97,reference,False
+Policy,Extended ITC,150,193,89.166,9021.56,reference,True
+Policy,Carbon price instead of ITC,105.5,170,78.54,9049.36,reference,True
+Policy,Carbon price instead of ITC,150,197,91.014,9017.09,reference,True
+Policy,ITC plus carbon price,105.5,170,78.54,9049.36,reference,True
+Policy,ITC plus carbon price,150,198,91.476,9015.99,reference,True
+Revenue ladder,Additional revenue 85.5,85.5,6,2.772,9908.37,reference,False
+Revenue ladder,Additional revenue 95.5,95.5,9,4.158,9787.75,reference,False
+Revenue ladder,Additional revenue 105.5,105.5,13,6.006,9683.46,reference,False
+Revenue ladder,Additional revenue 115.5,115.5,39,18.018,9394.51,reference,False
+Revenue ladder,Additional revenue 125.5,125.5,83,38.346,9212.06,reference,False
+Revenue ladder,Additional revenue 135.5,135.5,142,65.604,9089.3,reference,False
+Revenue ladder,Additional revenue 150,150,187,86.394,9028.45,reference,True

@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-09-16T22:36:48.519629+00:00",
+  "publication_cutoff": "2026-09-16",
+  "source_id": "EPRI2026Dashboard",
+  "publisher": "Electric Power Research Institute",
+  "title": "Powering Intelligence 2026: State-Level Data Center Power Data",
+  "publication_date": "2026-02",
+  "publication_date_precision": "month",
+  "dashboard_source_updated_at": "2026-02-24T18:12:51Z",
+  "dashboard_updated_at_basis": "git.updatedTime=1771956771000 in pinned dashboard metadata asset",
+  "source_url": "https://powering-intelligence.epri.com/dashboard/",
+  "scope_url": "https://powering-intelligence.epri.com/nominal-capacity.html",
+  "scope_evidence_snapshot": "snapshots/epri_app_20260916.js",
+  "scope": "facility_total_including_cryptocurrency",
+  "equipment": "hyperscale, co-location, enterprise, cryptocurrency mining; annual facility electricity",
+  "geography": "50 US states; US aggregate provided separately; DC and territories not separately reported",
+  "unit": {
+    "annual_twh": "TWh/year",
+    "nominal_GW": "GW nominal IT capacity",
+    "peak_GW": "GW noncoincident peak load"
+  },
+  "cryptocurrency_included": true,
+  "cryptocurrency_component_available": false,
+  "eligible_for_crypto_excluded_allocation": false,
+  "state_weights_status": "withheld_scope_mismatch_no_crypto_split",
+  "api_status": "No separate data API needed; dashboard embeds original array and generates CSV/JSON/XLSX downloads client-side",
+  "extraction": {
+    "method": "json5.loads of As array literal; no JavaScript execution; preserve published rounded values",
+    "start_marker": "As=[{scenario:",
+    "end_marker": "],La=As",
+    "rounding_decimals": 3,
+    "record_count": 1275,
+    "record_key": [
+      "scenario",
+      "state",
+      "year"
+    ],
+    "source_scenarios": [
+      "hist",
+      "low",
+      "medium",
+      "high"
+    ],
+    "evidence_kind": "hist and 2024 scenario values are modeled historical estimates; later years conditional predictions, not observations or confidence bounds"
+  },
+  "normalization": {
+    "state_forecast_year": 2030,
+    "state_rows": 150,
+    "state_keys": [
+      "state",
+      "year",
+      "source_case"
+    ],
+    "US_aggregate_in_state_file": false,
+    "duplicate_count": 0,
+    "negative_count": 0,
+    "missing_value_count": 0,
+    "zero_values": "Retained exactly; source zero is not imputed missing demand",
+    "reconciliation_2030": [
+      {
+        "source_case": "low",
+        "year": 2030,
+        "state_count": 50,
+        "state_sum_twh": 383.683,
+        "source_us_total_twh": 383.684,
+        "states_minus_us_twh": -0.001
+      },
+      {
+        "source_case": "medium",
+        "year": 2030,
+        "state_count": 50,
+        "state_sum_twh": 596.349,
+        "source_us_total_twh": 596.35,
+        "states_minus_us_twh": -0.001
+      },
+      {
+        "source_case": "high",
+        "year": 2030,
+        "state_count": 50,
+        "state_sum_twh": 793.699,
+        "source_us_total_twh": 793.701,
+        "states_minus_us_twh": -0.002
+      }
+    ],
+    "largest_annual_sum_discrepancy_twh": 0.006,
+    "reconciliation_tolerance_twh": 0.0255,
+    "tolerance_basis": "51 published values independently rounded to 0.001 TWh; maximum half-unit rounding accumulation"
+  },
+  "snapshots": {
+    "epri_app_20260916.js": {
+      "path": "data/inputs/datacenter_forecasts/snapshots/epri_app_20260916.js",
+      "url": "https://powering-intelligence.epri.com/assets/app-A720ndqo.js",
+      "sha256": "4ac0f730dc31cb01dddc1408394972afd9a6124bebdab4f6bd94d01960cc0ced",
+      "retrieved_at": "2026-09-16T22:34:58.761336+00:00"
+    },
+    "epri_dashboard_20260916.html": {
+      "path": "data/inputs/datacenter_forecasts/snapshots/epri_dashboard_20260916.html",
+      "url": "https://powering-intelligence.epri.com/dashboard/",
+      "sha256": "6c6401d52bdfc9458d39b32695077dfd1aa0cb51f3ea74ea79221c036e167494",
+      "retrieved_at": "2026-09-16T22:35:18.042721+00:00"
+    },
+    "epri_dashboard_20260916.js": {
+      "path": "data/inputs/datacenter_forecasts/snapshots/epri_dashboard_20260916.js",
+      "url": "https://powering-intelligence.epri.com/assets/index.html-BnOKIAPk.js",
+      "sha256": "716ba116e3f928abfa711e7cc655f8d009c3bea7f8d72e33d2c10adf84733fab",
+      "retrieved_at": "2026-09-16T22:35:25.080863+00:00"
+    },
+    "epri_dashboard_metadata_20260916.js": {
+      "path": "data/inputs/datacenter_forecasts/snapshots/epri_dashboard_metadata_20260916.js",
+      "url": "https://powering-intelligence.epri.com/assets/index.html-BJMI_gnF.js",
+      "sha256": "76779f75413deb2abd76967c4430c4a9d1cc82cc1f0527896a4d207cc236de04",
+      "retrieved_at": "2026-09-16T22:35:25.281867+00:00"
+    }
+  },
+  "outputs": {
+    "epri_dashboard_values_including_crypto.csv": {
+      "path": "data/inputs/datacenter_forecasts/epri_dashboard_values_including_crypto.csv",
+      "sha256": "b8a2b6277ddca9617fb67f6cc53c8217a85b301504c779064457c7d9f40e9800",
+      "row_count": 1275
+    },
+    "epri_state_forecasts_including_crypto.csv": {
+      "path": "data/inputs/datacenter_forecasts/epri_state_forecasts_including_crypto.csv",
+      "sha256": "e2fc829deabf1228d9ca2e8c470dfe3816d9952b64e537dee3408b60892e088f",
+      "row_count": 150
+    }
+  },
+  "integration_warning": "Do not use these state levels or normalized shares as crypto-excluded LBNL facility allocation. No state_weights.csv is produced. FAQ EPRI national alternatives also include crypto; the national loader now rejects them by default. Explicit allow_scope_mismatch_sensitivity=true preserves raw values but marks the resulting paths not_comparable and model_ready=false. No verified crypto subtraction is supplied."
+}

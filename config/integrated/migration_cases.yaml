@@ -1,0 +1,9 @@
+# Load-migration cases (experiment H). Only new (under construction / planned) flexible load may
+# migrate; operating critical load never does. Migration is a scenario, never a hidden central assumption.
+default_case: M0
+cases:
+  M0: {label: no migration,                                 flexible_share: 0.0, applies_to: []}
+  M1: {label: 10 % of flexible new load may migrate,        flexible_share: 0.1, applies_to: [new_load, training_like]}
+  M2: {label: 20 % of flexible new load may migrate,        flexible_share: 0.2, applies_to: [new_load, training_like]}
+  M3: {label: AI-training high-flex case, up to 40 %,       flexible_share: 0.4, applies_to: [training_like]}
+allowed_pairs: same_iso      # same_iso | same_region | any

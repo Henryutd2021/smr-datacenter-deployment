@@ -1,0 +1,9 @@
+evidence_view,classification,count,n_results,analysis_final
+original_completed_cells,zero,0,36,True
+original_completed_cells,finite_bracket,26,36,True
+original_completed_cells,above_scan_max,4,36,True
+original_completed_cells,unresolved,6,36,True
+effective36_with_independent_evidence,zero,0,36,True
+effective36_with_independent_evidence,finite_bracket,32,36,True
+effective36_with_independent_evidence,above_scan_max,4,36,True
+effective36_with_independent_evidence,unresolved,0,36,True

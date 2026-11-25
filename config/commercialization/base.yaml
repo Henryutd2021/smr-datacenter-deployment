@@ -1,0 +1,108 @@
+# SMR commercialization model. Money: 2024 real USD unless a key states its dollar year.
+lens: platform                          # market | platform | public_min_support
+inputs:
+  processed_dir: data/processed/integrated_grouped_2026-09-25d   # frozen runtime inputs of the 2026-09-25d input build
+  frozen_manifest: config/commercialization/frozen_inputs_2026-09-25d.yaml   # SHA-256 of the frozen runtime inputs; a variant input build needs its own manifest or null
+  integrated_base: config/integrated/base.yaml                    # price_index is read from here
+  policy_cases: config/integrated/policy_cases.yaml
+  integrated_config: config/integrated/national_demand.yaml # site selection reuses integrated.runner.select_sites
+horizon:
+  base_year: 2030                       # present values are discounted to the start of this year
+  first_order_year: 2030
+  last_order_year: 2060
+  last_demand_year: 2070                # demand and prices are held flat after this year
+plant:
+  design: ipwr77
+  module_mwe: 77.0
+  modules_per_plant: 6                  # one deployment = one six-module plant (NuScale US460 class)
+  availability: 0.93
+  construction_years: 5
+  construction_delay_years: 0
+  economic_life_years: 30
+  min_fill: 0.2                         # each built plant row sells (delivered + merchant) at least this share of its output
+cost:
+  tier: mid
+  tier_multipliers: {very_low: 0.6, low: 0.75, mid: 1.0, high: 1.5}   # multipliers on every component first-unit cost; O&M and fuel unchanged
+  learning:
+    form: component                     # component | two_bucket | system_lr
+    case: base                          # component form: none | low | base | high (workbook tiers)
+    factory_lr_multiplier: 1.0
+    onsite_lr_multiplier: 1.0
+    onsite_clock: plant                 # plant (default: onsite rates come from whole-reactor projects) | module (optimistic)
+    onsite_transfer: 1.0                # phi: share of onsite experience shared fleet-wide (1 = national fleet learning, 0 = none)
+    onsite_index_cap: null              # optional cap on the onsite experience index (e.g. 4): an upper bound on per-site learning, since every later plant keeps the capped plant's onsite cost; phi 0 is the conservative bound
+    contingency_follows_learning: false # contingency accounts 19/29/49/59 as a share of the learned base cost (EMWG rule)
+    indirect_learning_rate: 0.0         # per-doubling rate of indirect accounts 31/32/35/36 on the onsite clock (EMWG field indirects 0.03)
+    noak_premium_learning_rate: 0.0     # rate at which the FOAK premium of constant accounts learns away on the module clock (INL SMR 0.095, a per-unit rate)
+    two_bucket: {factory_lr: 0.16, onsite_lr: 0.05}
+    system_lr: {learning_rate: 0.10, floor_share: 0.20, clock: module}   # analyst floor: 20% of FOAK, 2,125 USD/kWe 2024 at mid cost; not Breakthrough's absolute 1,800 USD/kWe 2020 floor
+    background_multiplier: 0.0          # b: same-design non-data-center modules per data-center-anchored module (experience only)
+    component_rates: {}                # exact component name -> per-doubling rate; factory/site channels only, fixed FOAK
+    breakpoints: {max_relative_error: 1.0e-4, max_increment_error: 0.005}   # bounds on G and on per-plant increments (up to the manufacturing reach); numerical tuning, not a sensitivity
+finance:
+  wacc: 0.07
+  contract_years: 20
+  tail_price_factor: 0.8                # tail and merchant price = factor x (wholesale x trend + policy uplift of the clean-substitute-capped reference)
+  max_merchant_share: 0.2               # uncontracted MW <= share x plant sales: residual energy sales of a data-center anchored plant; OAT 0 / 0.5
+  spend_profile: level
+  standby_usd_per_kw_yr: 50.0           # single-module outage reserve per contracted kW, charged at contracted_MW / modules_per_plant
+  standby_dollar_year: 2022             # dollar year of standby_usd_per_kw_yr (deflated to 2024 USD)
+demand:
+  unannounced_share: 0.0                # share of the unannounced residual that may contract (0 = identified projects only)
+  existing_turnover_per_year: 0.0       # share of the 2026 stock that recontracts each year from the start year (no lock, no latest delivery: an optimistic upper bound)
+  existing_turnover_start_year: 2030
+  unknown_ba: assign_candidates         # non-ISO loads without a BA: assign_candidates (the input build's candidate BAs, then state majority) | exclude
+  reference_price_basis: wholesale_plus_adders   # DC avoided supply cost: wholesale_plus_adders (LMP + capacity + delivery adder, all regions) | as_built (the input build's prices: EIA-861 retail in non-ISO) | retail (EIA-861 industrial everywhere)
+  noniso_capacity_value_usd_per_mwh: 6.3   # avoided capacity value in non-ISO regions (the input build gives them 0): the input build's ISO new-load-weighted capacity adder, almost all PJM; kept as a documented value, capacity_value_mode uniform is its sensitivity
+  capacity_value_mode: as_built         # as_built (the input build's ISO capacity adders: PJM 13.8, ISONE 4.1, MISO/NYISO/CAISO/ERCOT/SPP 0) | uniform (every region gets noniso_capacity_value on the wholesale basis; under reference_price_basis as_built only ISO rows follow it, non-ISO rows keep the input build's retail price; not with retail)
+  reference_delivery_adder_usd_per_mwh: 8.0   # grid delivery cost inside the reference price where the input build has none (non-ISO); fixed, unlike the SMR's own adder
+  eligibility: model_eligible           # demand gates of the input build: all | model_eligible (drops accounting-only pools) | evidence_allowed | smr_candidate
+  price_bin_usd_per_mwh: 10.0
+  arrival_first_year: 2027
+  colocation_share_multiplier: 1.0      # in [0, 1]: scales each private-wire pool's load down (it cannot exceed the pool's own load)
+  min_segment_mw: 0.5
+  clean_buyer_tiers: [H, H-AI]
+wtp:
+  clean_value_usd_per_mwh: {clean_buyer: 15.0, other: 0.0}   # base 15 for clean buyers; grids 0 / 15 / 30 / 50
+  speed_value_usd_per_mwh: 0.0          # green-window value of early power (sensitivity 50)
+  uplift_usd_per_mwh: 0.0               # uniform extra willingness to pay on every contract (frontier search; not capped by the substitute)
+  grid_emission_t_per_mwh: 0.35
+  cfe: {enabled: true, premium_usd_per_mwh: 25.0, emission_t_per_mwh: 0.05, available_year: 2034}   # available_year does not bind while the first delivery is 2035
+  # lock_years L_b: key assumption, uncalibrated (OAT 5 / 10 / 20 / 99 = permanent). recontract: cyclic (re-tender points
+  # R_1 = a + g + L_b, R_(k+1) = R_k + g + L_b; a recontract row only for R_k <= d <= R_k + g) | open (every d >= a + g + L_b:
+  # an optimistic sensitivity, OAT). Existing-load turnover keeps its own rule (demand.existing_turnover_per_year)
+  # extend_years x: every window stays open x years longer, its opening year and the re-tender cycle unchanged (green
+  # a - e <= d <= a + g + x, cyclic R_k <= d <= R_k + g + x; x < L_b); a sensitivity on the length of procurement windows
+  window: {early_years: 1, wait_years: 1, lock_years: 15, recontract: cyclic, extend_years: 0}
+delivery:
+  # noniso_pooling: ba (one grid region per non-ISO balancing authority) | macro (one per non-ISO area, NONISO_W / NONISO_SE);
+  # lead_tier: tier whose regional median input-build interconnection lead sets the grid lead (national tier median if the region
+  # has none); calibration, not a sensitivity
+  grid: {adder_usd_per_mwh: 8.0, upgrade_usd_per_kw: 300.0, haircut: 1.0, lead_tier: T2, noniso_pooling: ba}
+  # colo pooling: t1_components (private-wire neighbourhoods of T1 sites and clusters) | region (one regional pool, sensitivity);
+  # bypass_value_usd_per_mwh: extra value of behind-the-meter supply in contract years (avoided wires charges net of standby;
+  # only with reference_price_basis wholesale_plus_adders; the OAT level 20 is an analyst assumption)
+  colo: {adder_usd_per_mwh: 2.0, upgrade_usd_per_kw: 150.0, haircut: 1.0, pooling: t1_components, bypass_value_usd_per_mwh: 0.0}
+  fallback_lead_years: 4.0              # grid lead when the tier has no input-build edge anywhere (calibration, not a sensitivity)
+siting:
+  scenario: S2_screen_strict
+  earliest_order_year_shift: 0
+  slot_multiplier: 1.0                  # scales every cumulative plant-slot cap (region and private-wire pool); sites and opening years unchanged
+manufacturing:
+  modules_per_year_first: 12
+  growth: 0.20
+  national_cap_mwe_per_yr: {2030: 1500, 2035: 3000, 2040: 6000, 2050: 12000}
+market:
+  entry_rule: sequential                # lens market: sequential (each plant pays its own incremental learning cost) | batch (cohort average, sensitivity)
+policy:
+  case: P0_48e
+public_support:
+  sunset_year: 2035                     # lens public_min_support: flexible support only for orders up to this year
+criterion:
+  line_modules_per_year: 12
+  consecutive_years: 5
+solver:
+  threads: 1
+  mip_gap: 1.0e-3                       # platform and L3 solves; market year solves cap their own gap at 1e-6
+  time_limit_s: 900                     # per solve (and per stage of a two-stage solve)
+  l3_workers: 1                         # processes for the window starts of one decomposed L3 solve

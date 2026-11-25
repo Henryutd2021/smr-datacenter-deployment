@@ -1,0 +1,36 @@
+{
+ "status": "done",
+ "experiments": [
+  "l3_min_support_long",
+  "new_d_l3_ten_year_long"
+ ],
+ "n_runs": 5,
+ "n_resumed": 0,
+ "workers_requested": 5,
+ "workers": 5,
+ "solves_per_worker": 6,
+ "threads_per_worker": 1,
+ "physical_cores": 64,
+ "memory_gb_per_worker": 12.0,
+ "scenarios_path": "results/rerun_25d_2026-10-22/scenarios_stage4.yaml",
+ "scenarios_sha256": "37e81754e69bb112b67817bb9f3f268317426360ee5bcba218fc116b08575539",
+ "plan_sha256": "b11e085ba4c4a9cc491fdcd8d48f5c034d1768003f839c410f85396dfd31552b",
+ "git_commit": "969370ac54d61a622a66e8393f82c3f0cde01053",
+ "git_dirty": false,
+ "git_dirty_paths": [],
+ "execution_identity_sha256": "d6fc76ecdff646616ce75f9105e32cdad4c95b7b03a3e008e2e001abf690e736",
+ "resumed_from": null,
+ "wall_s": 13621.219509224873,
+ "n_done": 5,
+ "execution_identity_end_sha256": "d6fc76ecdff646616ce75f9105e32cdad4c95b7b03a3e008e2e001abf690e736",
+ "execution_identity_unchanged": true,
+ "n_error": 0,
+ "n_worker_died": 0,
+ "worker_died": [],
+ "git_commit_end": "969370ac54d61a622a66e8393f82c3f0cde01053",
+ "n_distinct_models": {
+  "l3_min_support_long": 4,
+  "new_d_l3_ten_year_long": 1
+ },
+ "duplicate_models": {}
+}

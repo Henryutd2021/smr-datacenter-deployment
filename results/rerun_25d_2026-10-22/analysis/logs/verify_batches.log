@@ -1,0 +1,37 @@
+{
+ "passed": true,
+ "n_problems": 0,
+ "problems": [],
+ "official_cases": 336,
+ "supplemental_cases": 30,
+ "completed_optimization_cases": 366,
+ "n_errors": 0,
+ "batch_counts": {
+  "main": 292,
+  "anchors": 4,
+  "l3_frontiers": 36,
+  "min_support_low20_s2035": 1,
+  "min_support_s2040": 1,
+  "min_support_low15_s2035": 1,
+  "min_support_high20_s2035": 1,
+  "fixed_manufacturing": 24,
+  "floor_sensitivity": 6,
+  "new_fixed": 20,
+  "new_l3": 2
+ },
+ "new_cases": {
+  "expected": 22,
+  "present": 22,
+  "finished": 22,
+  "n_error": 0
+ },
+ "l3_classification_counts": {
+  "finite_bracket": 26,
+  "above_scan_max": 4,
+  "unresolved": 6
+ },
+ "n_l3_unresolved": 9,
+ "live_repo_matches_batch_code": true,
+ "resolved_config_differences": {},
+ "output": "results/rerun_25d_2026-10-22/analysis/final_verification.json"
+}

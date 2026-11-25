@@ -1,0 +1,530 @@
+region,buyer,arrival_year,candidate_load_mw,price_bin_usd_per_mwh
+CAISO,Clean-energy buyer,2028,16.5665,51.0209
+CAISO,Clean-energy buyer,2029,33.1329,51.0209
+CAISO,Clean-energy buyer,2030,33.1329,51.0209
+CAISO,Clean-energy buyer,2031,16.5665,51.0209
+CAISO,Clean-energy buyer,2032,4.57844,51.0209
+CAISO,Clean-energy buyer,2033,9.15687,51.0209
+CAISO,Clean-energy buyer,2034,9.15687,51.0209
+CAISO,Clean-energy buyer,2035,4.57844,51.0209
+CAISO,other,2028,7.29551,43.3176
+CAISO,other,2029,14.591,43.3176
+CAISO,other,2030,14.591,43.3176
+CAISO,other,2031,7.29551,43.3176
+CAISO,other,2032,5.73398,42.1873
+CAISO,other,2033,11.468,42.1873
+CAISO,other,2034,11.468,42.1873
+CAISO,other,2035,5.73398,42.1873
+CAISO,other,2028,10.1982,51.0209
+CAISO,other,2029,20.3963,51.0209
+CAISO,other,2030,20.3963,51.0209
+CAISO,other,2031,10.1982,51.0209
+CAISO,other,2032,47.7448,51.0209
+CAISO,other,2033,95.4895,51.0209
+CAISO,other,2034,95.4895,51.0209
+CAISO,other,2035,47.7448,51.0209
+ERCOT,Clean-energy buyer,2027,52.3921,37.3071
+ERCOT,Clean-energy buyer,2028,212.13,37.3023
+ERCOT,Clean-energy buyer,2029,350.122,37.273
+ERCOT,Clean-energy buyer,2030,328.378,37.2407
+ERCOT,Clean-energy buyer,2031,168.64,37.1837
+ERCOT,Clean-energy buyer,2032,82.0094,36.4323
+ERCOT,Clean-energy buyer,2033,102.724,36.103
+ERCOT,Clean-energy buyer,2034,102.724,36.103
+ERCOT,Clean-energy buyer,2035,145.617,37.1025
+ERCOT,Clean-energy buyer,2036,263.979,37.8868
+ERCOT,Clean-energy buyer,2037,339.448,38.02
+ERCOT,Clean-energy buyer,2038,338.63,37.8925
+ERCOT,Clean-energy buyer,2039,262.344,37.5569
+ERCOT,Clean-energy buyer,2040,186.875,37.1818
+ERCOT,Clean-energy buyer,2041,93.4375,37.1818
+ERCOT,Clean-energy buyer,2027,129.103,45.1488
+ERCOT,Clean-energy buyer,2028,411.539,45.1488
+ERCOT,Clean-energy buyer,2029,577.953,45.1488
+ERCOT,Clean-energy buyer,2030,461.931,45.1488
+ERCOT,Clean-energy buyer,2031,179.495,45.1488
+ERCOT,Clean-energy buyer,2032,23.1437,45.1488
+ERCOT,Clean-energy buyer,2033,20.125,45.1488
+ERCOT,Clean-energy buyer,2034,20.125,45.1488
+ERCOT,Clean-energy buyer,2035,60.375,45.1488
+ERCOT,Clean-energy buyer,2036,100.625,45.1488
+ERCOT,Clean-energy buyer,2037,100.625,45.1488
+ERCOT,Clean-energy buyer,2038,50.3125,45.1488
+ERCOT,other,2027,194.135,36.4074
+ERCOT,other,2028,756.202,36.5301
+ERCOT,other,2029,1144.86,36.5821
+ERCOT,other,2030,971.447,36.6281
+ERCOT,other,2031,409.38,36.7044
+ERCOT,other,2032,299.662,36.7894
+ERCOT,other,2033,557.876,36.7663
+ERCOT,other,2034,557.876,36.7663
+ERCOT,other,2035,558.801,36.8085
+ERCOT,other,2036,559.726,36.8506
+ERCOT,other,2037,559.726,36.8506
+ERCOT,other,2038,365.536,37.2338
+ERCOT,other,2039,171.346,38.4856
+ERCOT,other,2040,171.346,38.4856
+ERCOT,other,2041,85.6731,38.4856
+ERCOT,other,2032,8.68982,45.1488
+ERCOT,other,2033,17.3796,45.1488
+ERCOT,other,2034,17.3796,45.1488
+ERCOT,other,2035,8.68982,45.1488
+ISO-NE,other,2028,0.51975,52.4508
+ISO-NE,other,2029,1.0395,52.4508
+ISO-NE,other,2030,1.0395,52.4508
+ISO-NE,other,2031,0.51975,52.4508
+ISO-NE,other,2032,33.0222,53.0692
+ISO-NE,other,2033,66.0444,53.0692
+ISO-NE,other,2034,66.0444,53.0692
+ISO-NE,other,2035,33.0222,53.0692
+ISO-NE,other,2038,0.8085,53.6353
+ISO-NE,other,2039,1.617,53.6353
+ISO-NE,other,2040,1.617,53.6353
+ISO-NE,other,2041,0.8085,53.6353
+MISO,Clean-energy buyer,2027,213.235,34.9629
+MISO,Clean-energy buyer,2028,1243.91,35.7175
+MISO,Clean-energy buyer,2029,2258.04,35.9595
+MISO,Clean-energy buyer,2030,2241.5,36.1333
+MISO,Clean-energy buyer,2031,1210.83,36.3545
+MISO,Clean-energy buyer,2032,547.31,36.6846
+MISO,Clean-energy buyer,2033,701.226,36.5861
+MISO,Clean-energy buyer,2034,701.226,36.5861
+MISO,Clean-energy buyer,2035,463.264,36.2752
+MISO,Clean-energy buyer,2036,225.301,35.3077
+MISO,Clean-energy buyer,2037,225.301,35.3077
+MISO,Clean-energy buyer,2038,112.651,35.3077
+MISO,other,2027,61.8169,33.669
+MISO,other,2028,267.219,35.3079
+MISO,other,2029,416.972,35.8539
+MISO,other,2030,361.324,36.2878
+MISO,other,2031,155.922,36.9289
+MISO,other,2032,241.211,36.9781
+MISO,other,2033,470.085,36.9153
+MISO,other,2034,470.085,36.9153
+MISO,other,2035,549.821,36.8514
+MISO,other,2036,630.39,36.8016
+MISO,other,2037,631.223,36.7997
+MISO,other,2038,316.445,36.7957
+MISO,other,2039,0.833333,35.3077
+Non-ISO Southeast,other,2032,12.5125,35.62
+Non-ISO Southeast,other,2033,25.025,35.62
+Non-ISO Southeast,other,2034,25.025,35.62
+Non-ISO Southeast,other,2035,12.5125,35.62
+Non-ISO Southeast,Clean-energy buyer,2028,21.257,48.3758
+Non-ISO Southeast,Clean-energy buyer,2029,54.6609,48.3758
+Non-ISO Southeast,Clean-energy buyer,2030,66.8078,48.3758
+Non-ISO Southeast,Clean-energy buyer,2031,45.5508,48.3758
+Non-ISO Southeast,Clean-energy buyer,2032,39.4773,48.3758
+Non-ISO Southeast,Clean-energy buyer,2033,54.6609,48.3758
+Non-ISO Southeast,Clean-energy buyer,2034,54.6609,48.3758
+Non-ISO Southeast,Clean-energy buyer,2035,27.3305,48.3758
+Non-ISO Southeast,other,2029,14.4375,48.3758
+Non-ISO Southeast,other,2030,28.875,48.3758
+Non-ISO Southeast,other,2031,28.875,48.3758
+Non-ISO Southeast,other,2032,20.5012,48.3758
+Non-ISO Southeast,other,2033,12.1275,48.3758
+Non-ISO Southeast,other,2034,12.1275,48.3758
+Non-ISO Southeast,other,2035,6.06375,48.3758
+Non-ISO Southeast,Clean-energy buyer,2027,7.65253,48.3758
+Non-ISO Southeast,Clean-energy buyer,2028,35.8239,48.3758
+Non-ISO Southeast,Clean-energy buyer,2029,66.9947,48.3758
+Non-ISO Southeast,Clean-energy buyer,2030,69.994,48.3758
+Non-ISO Southeast,Clean-energy buyer,2031,41.8226,48.3758
+Non-ISO Southeast,Clean-energy buyer,2032,10.6519,48.3758
+Non-ISO Southeast,other,2027,11.5659,48.3758
+Non-ISO Southeast,other,2028,88.1107,48.3758
+Non-ISO Southeast,other,2029,164.173,48.3758
+Non-ISO Southeast,other,2030,163.69,48.3758
+Non-ISO Southeast,other,2031,87.1453,48.3758
+Non-ISO Southeast,other,2032,78.7179,48.3758
+Non-ISO Southeast,other,2033,135.269,48.3758
+Non-ISO Southeast,other,2034,135.269,48.3758
+Non-ISO Southeast,other,2035,67.6347,48.3758
+Non-ISO Southeast,other,2032,6.16,40.7857
+Non-ISO Southeast,other,2033,12.32,40.7857
+Non-ISO Southeast,other,2034,12.32,40.7857
+Non-ISO Southeast,other,2035,29.26,40.7857
+Non-ISO Southeast,other,2036,46.2,40.7857
+Non-ISO Southeast,other,2037,46.2,40.7857
+Non-ISO Southeast,other,2038,23.1,40.7857
+Non-ISO Southeast,other,2027,1.23369,40.7857
+Non-ISO Southeast,other,2028,7.08738,40.7857
+Non-ISO Southeast,other,2029,11.7074,40.7857
+Non-ISO Southeast,other,2030,10.4737,40.7857
+Non-ISO Southeast,other,2031,4.62,40.7857
+Non-ISO Southeast,other,2032,5.20135,40.7857
+Non-ISO Southeast,other,2033,10.4027,40.7857
+Non-ISO Southeast,other,2034,10.4027,40.7857
+Non-ISO Southeast,other,2035,43.7013,40.7857
+Non-ISO Southeast,other,2036,77,40.7857
+Non-ISO Southeast,other,2037,77,40.7857
+Non-ISO Southeast,other,2038,38.5,40.7857
+Non-ISO Southeast,other,2028,5.78293,45.6711
+Non-ISO Southeast,other,2029,24.9737,45.6711
+Non-ISO Southeast,other,2030,38.3815,45.6711
+Non-ISO Southeast,other,2031,32.5986,45.6711
+Non-ISO Southeast,other,2032,53.5457,45.6711
+Non-ISO Southeast,other,2033,80.2757,45.6711
+Non-ISO Southeast,other,2034,80.2757,45.6711
+Non-ISO Southeast,other,2035,61.3128,45.6711
+Non-ISO Southeast,other,2036,113.948,45.6711
+Non-ISO Southeast,other,2037,185.546,45.6711
+Non-ISO Southeast,other,2038,164.371,45.6711
+Non-ISO Southeast,other,2039,71.5982,45.6711
+Non-ISO Southeast,Clean-energy buyer,2027,53.4836,48.3758
+Non-ISO Southeast,Clean-energy buyer,2028,128.037,48.3758
+Non-ISO Southeast,Clean-energy buyer,2029,149.108,48.3758
+Non-ISO Southeast,Clean-energy buyer,2030,95.6239,48.3758
+Non-ISO Southeast,Clean-energy buyer,2031,21.0702,48.3758
+Non-ISO Southeast,other,2032,19.25,48.3758
+Non-ISO Southeast,other,2033,38.5,48.3758
+Non-ISO Southeast,other,2034,38.5,48.3758
+Non-ISO Southeast,other,2035,19.25,48.3758
+Non-ISO Southeast,other,2035,29.9856,40.7857
+Non-ISO Southeast,other,2036,59.9712,40.7857
+Non-ISO Southeast,other,2037,59.9712,40.7857
+Non-ISO Southeast,other,2038,29.9856,40.7857
+Non-ISO Southeast,Clean-energy buyer,2027,100.489,40.7857
+Non-ISO Southeast,Clean-energy buyer,2028,299.749,40.7857
+Non-ISO Southeast,Clean-energy buyer,2029,432.661,40.7857
+Non-ISO Southeast,Clean-energy buyer,2030,366.313,40.7857
+Non-ISO Southeast,Clean-energy buyer,2031,167.053,40.7857
+Non-ISO Southeast,Clean-energy buyer,2032,60.0976,40.7857
+Non-ISO Southeast,Clean-energy buyer,2033,51.9139,40.7857
+Non-ISO Southeast,Clean-energy buyer,2034,51.9139,40.7857
+Non-ISO Southeast,Clean-energy buyer,2035,102.928,40.7857
+Non-ISO Southeast,Clean-energy buyer,2036,153.942,40.7857
+Non-ISO Southeast,Clean-energy buyer,2037,153.942,40.7857
+Non-ISO Southeast,Clean-energy buyer,2038,76.9709,40.7857
+Non-ISO Southeast,other,2027,37.4971,40.7857
+Non-ISO Southeast,other,2028,263.053,40.7857
+Non-ISO Southeast,other,2029,470.639,40.7857
+Non-ISO Southeast,other,2030,452.668,40.7857
+Non-ISO Southeast,other,2031,227.112,40.7857
+Non-ISO Southeast,other,2032,138.509,40.7857
+Non-ISO Southeast,other,2033,237.966,40.7857
+Non-ISO Southeast,other,2034,237.966,40.7857
+Non-ISO Southeast,other,2035,440.025,40.7857
+Non-ISO Southeast,other,2036,642.083,40.7857
+Non-ISO Southeast,other,2037,642.083,40.7857
+Non-ISO Southeast,other,2038,399.433,40.7857
+Non-ISO Southeast,other,2039,156.782,40.7857
+Non-ISO Southeast,other,2040,156.782,40.7857
+Non-ISO Southeast,other,2041,78.3909,40.7857
+Non-ISO Southeast,Clean-energy buyer,2028,8.87656,45.6711
+Non-ISO Southeast,Clean-energy buyer,2029,24.7609,45.6711
+Non-ISO Southeast,Clean-energy buyer,2030,31.7688,45.6711
+Non-ISO Southeast,Clean-energy buyer,2031,22.8922,45.6711
+Non-ISO Southeast,Clean-energy buyer,2032,13.7453,45.6711
+Non-ISO Southeast,Clean-energy buyer,2033,13.475,45.6711
+Non-ISO Southeast,Clean-energy buyer,2034,13.475,45.6711
+Non-ISO Southeast,Clean-energy buyer,2035,6.7375,45.6711
+Non-ISO Southeast,other,2027,6.4158,45.6711
+Non-ISO Southeast,other,2028,12.8316,45.6711
+Non-ISO Southeast,other,2029,12.8316,45.6711
+Non-ISO Southeast,other,2030,6.4158,45.6711
+Non-ISO Southeast,other,2032,9.46292,45.6711
+Non-ISO Southeast,other,2033,18.9258,45.6711
+Non-ISO Southeast,other,2034,18.9258,45.6711
+Non-ISO Southeast,other,2035,9.46292,45.6711
+Non-ISO West,Clean-energy buyer,2027,81.7644,47.0187
+Non-ISO West,Clean-energy buyer,2028,168.028,47.0187
+Non-ISO West,Clean-energy buyer,2029,172.527,47.0187
+Non-ISO West,Clean-energy buyer,2030,90.7624,47.0187
+Non-ISO West,Clean-energy buyer,2031,4.49902,47.0187
+Non-ISO West,Clean-energy buyer,2032,8.99803,47.0187
+Non-ISO West,Clean-energy buyer,2033,17.9961,47.0187
+Non-ISO West,Clean-energy buyer,2034,17.9961,47.0187
+Non-ISO West,Clean-energy buyer,2035,8.99803,47.0187
+Non-ISO West,other,2027,30.8423,47.0187
+Non-ISO West,other,2028,118.035,47.0187
+Non-ISO West,other,2029,174.386,47.0187
+Non-ISO West,other,2030,143.544,47.0187
+Non-ISO West,other,2031,56.3507,47.0187
+Non-ISO West,other,2032,72.8371,47.0187
+Non-ISO West,other,2033,145.674,47.0187
+Non-ISO West,other,2034,145.674,47.0187
+Non-ISO West,other,2035,179.35,47.0187
+Non-ISO West,other,2036,213.027,47.0187
+Non-ISO West,other,2037,290.133,47.0187
+Non-ISO West,other,2038,260.725,47.0187
+Non-ISO West,other,2039,154.212,47.0187
+Non-ISO West,other,2040,77.1058,47.0187
+Non-ISO West,Clean-energy buyer,2027,45.2424,54.9943
+Non-ISO West,Clean-energy buyer,2028,120.385,54.9943
+Non-ISO West,Clean-energy buyer,2029,150.285,54.9943
+Non-ISO West,Clean-energy buyer,2030,105.042,54.9943
+Non-ISO West,Clean-energy buyer,2031,29.9,54.9943
+Non-ISO West,Clean-energy buyer,2032,56.0625,54.9943
+Non-ISO West,Clean-energy buyer,2033,112.125,54.9943
+Non-ISO West,Clean-energy buyer,2034,112.125,54.9943
+Non-ISO West,Clean-energy buyer,2035,102.781,54.9943
+Non-ISO West,Clean-energy buyer,2036,93.4375,54.9943
+Non-ISO West,Clean-energy buyer,2037,93.4375,54.9943
+Non-ISO West,Clean-energy buyer,2038,46.7188,54.9943
+Non-ISO West,other,2027,11.5659,54.9943
+Non-ISO West,other,2028,24.7949,54.9943
+Non-ISO West,other,2029,26.4581,54.9943
+Non-ISO West,other,2030,14.8923,54.9943
+Non-ISO West,other,2031,1.6632,54.9943
+Non-ISO West,other,2032,7.1225,54.9943
+Non-ISO West,other,2033,14.245,54.9943
+Non-ISO West,other,2034,14.245,54.9943
+Non-ISO West,other,2035,67.4099,54.9943
+Non-ISO West,other,2036,120.575,54.9943
+Non-ISO West,other,2037,120.575,54.9943
+Non-ISO West,other,2038,60.2874,54.9943
+Non-ISO West,Clean-energy buyer,2028,5.32594,54.9943
+Non-ISO West,Clean-energy buyer,2029,10.6519,54.9943
+Non-ISO West,Clean-energy buyer,2030,10.6519,54.9943
+Non-ISO West,Clean-energy buyer,2031,5.32594,54.9943
+Non-ISO West,Clean-energy buyer,2028,5.32594,54.9943
+Non-ISO West,Clean-energy buyer,2029,10.6519,54.9943
+Non-ISO West,Clean-energy buyer,2030,10.6519,54.9943
+Non-ISO West,Clean-energy buyer,2031,5.32594,54.9943
+Non-ISO West,Clean-energy buyer,2027,24.9254,47.0187
+Non-ISO West,Clean-energy buyer,2028,93.2394,47.0187
+Non-ISO West,Clean-energy buyer,2029,136.628,47.0187
+Non-ISO West,Clean-energy buyer,2030,111.703,47.0187
+Non-ISO West,Clean-energy buyer,2031,43.3886,47.0187
+Non-ISO West,other,2028,61.6328,47.0187
+Non-ISO West,other,2029,123.266,47.0187
+Non-ISO West,other,2030,123.266,47.0187
+Non-ISO West,other,2031,61.6328,47.0187
+Non-ISO West,Clean-energy buyer,2029,0.505471,54.9943
+Non-ISO West,Clean-energy buyer,2030,0.505471,54.9943
+Non-ISO West,Clean-energy buyer,2028,3.7375,54.9943
+Non-ISO West,Clean-energy buyer,2029,7.475,54.9943
+Non-ISO West,Clean-energy buyer,2030,7.475,54.9943
+Non-ISO West,Clean-energy buyer,2031,3.7375,54.9943
+Non-ISO West,Clean-energy buyer,2032,13.475,54.9943
+Non-ISO West,Clean-energy buyer,2033,26.95,54.9943
+Non-ISO West,Clean-energy buyer,2034,26.95,54.9943
+Non-ISO West,Clean-energy buyer,2035,13.475,54.9943
+Non-ISO West,other,2032,1.15659,47.0187
+Non-ISO West,other,2033,2.31317,47.0187
+Non-ISO West,other,2034,2.31317,47.0187
+Non-ISO West,other,2035,1.15659,47.0187
+Non-ISO West,other,2027,89.0491,47.0187
+Non-ISO West,other,2028,253.733,47.0187
+Non-ISO West,other,2029,343.383,47.0187
+Non-ISO West,other,2030,268.349,47.0187
+Non-ISO West,other,2031,103.666,47.0187
+Non-ISO West,other,2032,52.4242,47.0187
+Non-ISO West,other,2033,76.8172,47.0187
+Non-ISO West,other,2034,76.8172,47.0187
+Non-ISO West,other,2035,197.791,47.0187
+Non-ISO West,other,2036,387.304,47.0187
+Non-ISO West,other,2037,455.842,47.0187
+Non-ISO West,other,2038,296.459,47.0187
+Non-ISO West,other,2039,68.5385,47.0187
+Non-ISO West,other,2028,2.14183,54.9943
+Non-ISO West,other,2029,4.28365,54.9943
+Non-ISO West,other,2030,4.28365,54.9943
+Non-ISO West,other,2031,2.14183,54.9943
+Non-ISO West,other,2035,45.0411,54.9943
+Non-ISO West,other,2036,90.0821,54.9943
+Non-ISO West,other,2037,90.0821,54.9943
+Non-ISO West,other,2038,45.0411,54.9943
+Non-ISO West,Clean-energy buyer,2027,40.9432,54.9943
+Non-ISO West,Clean-energy buyer,2028,109.381,54.9943
+Non-ISO West,Clean-energy buyer,2029,144.459,54.9943
+Non-ISO West,Clean-energy buyer,2030,111.098,54.9943
+Non-ISO West,Clean-energy buyer,2031,42.6593,54.9943
+Non-ISO West,Clean-energy buyer,2032,20.7114,54.9943
+Non-ISO West,Clean-energy buyer,2033,26.2586,54.9943
+Non-ISO West,Clean-energy buyer,2034,26.2586,54.9943
+Non-ISO West,Clean-energy buyer,2035,76.0199,54.9943
+Non-ISO West,Clean-energy buyer,2036,198.603,54.9943
+Non-ISO West,Clean-energy buyer,2037,271.425,54.9943
+Non-ISO West,Clean-energy buyer,2038,208.535,54.9943
+Non-ISO West,Clean-energy buyer,2039,72.8221,54.9943
+Non-ISO West,other,2032,6.16638,47.0187
+Non-ISO West,other,2033,12.3328,47.0187
+Non-ISO West,other,2034,12.3328,47.0187
+Non-ISO West,other,2035,35.0414,47.0187
+Non-ISO West,other,2036,57.75,47.0187
+Non-ISO West,other,2037,57.75,47.0187
+Non-ISO West,other,2038,28.875,47.0187
+Non-ISO West,other,2028,6.13752,54.9943
+Non-ISO West,other,2029,17.7196,54.9943
+Non-ISO West,other,2030,23.1641,54.9943
+Non-ISO West,other,2031,17.0266,54.9943
+Non-ISO West,other,2032,44.1216,54.9943
+Non-ISO West,other,2033,77.3541,54.9943
+Non-ISO West,other,2034,77.3541,54.9943
+Non-ISO West,other,2035,200.844,54.9943
+Non-ISO West,other,2036,324.334,54.9943
+Non-ISO West,other,2037,324.334,54.9943
+Non-ISO West,other,2038,553.968,54.9943
+Non-ISO West,other,2039,783.603,54.9943
+Non-ISO West,other,2040,783.603,54.9943
+Non-ISO West,other,2041,391.801,54.9943
+Non-ISO West,Clean-energy buyer,2028,3.234,54.9943
+Non-ISO West,Clean-energy buyer,2029,9.702,54.9943
+Non-ISO West,Clean-energy buyer,2030,12.936,54.9943
+Non-ISO West,Clean-energy buyer,2031,9.702,54.9943
+Non-ISO West,Clean-energy buyer,2032,4.851,54.9943
+Non-ISO West,Clean-energy buyer,2033,3.234,54.9943
+Non-ISO West,Clean-energy buyer,2034,3.234,54.9943
+Non-ISO West,Clean-energy buyer,2035,24.9764,54.9943
+Non-ISO West,Clean-energy buyer,2036,46.7188,54.9943
+Non-ISO West,Clean-energy buyer,2037,46.7188,54.9943
+Non-ISO West,Clean-energy buyer,2038,23.3594,54.9943
+Non-ISO West,other,2027,6.489,54.9943
+Non-ISO West,other,2028,24.6259,54.9943
+Non-ISO West,other,2029,39.2808,54.9943
+Non-ISO West,other,2030,35.799,54.9943
+Non-ISO West,other,2031,17.6621,54.9943
+Non-ISO West,other,2032,11.2489,54.9943
+Non-ISO West,other,2033,16.4835,54.9943
+Non-ISO West,other,2034,16.4835,54.9943
+Non-ISO West,other,2035,8.24175,54.9943
+Non-ISO West,Clean-energy buyer,2027,12.345,47.0187
+Non-ISO West,Clean-energy buyer,2028,29.3057,47.0187
+Non-ISO West,Clean-energy buyer,2029,33.9216,47.0187
+Non-ISO West,Clean-energy buyer,2030,21.5766,47.0187
+Non-ISO West,Clean-energy buyer,2031,4.61581,47.0187
+Non-ISO West,other,2032,19.3462,47.0187
+Non-ISO West,other,2033,38.6925,47.0187
+Non-ISO West,other,2034,38.6925,47.0187
+Non-ISO West,other,2035,19.3462,47.0187
+Non-ISO West,other,2027,2.43,35.62
+Non-ISO West,other,2028,16.8242,35.62
+Non-ISO West,other,2029,28.7885,35.62
+Non-ISO West,other,2030,26.3585,35.62
+Non-ISO West,other,2031,11.9642,35.62
+Non-ISO West,other,2032,21.4183,35.62
+Non-ISO West,other,2033,42.8365,35.62
+Non-ISO West,other,2034,42.8365,35.62
+Non-ISO West,other,2035,21.4183,35.62
+Non-ISO West,Clean-energy buyer,2027,60.1464,35.62
+Non-ISO West,Clean-energy buyer,2028,142.961,35.62
+Non-ISO West,Clean-energy buyer,2029,176.468,35.62
+Non-ISO West,Clean-energy buyer,2030,127.16,35.62
+Non-ISO West,Clean-energy buyer,2031,44.3454,35.62
+Non-ISO West,Clean-energy buyer,2032,37.5152,35.62
+Non-ISO West,Clean-energy buyer,2033,53.3528,35.62
+Non-ISO West,Clean-energy buyer,2034,53.3528,35.62
+Non-ISO West,Clean-energy buyer,2035,26.6764,35.62
+Non-ISO West,other,2027,3.9501,35.62
+Non-ISO West,other,2028,27.9972,35.62
+Non-ISO West,other,2029,48.0942,35.62
+Non-ISO West,other,2030,44.1441,35.62
+Non-ISO West,other,2031,20.097,35.62
+Non-ISO West,other,2032,30.3482,35.62
+Non-ISO West,other,2033,60.6964,35.62
+Non-ISO West,other,2034,60.6964,35.62
+Non-ISO West,other,2035,57.0782,35.62
+Non-ISO West,other,2036,53.46,35.62
+Non-ISO West,other,2037,53.46,35.62
+Non-ISO West,other,2038,26.73,35.62
+Non-ISO West,other,2032,20.2606,47.0187
+Non-ISO West,other,2033,40.5212,47.0187
+Non-ISO West,other,2034,40.5213,47.0187
+Non-ISO West,other,2035,20.2606,47.0187
+Non-ISO West,other,2035,59.6652,54.9943
+Non-ISO West,other,2036,119.33,54.9943
+Non-ISO West,other,2037,119.33,54.9943
+Non-ISO West,other,2038,59.6652,54.9943
+Non-ISO West,other,2028,8.86716,47.0187
+Non-ISO West,other,2029,17.7343,47.0187
+Non-ISO West,other,2030,17.7343,47.0187
+Non-ISO West,other,2031,8.86716,47.0187
+Non-ISO West,other,2032,31.955,47.0187
+Non-ISO West,other,2033,63.91,47.0187
+Non-ISO West,other,2034,63.91,47.0187
+Non-ISO West,other,2035,31.955,47.0187
+NYISO,other,2028,14.4375,42.5714
+NYISO,other,2029,28.875,42.5714
+NYISO,other,2030,28.875,42.5714
+NYISO,other,2031,14.4375,42.5714
+NYISO,other,2032,67.1322,41.3846
+NYISO,other,2033,134.264,41.3846
+NYISO,other,2034,134.264,41.3846
+NYISO,other,2035,212.229,42.7201
+NYISO,other,2036,290.194,43.3379
+NYISO,other,2037,290.194,43.3379
+NYISO,other,2038,145.097,43.3379
+PJM,Clean-energy buyer,2027,36.8648,49.4095
+PJM,Clean-energy buyer,2028,190.407,49.1064
+PJM,Clean-energy buyer,2029,336.61,49.0008
+PJM,Clean-energy buyer,2030,329.272,48.9245
+PJM,Clean-energy buyer,2031,175.73,48.8292
+PJM,Clean-energy buyer,2032,124.537,48.6598
+PJM,Clean-energy buyer,2033,190.022,48.6598
+PJM,Clean-energy buyer,2034,190.022,48.6598
+PJM,Clean-energy buyer,2035,95.0112,48.6598
+PJM,Clean-energy buyer,2027,241.733,55.4532
+PJM,Clean-energy buyer,2028,1245.85,55.3397
+PJM,Clean-energy buyer,2029,2107.75,55.3008
+PJM,Clean-energy buyer,2030,1965.52,55.2703
+PJM,Clean-energy buyer,2031,961.395,55.2263
+PJM,Clean-energy buyer,2032,546.842,55.9755
+PJM,Clean-energy buyer,2033,894.678,56.1775
+PJM,Clean-energy buyer,2034,894.678,56.1775
+PJM,Clean-energy buyer,2035,538.441,55.7107
+PJM,Clean-energy buyer,2036,192.715,53.4468
+PJM,Clean-energy buyer,2037,203.227,53.4722
+PJM,Clean-energy buyer,2038,112.125,53.516
+PJM,Clean-energy buyer,2039,10.5117,53.9387
+PJM,Clean-energy buyer,2035,23.3594,61.9373
+PJM,Clean-energy buyer,2036,46.7188,61.9373
+PJM,Clean-energy buyer,2037,46.7188,61.9373
+PJM,Clean-energy buyer,2038,23.3594,61.9373
+PJM,other,2027,31.8307,49.0137
+PJM,other,2028,323.503,48.042
+PJM,other,2029,638.312,47.9267
+PJM,other,2030,661.449,47.8663
+PJM,other,2031,369.777,47.8112
+PJM,other,2032,213.203,48.0025
+PJM,other,2033,316.471,48.0629
+PJM,other,2034,316.471,48.0629
+PJM,other,2035,294.483,48.1099
+PJM,other,2036,272.494,48.1645
+PJM,other,2037,272.494,48.1645
+PJM,other,2038,136.247,48.1645
+PJM,other,2027,318.434,57.1669
+PJM,other,2028,1209.68,56.8511
+PJM,other,2029,1927.36,56.6883
+PJM,other,2030,1798.79,56.4693
+PJM,other,2031,952.544,56.0679
+PJM,other,2032,909.921,55.3674
+PJM,other,2033,1395.11,55.4209
+PJM,other,2034,1350.11,55.4917
+PJM,other,2035,1099.34,55.6746
+PJM,other,2036,848.559,55.9655
+PJM,other,2037,848.559,55.9655
+PJM,other,2038,543.61,55.3151
+PJM,other,2039,238.661,53.0027
+PJM,other,2040,238.661,53.0027
+PJM,other,2041,119.33,53.0027
+PJM,other,2032,24.4475,61.9373
+PJM,other,2033,48.895,61.9373
+PJM,other,2034,48.895,61.9373
+PJM,other,2035,24.4475,61.9373
+SPP,Clean-energy buyer,2027,112.576,29.32
+SPP,Clean-energy buyer,2028,489.965,29.32
+SPP,Clean-energy buyer,2029,781.887,29.32
+SPP,Clean-energy buyer,2030,696.419,29.32
+SPP,Clean-energy buyer,2031,319.03,29.32
+SPP,Clean-energy buyer,2032,127.482,29.32
+SPP,Clean-energy buyer,2033,200.746,29.32
+SPP,Clean-energy buyer,2034,200.746,29.32
+SPP,Clean-energy buyer,2035,152.605,29.32
+SPP,Clean-energy buyer,2036,104.463,29.32
+SPP,Clean-energy buyer,2037,104.463,29.32
+SPP,Clean-energy buyer,2038,52.2316,29.32
+SPP,other,2027,60.132,29.32
+SPP,other,2028,266.675,29.32
+SPP,other,2029,422.065,29.32
+SPP,other,2030,370.912,29.32
+SPP,other,2031,164.368,29.32
+SPP,other,2032,217.779,29.32
+SPP,other,2033,417.6,29.32
+SPP,other,2034,417.6,29.32
+SPP,other,2035,281.665,29.32
+SPP,other,2036,285.926,29.32
+SPP,other,2037,426.123,29.32
+SPP,other,2038,353.259,29.32
+SPP,other,2039,140.197,29.32

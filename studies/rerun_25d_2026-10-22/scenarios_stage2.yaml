@@ -1,0 +1,184 @@
+# derived on 25d: T1 = 85.546875, T2 = 30.46875
+experiments:
+  fixed_b1_threshold_plus20:
+    lens:
+    - platform
+    base:
+      cost: &id001
+        tier: mid
+        learning:
+          form: component
+          case: base
+      wtp:
+        uplift_usd_per_mwh: 105.546875
+      solver: &id002
+        time_limit_s: 300
+    grid:
+      manufacturing.growth:
+      - 0.2
+      - 0.3
+      - 0.4
+      manufacturing.national_cap_mwe_per_yr:
+      - 2030: 1500
+        2035: 3000
+        2040: 6000
+        2050: 12000
+      - 2030: 3000
+        2035: 6000
+        2040: 12000
+        2050: 24000
+  fixed_b1_delta150:
+    lens:
+    - platform
+    base:
+      cost: *id001
+      wtp:
+        uplift_usd_per_mwh: 150.0
+      solver: *id002
+    grid:
+      manufacturing.growth:
+      - 0.2
+      - 0.3
+      - 0.4
+      manufacturing.national_cap_mwe_per_yr:
+      - 2030: 1500
+        2035: 3000
+        2040: 6000
+        2050: 12000
+      - 2030: 3000
+        2035: 6000
+        2040: 12000
+        2050: 24000
+  fixed_b2_threshold_plus20:
+    lens:
+    - platform
+    base:
+      cost: &id003
+        tier: low
+        learning:
+          form: system_lr
+          system_lr:
+            learning_rate: 0.2
+      wtp:
+        uplift_usd_per_mwh: 50.46875
+      solver: *id002
+    grid:
+      manufacturing.growth:
+      - 0.2
+      - 0.3
+      - 0.4
+      manufacturing.national_cap_mwe_per_yr:
+      - 2030: 1500
+        2035: 3000
+        2040: 6000
+        2050: 12000
+      - 2030: 3000
+        2035: 6000
+        2040: 12000
+        2050: 24000
+  fixed_b2_delta150:
+    lens:
+    - platform
+    base:
+      cost: *id003
+      wtp:
+        uplift_usd_per_mwh: 150.0
+      solver: *id002
+    grid:
+      manufacturing.growth:
+      - 0.2
+      - 0.3
+      - 0.4
+      manufacturing.national_cap_mwe_per_yr:
+      - 2030: 1500
+        2035: 3000
+        2040: 6000
+        2050: 12000
+      - 2030: 3000
+        2035: 6000
+        2040: 12000
+        2050: 24000
+  new_a_window_open:
+    lens:
+    - platform
+    base:
+      cost: *id001
+      solver: *id002
+      wtp:
+        window:
+          recontract: open
+    cells: &id004
+    - wtp: &id005
+        uplift_usd_per_mwh: 105.546875
+    - wtp: &id007
+        uplift_usd_per_mwh: 150.0
+  new_b_siting_s8:
+    lens:
+    - platform
+    base:
+      cost: *id001
+      solver: *id002
+      siting:
+        scenario: S8_all_constraints
+    cells: *id004
+  new_c_learning:
+    lens:
+    - platform
+    base:
+      cost: *id001
+      solver: *id002
+    cells:
+    - cost:
+        learning: &id006
+          factory_lr_multiplier: 2.0
+          onsite_lr_multiplier: 3.0
+      wtp: *id005
+    - cost:
+        learning: &id008
+          indirect_learning_rate: 0.03
+          contingency_follows_learning: true
+      wtp: *id005
+    - cost:
+        learning: *id006
+      wtp: *id007
+    - cost:
+        learning: *id008
+      wtp: *id007
+  new_e_policy_equal_delta:
+    lens:
+    - platform
+    base:
+      cost: *id001
+      solver: *id002
+    grid:
+      policy.case:
+      - P1_no_support
+      - P4_carbon190
+      - P4b_48e_plus_carbon190
+    cells: *id004
+  new_f_delta_curve_b1:
+    lens:
+    - platform
+    base:
+      cost: *id001
+      solver: *id002
+    cells:
+    - wtp:
+        uplift_usd_per_mwh: 95.546875
+    - wtp:
+        uplift_usd_per_mwh: 115.546875
+    - wtp:
+        uplift_usd_per_mwh: 125.546875
+    - wtp:
+        uplift_usd_per_mwh: 135.546875
+  new_f_delta_curve_b2:
+    lens:
+    - platform
+    base:
+      cost: *id003
+      solver: *id002
+    cells:
+    - wtp:
+        uplift_usd_per_mwh: 75.0
+    - wtp:
+        uplift_usd_per_mwh: 100.0

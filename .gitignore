@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Secrets (data download keys)
+.secrets/
+*.env
+
+# Solver artifacts
+*.lp
+*.mps
+*.ilp
+*.sol
+gurobi.log
+core
+core.*
+
+# Raw downloads and rebuilt inputs (see data/README.md); the shipped files are listed explicitly
+data/raw/*
+!data/raw/geo/
+data/raw/geo/*
+!data/raw/geo/cb_2023_us_state_5m.zip
+!data/raw/geo/cb_2023_us_state_5m.source.json
+data/inputs/datacenters/
+data/inputs/datacenter_forecasts/snapshots/
+data/processed/*
+!data/processed/README.md
+!data/processed/integrated_grouped_2026-09-25d/
+data/processed/integrated_grouped_2026-09-25d/*
+!data/processed/integrated_grouped_2026-09-25d/anchor_demand.parquet
+!data/processed/integrated_grouped_2026-09-25d/outside_price_paths.parquet
+!data/processed/integrated_grouped_2026-09-25d/smr_candidate_sites.parquet
+!data/processed/integrated_grouped_2026-09-25d/delivery_edges.parquet
+!data/processed/integrated_grouped_2026-09-25d/LICENSE.md
+
+# New model runs (the paper batch outputs under results/ are tracked)
+results/*/
+!results/rerun_25d_2026-10-22/
+!results/supplement_unannounced_2026-11-24/

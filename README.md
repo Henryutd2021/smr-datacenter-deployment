@@ -1,8 +1,8 @@
 # smr-datacenter-deployment
 
-Code and data for the article *Self-sustaining small modular reactor deployment remains elusive as US data-center
-demand grows* by Honglin Li, Jie Zhang, Qiwei Zhang, Hongyu Wu, Fangxing Li and Buxin She (manuscript; publication
-details will be added when available).
+Code and data for the article *Self-sustaining small modular reactor deployment remains challenging despite surging US
+data center demand* by Honglin Li, Jie Zhang, Qiwei Zhang, Hongyu Wu, Fangxing Li and Buxin She (manuscript;
+publication details will be added when available).
 
 The study asks whether US data-center electricity demand can carry small modular reactors (SMRs) from first-of-a-kind
 costs to deployment that continues without support. An annual optimization model decides, for each year from 2030 to
@@ -84,7 +84,7 @@ shipped model inputs aggregated to demand groups.
 If you use this code or data, please cite the article (details in [CITATION.cff](CITATION.cff)):
 
 > Honglin Li, Jie Zhang, Qiwei Zhang, Hongyu Wu, Fangxing Li and Buxin She. Self-sustaining small modular reactor
-> deployment remains elusive as US data-center demand grows. Manuscript (2026).
+> deployment remains challenging despite surging US data center demand. Manuscript (2026).
 
 ## License
 

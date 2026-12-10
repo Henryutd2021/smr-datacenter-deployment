@@ -1,19 +1,20 @@
 # %% fig3
 # Fig. 3 | Learning, new-plant cost and the gap to buyers' prices.
 # a (hero) break-even price against cumulative orders, with the distribution of buyers' prices on the same price axis
-# and the limits with unlimited experience; b two tracks on one experience axis: cost by category (the items that do
-# not learn at the base, flat, so their sum reads as the floor) and the whole-plant learning rate against the same
-# measure for 10% system learning; c learning representations on a speed x coverage plane (cost after 100 GW against
-# the long-run floor): the diagonal is "nothing left to learn beyond 100 GW", arrows from the reference show speed
-# (moves the cost) and coverage (moves the floor), grey dots are the other component-based representations; d what
-# moves the additional revenue needed for first orders, labelled as changes.
+# and the limit of each curve with unlimited experience; b two tracks on one experience axis: cost by category (the
+# items that do not learn at the base, flat, so their sum reads as the floor) and the whole-plant learning rate against
+# the same measure for 10% system learning; c learning representations on a speed x coverage plane (cost after
+# 100 GW against the long-run floor): the diagonal is "nothing left to learn beyond 100 GW", arrows from the reference
+# show speed (moves the cost) and coverage (moves the floor), open dots are the other component-based representations,
+# and a key names the three marker classes; d what moves the additional revenue needed for first orders, labelled as
+# changes.
 # Compact layout on a two-column grid: a over c on the left (shared left and right edges), b over d on the right
 # (shared letter column), panel letters level with the tops of the axes, rows 3 mm apart. a_inf continues a's capacity
-# axis past a break to an "∞" tick with one mark per limit case; the key of the limits sits in a's empty top-right
-# corner (a_key, top-left corner in a's axes fraction). a_marg is the buyers' price distribution on a's price axis.
+# axis past a break to an "∞" tick with one mark per curve, in the curve's colour and line style, and its value under
+# it. a_marg is the buyers' price distribution on a's price axis, titled above the top ∞ mark.
 LAYOUT = dict(
     height=130.5,
-    a=(11.5, 2, 61.5, 58), a_inf=(74.5, 2, 4.5, 58), a_marg=(80.5, 2, 8, 58), a_key=(0.6, 0.985),
+    a=(11.5, 2, 59, 58), a_inf=(72.0, 2, 6.0, 58), a_marg=(80.5, 2, 8, 58),
     b=(105, 2, 56, 33), b_lr=(105, 38, 56, 22),
     c=(11.5, 75.5, 76.5, 48), d=(114, 70.9, 65.6, 52.6),
     heads=dict(a=(0, 0.4, "Reactor power stays above buyers' prices"), b=(90.6, 0.4, "Most of the cost does not learn"),
@@ -30,16 +31,6 @@ def _interval(df, **match):
         q = q[q[k] == v]
     assert len(q) == 1, match
     return float(q.entry_lower_usd_per_mwh.iloc[0]), float(q.entry_upper_usd_per_mwh.iloc[0])
-
-
-def _note_under(ax, t, s, **kw):
-    """A grey note set directly under the text t, with t's anchor and alignment (call after the limits are set)."""
-    bb = t.get_window_extent(ax.figure.canvas.get_renderer())
-    ha = t.get_ha()
-    xd = {"left": bb.x0, "right": bb.x1, "center": (bb.x0 + bb.x1) / 2}[ha]
-    x, y = ax.transData.inverted().transform((xd, bb.y0))
-    kw.setdefault("linespacing", t._linespacing)
-    return M.label(ax, x, y, s, ha=ha, va="top", color=INK2, **kw)
 
 
 def fig3():
@@ -66,6 +57,8 @@ def fig3():
     ax.plot(itc.cum_gwe, itc.price_usd_per_mwh, color=C.comp.M, lw=LW.primary, zorder=4)
     ax.plot(s10.cum_gwe, s10.price_usd_per_mwh, color=C.sys.S, lw=LW.primary, ls=DASH.long, zorder=4)
     M.vguide(ax, 100, color=C.ctx.M, ymax=0.80)
+    M.label(ax, 100, ylim[0] + 0.80 * (ylim[1] - ylim[0]) + 1.5, "≈ all candidate load", ha="center", va="bottom",
+            color=INK2)
     M.log_capacity_axis(ax, lim=(0.42, 300))
     ax.set_ylim(*ylim)
     ax.set_yticks(range(40, 200, 20))
@@ -73,7 +66,6 @@ def fig3():
     M.label(ax, 0.47, 183, "Component learning, no credit", va="bottom")
     M.label(ax, 0.47, 148.5, "Component learning, 30% ITC", va="bottom")
     M.label(ax, 0.47, 97, "System learning 10%, 30% ITC", va="top", ha="left")
-    # the shading is named in place, just above the buyers' band and under the system-learning label
     M.label(ax, 0.47, p90 + 6.5, "Gap under component learning with ITC", va="center", color=INK2)
     M.label(ax, 0.47, (p50 + p90) / 2, f"Buyers' baseline price,\nmedian to 90th percentile ({fmt(p50)}–{fmt(p90)})",
             va="center", linespacing=1.1)
@@ -99,19 +91,14 @@ def fig3():
     ix.tick_params(axis="y", left=False, labelleft=False)
     ix.set_xticks([0.5])
     ix.set_xticklabels(["∞"])
-    Lc = lim[lim.learning == "Component learning"].set_index("condition").limit_price_infinite_volume
-    rows = [("No investment credit", C.comp.D, "-", LW.secondary, "no credit"),
-            ("30% investment credit", C.comp.M, "-", LW.primary, "30% ITC"),
-            # dotted, so that dashed means system learning only in a
-            ("Credit, 5% capital cost, 30-year contract", C.comp.M, DASH.dot, LW.primary, "ITC, 5%, 30 yr")]
-    xk, yk = L["a_key"]
-    pitch = 2.45 / L["a"][3]                              # one 6 pt line, in a's axes fraction
-    M.label(ax, xk, yk, "Unlimited experience (∞)", coords="axes", va="top")
-    for i, (cond, col, ls, lw, lab) in enumerate(rows):
-        v = float(Lc[cond])
-        ix.plot([0.0, 1.0], [v, v], color=col, ls=ls, lw=lw, zorder=4)
-        M.key_line(ax, xk, yk - 0.016 - pitch * (i + 1), f"{fmt(v)} {lab}", col, ls=ls, lw=lw, length=4.0 / L["a"][2],
-                   gap=0.8 / L["a"][2])
+    # one mark per curve, in the curve's own colour and line style, with its value under it
+    limits = lim.set_index(["learning", "condition"]).limit_price_infinite_volume
+    for lrn, cond, col, ls, lw in (("Component learning", "No investment credit", C.comp.D, "-", LW.secondary),
+                                   ("Component learning", "30% investment credit", C.comp.M, "-", LW.primary),
+                                   ("System learning 10%", "30% investment credit", C.sys.S, DASH.long, LW.primary)):
+        v = float(limits[(lrn, cond)])
+        ix.plot([0.1, 0.9], [v, v], color=col, ls=ls, lw=lw, zorder=4)
+        M.label(ix, 0.5, v - 2.0, fmt(v), ha="center", va="top")
     xa, ya = L["a"][0] + L["a"][2], L["a"][1] + L["a"][3]
     for x_ in (xa, L["a_inf"][0]):                       # break marks on the two ends of the capacity axis
         cv.line([x_ - 0.35, x_ + 0.35], [ya + 0.7, ya - 0.7], color=INK, lw=LW.axis)
@@ -127,10 +114,11 @@ def fig3():
     pmax = float(pr.baseline_price_usd_per_mwh.max())
     mx.plot([0, h.max() * 1.05], [pmax, pmax], color=INK, lw=LW.guide, zorder=3)
     mx.text(0.0, pmax + 1.2, f"Highest\n{fmt(pmax)}", ha="left", va="bottom", fontsize=FS.t2, color=INK, linespacing=1.0)
+    mx.text(0.0, 118.0, "Buyers'\nload by\nprice", ha="left", va="bottom", fontsize=FS.t2, color=INK,
+            linespacing=1.05)
+    mx.plot([0, 0], [bins[0], pmax], color=C.demand.D, lw=LW.guide, zorder=3)
     mx.set_xlim(0, h.max() * 1.1)
     mx.axis("off")
-    cv.text(L["a_marg"][0], L["a_marg"][1] + L["a_marg"][3] + 1.3, "Buyers' load\nby price", ha="left", va="top",
-            color=INK2, linespacing=1.05)
     cv.head("a", *L["heads"]["a"][:2], L["heads"]["a"][2])
 
     # ---------------------------------------------------------------------------------------------- b (two tracks)
@@ -216,43 +204,41 @@ def fig3():
     slope = np.degrees(np.arctan((L["c"][3] / (y1c - y0c)) / (L["c"][2] / (x1c - x0c))))
     M.label(cx, 3.15, 3.45, "floor = cost at 100 GW", ha="left", va="bottom", color=INK2, rotation=slope,
             rotation_mode="anchor")
-    M.vguide(cx, foak)
-    M.label(cx, foak - 0.12, 8.93, "First plant", ha="right", va="top", color=INK2)
-    ctx = [r for r in pts.index if r not in FIG3C_FOCUS]
-    M.dot(cx, x[ctx], y[ctx], C.comp.F, size="S", zorder=3)   # context: the other component representations (blue family)
-    # key for the context dots, in the empty corner above the diagonal
-    M.dot(cx, 2.83, 8.52, C.comp.F, size="S", zorder=3)
-    M.label(cx, 2.98, 8.52, "Other component-based representations", ha="left", va="center")
-    M.label(cx, 2.98, 8.52 - 0.47, "(Extended Data Fig. 4)", ha="left", va="center")
+    # three classes, one colour each: named component cases (dark), the other component cases (open), system (pink)
+    ctx = [r for r in pts.index if r not in FIG3C_FOCUS and r != "Onsite experience counted per module"]
+    M.dot(cx, x[ctx], y[ctx], C.comp.M, size="S", filled=False, zorder=3)
     ref = "Component, reference rates"
     rx_, ry_ = float(x[ref]), float(y[ref])
+    M.vguide(cx, foak)
+    M.label(cx, foak - 0.12, 8.93, "First plant", ha="right", va="top", color=INK2)
     M.hguide(cx, ry_, color=C.comp.F, ls="-", zorder=1)
+    M.label(cx, foak - 0.12, ry_ - 0.2, "shared\nfloor", ha="right", va="top", color=INK2, linespacing=1.0)
     for rep in FIG3C_FOCUS:
-        sysl = rep.startswith("System")
-        col = C.sys.S if sysl else (C.comp.D if rep == ref else C.comp.M)
-        M.dot(cx, x[rep], y[rep], col, size="L" if rep == ref else "M", zorder=6)   # squares are kept for 150 USD per MWh
+        col = C.sys.S if rep.startswith("System") else C.comp.D
+        M.dot(cx, x[rep], y[rep], col, size="L" if rep == ref else "M", zorder=6)
     for tgt in ("Component, rates ×2 / ×3", "Contingency + indirects learn"):
         M.arrow(cx, (rx_, ry_), (float(x[tgt]), float(y[tgt])), kind="data", color=INK2, shrink=(3.0, 3.0), zorder=5)
     xf = float(x["Component, rates ×2 / ×3"])
     xb, yb = float(x["Contingency + indirects learn"]), float(y["Contingency + indirects learn"])
-    M.label(cx, (rx_ + xf) / 2, ry_ + 0.25, "speed", ha="center", va="bottom", color=INK2)
-    M.label(cx, (rx_ + xb) / 2 + 0.2, (ry_ + yb) / 2, "coverage", ha="left", va="center", color=INK2)
     M.label(cx, rx_ + 0.15, ry_ + 0.25, "Reference", ha="left", va="bottom")
-    t_fast = M.label(cx, xf + 0.2, ry_ - 0.4, "Faster\nlearning", ha="right", va="top", linespacing=1.0)
-    t_broad = M.label(cx, xb + 0.25, yb - 0.15, "Broader learning\ncoverage", ha="left", va="top", linespacing=1.0)
-    M.label(cx, float(x["Two buckets, fleet-wide"]) + 0.25, 0.05, "Two groups,\nfleet-wide (floor 0)", ha="left",
+    M.label(cx, xf, ry_ - 0.4, "Faster\nlearning", ha="center", va="top", linespacing=1.0)
+    M.label(cx, xb + 0.25, yb - 0.15, "Broader learning\ncoverage", ha="left", va="top", linespacing=1.0)
+    M.label(cx, float(x["Two buckets, fleet-wide"]) + 0.25, 0.05, "Two groups,\nfleet-wide", ha="left",
             va="bottom", linespacing=1.0)
     ys_ = float(y["System learning 10%"])
     for rep in ("System learning 10%", "System learning 15%", "System learning 20%"):
         M.label(cx, float(x[rep]), ys_ + 0.4, FIG3C_FOCUS[rep], ha="center", va="bottom")
-    M.label(cx, (float(x["System learning 20%"]) + float(x["System learning 10%"])) / 2, ys_ - 0.45, "System learning",
-            ha="center", va="top")
-    M.label(cx, 11.1, ry_ - 0.2, "shared\nfloor", ha="right", va="top", color=INK2, linespacing=1.0)
+    # key: every marker class of the panel, in the empty corner above the diagonal
+    kx_, ky_, kp_ = 2.85, 8.5, 0.55
+    M.dot(cx, kx_, ky_, C.comp.D, zorder=6)
+    M.label(cx, kx_ + 0.15, ky_, "Component learning", va="center")
+    M.dot(cx, kx_, ky_ - kp_, C.comp.M, size="S", filled=False, zorder=6)
+    M.label(cx, kx_ + 0.15, ky_ - kp_, "Other component-based representations", va="center")
+    M.label(cx, kx_ + 0.15, ky_ - 2 * kp_ + 0.05, "(Extended Data Fig. 4)", va="center", color=INK2)
+    M.dot(cx, kx_, ky_ - 3 * kp_, C.sys.S, zorder=6)
+    M.label(cx, kx_ + 0.15, ky_ - 3 * kp_, "System learning", va="center")
     cx.set_xlim(x0c, x1c)
     cx.set_ylim(y0c, y1c)
-    # what each variant changes, in grey under its name (placed once the limits are set)
-    _note_under(cx, t_fast, "factory ×2, site ×3")
-    _note_under(cx, t_broad, "contingencies and\nindirect services\nalso learn")
     cx.set_xticks([4, 6, 8, 10])
     cx.set_yticks([0, 2, 4, 6, 8])
     cx.set_xlabel("New-plant cost after 100 GW (thousand USD per kW)")

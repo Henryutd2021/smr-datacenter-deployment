@@ -202,15 +202,18 @@ async function build() {
   text("a_arc_label_2", "factory and site\nwork learns", cxr + 19.5, cyr + 14.0, 20, 6, { ls: 1.0 });
   text("a_arc_label_3", "cheaper\nplants", cxr - 29.5, cyr + 14.8, 10, 6, { ls: 1.0, align: "right" });
   text("a_arc_label_4", "orders that raise\nfleet value", cxr - 40.5, cyr - 20.2, 19.5, 6, { ls: 1.0, align: "right" });
+  // text colour rule (design/marks_and_text_spec.md): headings and labels on marks in ink; the lines under a heading
+  // (node, card and centre sub-lines) are notes in ink2
   runs("a_centre", [{ t: "Coordinated deployment", size: HEAD },
-    { t: "one planner sets all orders" }, { t: "to maximize fleet value" }, { t: "(early losses, later gains)", color: INK2 }],
+    { t: "one planner sets all orders", color: INK2 }, { t: "to maximize fleet value", color: INK2 },
+    { t: "(early losses, later gains)", color: INK2 }],
     cxr - 15.5, cyr - 6.0, 31, 12.0, { align: "center", ls: 1.05 });
   // dataset cards: thin outline in the family colour, the article's chain of numbers in plain type
   const cx0 = 2, cw = 44, ch = 12.6;
   const cards = [
     { key: "land", fam: F.supply, ic: tb.TbMapPin, title: "Land", lines: [`${fmt0(locations)} candidate locations`,
       `→ ${fmt0(sites)} usable sites`, `→ ${fmt0(positions)} plant positions`], yc: node.top[1] - 3.5 },
-    { key: "demand", fam: F.demand, ic: tb.TbServer2, title: "Data-center demand", lines: [`${fmt0(records)} source records`,
+    { key: "demand", fam: F.demand, ic: tb.TbServer2, title: "Data center demand", lines: [`${fmt0(records)} source records`,
       `→ ${fmt1(candidate)} GW candidate load`, `→ ${segments} segments`], yc: node.left[1] },
     { key: "learning", fam: F.comp, ic: tb.TbListDetails, title: "Learning dataset", lines: [`${accounts} INL cost accounts`,
       `→ ${items} cost items`, `→ ${learning} items that learn`], yc: node.bottom[1] + 3.2 },
@@ -258,7 +261,8 @@ async function build() {
   line("b_buyer_arrival", X(2036.5), rows.buyer + bh / 2, X(2036.5), rows.buyer + bh / 2 + 2.0, INK, { lw: LW.secondary });
   text("b_buyer_arrival_label", "arrives 2036", X(2036.5) + 0.9, rows.buyer + bh / 2, 16, 3);
   box("b_buyer_other", X(2038), rows.buyer - bh / 2 + 0.7, X(2052) - X(2038), bh - 1.4, F.ctx.L, { round: false });
-  text("b_buyer_other_label", "otherwise another supplier for 15 years", X(2038.6), rows.buyer - bh / 2 - 3.4, 44, 3, { color: INK2 });
+  // a label on the grey bar, so ink like the other labels in panel b
+  text("b_buyer_other_label", "otherwise another supplier for 15 years", X(2038.6), rows.buyer - bh / 2 - 3.4, 44, 3);
   box("b_buyer_renewal", X(2052), rows.buyer - bh / 2, X(2053) - X(2052), bh, (F.renewal || F.demand).F, { round: false });
   text("b_buyer_renewal_label", "renews 2052", X(2053) + 1, rows.buyer - 1.5, 16, 3);
   // reactor: an order in 2030-2032 delivers in 2035-2037; the band joins each order year to its delivery year

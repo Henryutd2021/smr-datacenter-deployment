@@ -19,7 +19,7 @@ ED7_NAME = {"Lock-in 5 yr": "Lock-in 5 years", "Lock-in 10 yr": "Lock-in 10 year
             "Sites open 3 yr earlier": "sites ready 3 years earlier", "Sites open 3 yr later": "Sites ready 3 years later",
             "WACC 5%": "Cost of capital 5%", "WACC 9%": "Cost of capital 9%", "10-yr contract": "10-year contract",
             "30-yr contract": "30-year contract", "Grid adder 12": "Grid delivery adder 12 USD per MWh",
-            "Private-wire bypass value 20": "private-wire bypass value 20 USD per MWh",
+            "Private-wire bypass value 20": "private wire bypass value 20 USD per MWh",
             "Speed-to-power value 50": "Speed-to-power value 50 USD per MWh",
             "Clean substitute premium 10": "Clean substitute premium 10 USD per MWh",
             "Onsite experience not shared": "site experience not shared", "Renewal always open": "renewal always open",
@@ -27,10 +27,12 @@ ED7_NAME = {"Lock-in 5 yr": "Lock-in 5 years", "Lock-in 10 yr": "Lock-in 10 year
             "Strict eligibility": "strict eligibility", "Exclude loads without a balancing authority": "loads without a BA excluded",
             "Merchant sales up to 50%": "merchant sales up to 50%", "No merchant sales": "no merchant sales",
             "Connection cost 450 USD per kW": "connection cost 450 USD per kW", "Non-ISO regions pooled": "non-ISO regions pooled",
-            "Private-wire pools by region": "private-wire pools by region", "No minimum contract fill": "no minimum sales requirement",
+            "Private-wire pools by region": "private wire pools by region", "No minimum contract fill": "no minimum sales requirement",
             "Contingency follows learning": "contingency scales with cost",
             # names as in Extended Data Fig. 4 and the article's Methods (the figure data keep the run names)
-            "Retail reference price": "Retail baseline price", "As-built reference price": "Retail prices outside markets"}
+            "Retail reference price": "Retail baseline price",
+            # no hyphen in open compounds (the Source Data keep the run name "No clean-power value")
+            "No clean-power value": "No clean energy value", "As-built reference price": "Retail prices outside markets"}
 ED7_CATS = ["Procurement timing", "Demand volume", "Site access", "Finance", "Contract term", "Delivery", "Plant",
             "Cost and learning", "Buyer value"]
 ED7_BG = [("Mid-cost component learning", C.comp, -0.19, "Mid-range"),
@@ -55,7 +57,8 @@ def _ed7_rows(lev, L):
         if hidden:
             s = "no detectable change: " + ", ".join(ED7_NAME.get(c, c) for c in hidden)
             s = s.replace("half or, all", "half or all")
-            lines = textwrap.wrap(s, 58)
+            # keep the two-word term "private wire" on one line (a no-break space during wrapping only)
+            lines = [ln.replace(" ", " ") for ln in textwrap.wrap(s.replace("private wire", "private wire"), 58)]
             items.append(("none", y, lines))
             y += L["txt"] * len(lines)
         y += 1.6

@@ -10,7 +10,7 @@ LAYOUT_ED3 = dict(
     names_right=22.0, a=(23.0, 7.0, 47.0, 48), b=(73.0, 7.0, 54, 48), c=(130.5, 7.0, 49.0, 48),
     key_y=(1.5, 4.5),
     heads=dict(a=(0, 0.4, "Land exceeds load in every region"), b=(69.3, 0.4, "Orders track regional load"),
-               c=(127.0, 0.4, "Load within private-wire reach")),
+               c=(127.0, 0.4, "Load within private wire reach")),
 )
 PLANT_GW = 0.462
 
@@ -59,7 +59,7 @@ def ed3():
     ax.set_xlabel("GW")
     k1, k2 = (key_y(L["a"], v) for v in L["key_y"])
     M.key_line(ax, 0.0, k1, "Candidate load", C.demand.M, marker="o", length=0.03)
-    M.key_line(ax, 0.0, k2, "Plant-position capacity (× candidate load)", C.supply.M, marker="o", length=0.03)
+    M.key_line(ax, 0.0, k2, "Plant position capacity (× candidate load)", C.supply.M, marker="o", length=0.03)
 
     # ---------------------------------------------------------------------------------------------- b, orders
     bx = cv.ax("b", L["b"])
@@ -116,7 +116,7 @@ def ed3():
     cx.set_xlabel("GW")
     nat_gw, nat_sh = pw.private_wire_gw.sum(), pw.private_wire_gw.sum() / pw.candidate_load_gw.sum()
     k1, k2 = (key_y(L["c"], v) for v in L["key_y"])
-    M.key_patch(cx, 0.0, k1, "Within private-wire reach", ED3C_PART, w=0.05, h=0.045)
+    M.key_patch(cx, 0.0, k1, "Within private wire reach", ED3C_PART, w=0.05, h=0.045)
     M.key_patch(cx, 0.0, k2, "Candidate load", ED3C_WHOLE, w=0.05, h=0.045)
     M.label(cx, 0.98, 0.10, f"US {fmt(nat_gw)} GW\n({fmt(nat_sh * 100, 0)}% of load)", coords="axes", ha="right",
             linespacing=1.05)

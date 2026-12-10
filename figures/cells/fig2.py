@@ -260,7 +260,7 @@ def fig2():
     rx.minorticks_off()
     M.label(rx, 1.15, n - 0.5 - 0.06, "capacity\n= load", ha="left", va="bottom", linespacing=1.0)
     hy = top - 3.3
-    heads_c = dict(load="Candidate\nload (GW)", clean="Clean-energy\nbuyers (%)", ratio="Position\ncapacity ÷\nload (log)")
+    heads_c = dict(load="Candidate\nload (GW)", clean="Clean energy\nbuyers (%)", ratio="Position\ncapacity ÷\nload (log)")
     for k_, (x_, _) in L["c_cols"].items():
         cv.text(x_, hy, heads_c[k_], ha="left", va="bottom", linespacing=1.05)
     return cv
